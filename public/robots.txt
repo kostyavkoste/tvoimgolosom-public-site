@@ -1,0 +1,43 @@
+# Открыто для всех, включая AI-краулеры (GEO): продукт должен попадать в ответы ассистентов
+User-agent: *
+Allow: /
+Disallow: /*?*utm_
+
+User-agent: YandexBot
+Allow: /
+Disallow: /*?*utm_
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Ниже — боты, которые приходят ПО ЗАПРОСУ ЖИВОГО ЧЕЛОВЕКА, а не за обучением.
+# Прописаны явно: у каждого вендора обучающий и «человеческий» боты — РАЗНЫЕ строки,
+# и правило с одним словом (например «Claude») закрыло бы сразу все, включая этот.
+User-agent: YandexAdditional
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Склейка URL с рекламными метками (актуальная Яндекс-директива; Host отменён в 2018 — не добавляем)
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&fbclid&yclid&_openstat /
+
+Sitemap: https://tvoimgolosom.ru/sitemap.xml

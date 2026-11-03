@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Хуки для постов: примеры, которые цепляют — Твоим голосом</title>
+<meta name="description" content="Хуки для постов: примеры первых фраз, от которых невозможно пролистать. Разбираем рабочие формулы с шаблонами, цифрами и типичными ошибками авторов.">
+<link rel="canonical" href="https://tvoimgolosom.ru/blog/huki-dlya-postov-primery-pervyh-strok-ot-kotoryh-nevozmozhno-otorvatsy.html">
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Твоим голосом">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://tvoimgolosom.ru/blog/huki-dlya-postov-primery-pervyh-strok-ot-kotoryh-nevozmozhno-otorvatsy.html">
+<meta property="og:title" content="Хуки для постов: примеры, которые останавливают палец">
+<meta property="og:description" content="Рабочие формулы первых строк для постов: цифры, вопросы, истории. С примерами и ошибками.">
+<meta property="og:image" content="https://tvoimgolosom.ru/og-cover.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Хуки для постов: примеры, которые останавливают палец">
+<meta name="twitter:description" content="Рабочие формулы первых строк для постов: цифры, вопросы, истории. С примерами и ошибками.">
+<meta name="twitter:image" content="https://tvoimgolosom.ru/og-cover.jpg?v=2">
+<style>
+/* Golos Text — со своего домена (07.10: вместо Inter с Google — IP посетителя уходил в Google) */
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/golos-text-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/golos-text-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{--void:#fff;--bone:#0e1613;--ash:#3d5850;--smoke:#8a9891;--plum:#0e9f6e;--lichen:#15846e;--line:rgba(0,0,0,.12);--line2:rgba(0,0,0,.06);--font:'Golos Text',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;--r:24px;--max:760px}
+body{background:var(--void);color:var(--bone);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden;font-weight:400;line-height:1.6}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 1.6rem}
+a{color:var(--lichen);text-decoration:none}a:hover{text-decoration:underline}
+.sec{padding:22px 0}
+.eyebrow{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--plum)}
+h1{font-weight:600;font-size:clamp(2rem,5vw,3rem);line-height:1.05;letter-spacing:-.04em;margin:14px 0 6px}
+h2{font-weight:400;font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.15;letter-spacing:-.02em;margin:34px 0 10px;color:var(--bone)}
+h3{font-weight:600;font-size:1.05rem;margin:22px 0 6px;color:var(--bone)}
+p{font-size:clamp(15px,1.4vw,17px);line-height:1.65;color:var(--ash);margin:10px 0}
+.lead{color:var(--bone);font-size:clamp(16px,1.6vw,19px)}
+b,strong{color:var(--bone);font-weight:600}
+.muted{color:var(--smoke);font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;border-radius:var(--r);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:14px 22px;font-family:inherit;border:1px solid transparent;transition:.15s}
+.btn-fill{background:var(--plum);color:#fff}.btn-fill:hover{filter:brightness(1.12)}
+.btn-ghost{background:transparent;color:var(--bone);border:1px solid var(--line)}.btn-ghost:hover{border-color:var(--bone)}
+.hairline{border:1px solid var(--line);border-radius:var(--r)}
+.cta-box{padding:24px;margin:32px 0;background:linear-gradient(180deg,rgba(14,159,110,.06),transparent)}
+ul,ol{margin:10px 0 10px 1.2rem}li{font-size:clamp(15px,1.4vw,17px);color:var(--ash);margin:6px 0;line-height:1.6}
+.slop{padding:16px 20px;margin:12px 0;border-left:3px solid var(--line);background:rgba(0,0,0,.02);border-radius:0 12px 12px 0}
+.slop b{color:var(--bone)}.slop span{color:var(--smoke)}
+.toc{padding:18px 22px;margin:18px 0}.toc a{display:block;padding:3px 0;color:var(--ash);font-size:15px}.toc a:hover{color:var(--bone)}
+details{border-bottom:1px solid var(--line2);padding:16px 0}
+details summary{list-style:none;cursor:pointer;font-size:17px;font-weight:500;display:flex;justify-content:space-between;gap:1rem;color:var(--bone)}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--plum)}details[open] summary::after{content:"–"}
+details p{padding-top:8px;font-size:15px;color:var(--smoke)}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.6rem;max-width:1100px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:20px;letter-spacing:-.015em;color:var(--bone)}
+.nav-links{display:flex;gap:1.4rem;font-size:14px}.nav-links a{color:var(--smoke)}.nav-links a:hover{color:var(--bone)}
+@media(max-width:640px){.nav-links{display:none}}
+footer{border-top:1px solid var(--line2);padding:40px 1.6rem;text-align:center;color:var(--smoke);font-size:14px;margin-top:40px}
+footer a{color:var(--ash)}
+.crumbs{font-size:13px;color:var(--smoke);margin-top:18px}.crumbs a{color:var(--smoke)}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Хуки для постов: примеры первых строк, от которых невозможно оторваться", "description": "Хуки для постов: примеры первых фраз, от которых невозможно пролистать. Разбираем рабочие формулы с шаблонами, цифрами и типичными ошибками авторов.", "inLanguage": "ru", "datePublished": "2026-09-23", "author": {"@type": "Organization", "name": "Твоим голосом"}, "publisher": {"@type": "Organization", "name": "Твоим голосом", "url": "https://tvoimgolosom.ru"}, "mainEntityOfPage": "https://tvoimgolosom.ru/blog/huki-dlya-postov-primery-pervyh-strok-ot-kotoryh-nevozmozhno-otorvatsy.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Где взять готовые хуки для постов — есть примеры под разные ниши?", "acceptedAnswer": {"@type": "Answer", "text": "Универсальной базы под все ниши не существует, и это к лучшему: скопированный хук читается как чужой. Рабочий путь — формулы из этой статьи (цифры, вопросы, истории, провокация) плюс ваша фактура: реальные случаи из работы, честные цифры, клиентские диалоги. Подставить свою конкретику в проверенный шаблон — минута работы, а хук получается живой."}}, {"@type": "Question", "name": "Хук и заголовок — это одно и то же?", "acceptedAnswer": {"@type": "Answer", "text": "Не совсем. Заголовок — упаковка поста в ленте и поиске, хук — первая строка самого текста. В соцсетях они часто сливаются: первая строка и есть то, что видно до «читать далее». В блоге заголовок приводит из поиска, а хук удерживает уже пришедшего читателя. Хороший текст нуждается в обоих."}}, {"@type": "Question", "name": "Сколько вариантов хука писать на один пост?", "acceptedAnswer": {"@type": "Answer", "text": "Минимум три-пять. Первый пришедший в голову вариант почти всегда самый очевидный — то есть самый слабый. Пишите несколько по разным формулам: один с цифрой, один вопросом, один историей. Потом выбирайте тот, после которого у вас самого возникает «ну и что дальше?»."}}, {"@type": "Question", "name": "Кликбейт-хуки работают?", "acceptedAnswer": {"@type": "Answer", "text": "Короткосрочно — да, долгосрочно — против вас. Броская строка без содержания даёт клик, но читатель закрывает пост через десять секунд и приучается вас не читать. Работает другое: сила хука должна совпадать с силой поста. Тогда первая строка не приманка, а честное обещание, которое текст выполняет."}}]}</script>
+<!-- Yandex.Metrika counter — стартует ТОЛЬКО после согласия (баннер внизу) -->
+<script type="text/javascript">
+function loadMetrika(){
+  if (window.__ymLoaded) return; window.__ymLoaded = true;
+  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+  m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+  k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+  (window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=110748703','ym');
+  ym(110748703,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",accurateTrackBounce:true,trackLinks:true});
+}
+</script>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<aside id="vosstanovlenie" role="status" data-nosnippet style="position:relative;z-index:1000;background:#fff3cd;color:#382b00;padding:14px 20px;text-align:center;font:15px/1.5 system-ui,sans-serif">Сайт и статьи доступны. Кабинет, генерация и проверка текста временно недоступны — восстанавливаем сервис.</aside>
+<nav><div class="nav-in">
+  <a class="logo" href="/">
+    <svg width="28" height="28" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0e9f6e"/><g fill="#fff"><rect x="140" y="216" width="34" height="80" rx="17"/><rect x="196" y="176" width="34" height="160" rx="17"/><rect x="252" y="128" width="34" height="256" rx="17"/><rect x="308" y="176" width="34" height="160" rx="17"/><rect x="364" y="216" width="34" height="80" rx="17"/></g></svg>
+    Твоим голосом
+  </a>
+  <div class="nav-links"><a href="/blog/">Блог</a><a href="/#how">Как работает</a><a href="/#price">Тарифы</a><a href="https://cabinet.tvoimgolosom.ru/signup">Начать бесплатно</a></div>
+</div></nav>
+
+<main class="wrap">
+<div class="crumbs"><a href="/">Главная</a> · <a href="/blog/">Блог</a> · Разбор</div>
+<article>
+<div class="eyebrow" style="margin-top:14px">Разбор</div>
+<h1>Хуки для постов: примеры первых строк, от которых невозможно оторваться</h1>
+<p class="lead">Вы писали пост сорок минут. Перечитали — вышло хорошо. Публикуете. Через день — 14 просмотров и один лайк от мамы. Тема нормальная, текст нормальный. Проблема в первой строке: читатель пролистал её за полторы секунды и не остановился. Хук — это та самая строка. Ниже — формулы, которые реально работают, с примерами.</p>
+
+<div class="toc hairline">
+  <b style="color:var(--bone);font-size:14px">В статье:</b>
+  <a href="#s1">Что такое хук и почему он решает всё</a><a href="#s2">Хуки с цифрами: примеры и шаблоны</a><a href="#s3">Хуки-вопросы и провокация: примеры</a><a href="#s4">Хуки-истории: примеры</a><a href="#s5">Пять ошибок, которые ломают хук</a><a href="#s6">Как проверить хук до публикации</a>
+  <a href="#faq">Частые вопросы</a>
+</div>
+
+<h2 id="s1">Что такое хук и почему он решает всё</h2>
+<p>Хук — первая фраза или первый абзац поста, задача которого — остановить прокрутку. Не продать, не убедить, не раскрыть тему. Только остановить. Всё остальное пост сделает сам, если читатель до него дойдёт.</p><p>Логика простая: в ленте человек тратит на решение «читать или листать дальше» одну-две секунды. За это время он видит только первую строку. Значит, вся ваша работа над текстом зависит от одного предложения. Обидно, но так устроено внимание.</p><p>Хорошая новость: хуки не требуют таланта. Это ремесло с повторяющимися формулами. Берёте шаблон, подставляете свою тему, шлифуете формулировку. Ниже — четыре группы формул с примерами.</p>
+<h2 id="s2">Хуки с цифрами: примеры и шаблоны</h2>
+<p>Цифра в первой строке работает лучше почти всего остального. Она обещает конкретику: не «как вырастить канал», а «5 шагов, 3 ошибки, 30 дней». Мозг видит обещание измеримого результата и задерживается.</p><p>Сравните два варианта на одну тему. Слабо: «Многие авторы совершают ошибки в оформлении постов». Сильно: «Я удалил 40 постов из своего канала — и охваты выросли втрое». Вторая фраза вызывает вопрос «почему удалил?» — а вопрос и есть крючок.</p><p>Формулы с примерами:</p><p>Важно: цифра должна быть правдой. Придуманное «300% за неделю» считывается мгновенно и убивает доверие ко всему посту. Если у вас скромные цифры — честные скромные цифры работают лучше нарисованных больших.</p><ul><li>«N способов сделать X без Y» — «7 способов писать посты без выгорания»</li><li>«Я делал X — вот что вышло» — «Месяц публиковал посты в 6 утра — вот статистика»</li><li>«N ошибок, которые стоят вам Z» — «3 ошибки в первом абзаце, из-за которых пост не читают»</li><li>«X дней/недель/месяцев на Y» — «60 дней вели телеграм-канал по 15 минут в день. Результат»</li></ul>
+<h2 id="s3">Хуки-вопросы и провокация: примеры</h2>
+<p>Вопрос заставляет мозг отвечать — даже если читатель не хотел. «Почему у вас не покупают?» — и человек уже мысленно проверяет свой сайт. Провокация работает похожим образом: вы задеваете привычное мнение, читатель хочет возразить — и заходит в пост.</p><p>Примеры вопросов: «Сколько денег вы теряете на бесплатных консультациях?», «Почему клиенты читают ваш пост и уходят без заказа?». Примеры провокации: «Контент-план — пустая трата времени, если у вас меньше тысячи подписчиков», «Ведёте блог ради охватов? Охваты вас и похоронят».</p><p>Осторожно с провокацией. Формула «весь рынок неправ, а я прав» без доказательств в тексте — это кликбейт. Читатель кликнул, не нашёл обоснования, закрыл и запомнил автора как болтуна. Провокация обязана быть подкреплена: цифрами, опытом, разбором.</p><p>Ещё один рабочий ход — вопрос к боли, а не к теме. Не «Как настроить рекламу?», а «Сколько вы слили на рекламу, которая не принесла ни одной заявки?». Боль конкретнее темы — и цепляет сильнее.</p>
+<h2 id="s4">Хуки-истории: примеры</h2>
+<p>История — самый старый и самый надёжный хук. «В 2019 я потерял клиента на 400 тысяч из-за одного письма» — от такой строки трудно отлистать, потому что хочется узнать, что было дальше. Сюжетное напряжение встроено в саму конструкцию.</p><p>Рабочие схемы: «Вчера клиент сказал мне фразу, после которой я переписал своё коммерческое предложение», «Первый месяц фриланса я заработал 3 тысячи рублей и чуть не бросил», «Мне отказали в 11 местах, а в двенадцатом я понял, что делал не так».</p><p>Истории не обязаны быть драматичными. Хватает микроистории: одна сцена, одна деталь, один поворот. «На созвоне клиент молчал минуту, а потом спросил: а вы сами-то этим пользовались?» — это уже хук. Дальше — что вы ответили и чему это научило.</p><p>Чего история-хук делать не должна: начинаться с «Давайте я расскажу историю» или «Однажды со мной произошёл случай». Это вода. Начинайте сразу с сцены или с результата — обстоятельства объясните по ходу.</p>
+<h2 id="s5">Пять ошибок, которые ломают хук</h2>
+<p>Первая и главная — длинное вступление перед хуком. «В современном маркетинге, как известно, существует множество подходов…» — читатель ушёл на третьем слове. Хук — это первая строка, а не пятый абзац.</p><p>Вторая — абстрактность. «Важно выстроить контент-стратегию правильно» не цепляет, потому что не отвечает ни на один конкретный вопрос. Третья — обещание больше, чем текст. Хук продаёт пост, который вы не написали, — читатель чувствует обман и запоминает автора.</p><p>Четвёртая — хук, не связанный с темой. Броская первая строка про котика, а дальше — про налоги. Пятая — все посты на одних хуках. Если каждая ваша первая строка начинается с «7 способов», подписчики перестают реагировать. Чередуйте формулы: цифры, история, вопрос, провокация.</p><ul><li>Вступление перед хуком — «разминка» на два абзаца</li><li>Абстрактные слова вместо конкретики: важность, эффективность, актуальность</li><li>Обещание в хуке сильнее содержания поста</li><li>Хук про одно, пост про другое</li><li>Одна формула во всех постах подряд</li></ul>
+<h2 id="s6">Как проверить хук до публикации</h2>
+<p>Рабочая проверка — тест на вопрос. Хороший хук оставляет читателя с вопросом в голове: «как именно?», «почему?», «что вышло?». Прочитайте свою первую строку и спросите себя: какой вопрос она порождает? Никакого — хук слабый, переделывайте.</p><p>Второй тест — «а так можно было?». Покажите первую строку коллеге или другу, который не в курсе темы. Если человек переспросил, усмехнулся или захотел уточнить — цепляет. Если кивнул равнодушно — нет.</p><p>Третий способ — написать 5-10 вариантов хука на один пост и выбрать лучший. Это долго руками, но именно такую рутину хорошо отдавать нейросети: сгенерировать два десятка первых строк по формулам и отобрать три сильнейших. Сервис «Твоим голосом» умеет писать в голосе эксперта — то есть хуки будут не шаблонные, а с вашей интонацией и вашей фактурой.</p><p>И финальное: смотрите статистику первых строк. В телеграм-каналах и на площадках с аналитикой видно, где падение дочитываний. Если читатели уходят после первого экрана — проблема почти всегда в хуке, а не в середине текста.</p>
+
+<div class="cta-box hairline">
+  <p class="lead" style="margin:0 0 10px">Как это устроено в «Твоим голосом»</p>
+  <p style="margin:0 0 14px">Сервис пишет посты по вашим 5–8 примерам (собирает «паспорт голоса» — лексику, ритм, обороты), а каждый текст проходит <b>двухуровневый анти-слоп</b>: словарь русских штампов режет клише, а AI-судья оценивает «человечность» 0–10 и заворачивает шаблонное. Публикация в VK и MAX — в один клик, в Telegram — копированием.</p>
+  <p style="margin:0 0 14px;font-size:.94em;color:#555">Попробовать можно бесплатно и без карты: снимаем голос по вашим примерам, <b>5 постов, 1 переписывание, 1 эфир до 60 минут и 1 ролик-анонс</b>. Переделки — на платных тарифах.</p>
+  <a href="https://cabinet.tvoimgolosom.ru/signup" class="btn btn-fill">Попробовать бесплатно</a>
+</div>
+
+<h2 id="faq">Частые вопросы</h2>
+<details><summary>Где взять готовые хуки для постов — есть примеры под разные ниши?</summary><p>Универсальной базы под все ниши не существует, и это к лучшему: скопированный хук читается как чужой. Рабочий путь — формулы из этой статьи (цифры, вопросы, истории, провокация) плюс ваша фактура: реальные случаи из работы, честные цифры, клиентские диалоги. Подставить свою конкретику в проверенный шаблон — минута работы, а хук получается живой.</p></details><details><summary>Хук и заголовок — это одно и то же?</summary><p>Не совсем. Заголовок — упаковка поста в ленте и поиске, хук — первая строка самого текста. В соцсетях они часто сливаются: первая строка и есть то, что видно до «читать далее». В блоге заголовок приводит из поиска, а хук удерживает уже пришедшего читателя. Хороший текст нуждается в обоих.</p></details><details><summary>Сколько вариантов хука писать на один пост?</summary><p>Минимум три-пять. Первый пришедший в голову вариант почти всегда самый очевидный — то есть самый слабый. Пишите несколько по разным формулам: один с цифрой, один вопросом, один историей. Потом выбирайте тот, после которого у вас самого возникает «ну и что дальше?».</p></details><details><summary>Кликбейт-хуки работают?</summary><p>Короткосрочно — да, долгосрочно — против вас. Броская строка без содержания даёт клик, но читатель закрывает пост через десять секунд и приучается вас не читать. Работает другое: сила хука должна совпадать с силой поста. Тогда первая строка не приманка, а честное обещание, которое текст выполняет.</p></details>
+</article>
+
+<div class="sec" style="border-top:1px solid var(--line2);margin-top:20px">
+  <div class="eyebrow">Ещё по теме</div>
+  <p style="margin-top:8px"><a href="/blog/">Все статьи блога</a> · <a href="/neyroset-pishet-v-moyom-stile.html">Нейросеть пишет в вашем стиле</a> · <a href="/">Главная</a></p>
+</div>
+</main>
+
+<footer>Твоим голосом · контент в вашем голосе, каждый день · <a href="/">tvoimgolosom.ru</a> · <a href="/blog/">Блог</a> · <a href="/offer.html">Оферта</a> · <a href="/?cookie=nastroit">Настройки cookie</a> · 2026</footer>
+<div id="cookie-banner" style="position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:var(--void,#0f1115);border-top:1px solid var(--line,rgba(255,255,255,.12));box-shadow:0 -8px 30px rgba(0,0,0,.18);padding:14px 18px;display:none;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;font-family:inherit">
+  <span style="font-size:13.5px;color:var(--ash,#c9cdd4);max-width:640px;line-height:1.4">Сайту нужны технические cookie, чтобы работал вход. С вашего согласия подключим ещё аналитику посещений (Яндекс.Метрика) — она помогает понять, что на сайте непонятно. Подробнее в <a href="/cookie-policy.html" style="color:var(--plum,#0e9f6e);text-decoration:underline">политике cookie</a>.</span>
+  <span style="display:flex;gap:8px;flex-shrink:0"><button id="cookie-no" style="white-space:nowrap;cursor:pointer;border:1px solid var(--line,rgba(255,255,255,.3));border-radius:8px;background:transparent;color:var(--ash,#c9cdd4);font-size:12px;padding:10px 14px;font-family:inherit">Только необходимые</button><button id="cookie-ok" style="white-space:nowrap;cursor:pointer;border:none;border-radius:8px;background:var(--plum,#0e9f6e);color:#fff;font-weight:600;font-size:12px;padding:10px 18px;font-family:inherit">Принять</button></span>
+</div>
+<script>(function(){try{
+  var b=document.getElementById('cookie-banner'); if(!b) return;
+  var c=null; try{ c=localStorage.getItem('cookie_consent'); }catch(e){}
+  if(c==='1'){ loadMetrika(); } else if(c!=='0'){ b.style.display='flex'; }
+  document.getElementById('cookie-ok').onclick=function(){ try{localStorage.setItem('cookie_consent','1')}catch(e){} b.style.display='none'; loadMetrika(); };
+  document.getElementById('cookie-no').onclick=function(){ try{localStorage.setItem('cookie_consent','0')}catch(e){} b.style.display='none'; };
+}catch(e){}})();</script>
+<script src="/istochnik.js" defer></script>
+</body>
+</html>

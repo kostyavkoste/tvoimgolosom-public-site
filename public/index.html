@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="yandex-verification" content="84ba781b85e4dbbf" />
+<title>Нейросеть пишет посты в вашем голосе — Твоим голосом</title>
+<meta name="description" content="Собираем ваш голос по 5–8 постам и пишем посты на каждый день — в вашей манере, с проверкой на нейросетевые штампы. Тексты обрабатываются в России. Бесплатно, без карты.">
+<link rel="canonical" href="https://tvoimgolosom.ru/">
+<meta name="robots" content="noindex, follow">
+<!-- Open Graph (шеринг в TG/VK/WhatsApp) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Твоим голосом">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://tvoimgolosom.ru/">
+<meta property="og:title" content="Твоим голосом — нейросеть пишет посты в твоём стиле">
+<meta property="og:description" content="Система пишет посты в вашем голосе по вашим же примерам. Двухуровневая проверка на AI-язык и штампы. Контент-план, публикация в VK и MAX, готовый текст для Telegram. Открытие — в январе.">
+<meta property="og:image" content="https://tvoimgolosom.ru/og-cover.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Твоим голосом — контент в голосе эксперта">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Твоим голосом — нейросеть пишет посты в твоём стиле">
+<meta name="twitter:description" content="Посты в вашем голосе + анти-слоп проверка. Бесплатно, без карты.">
+<meta name="twitter:image" content="https://tvoimgolosom.ru/og-cover.jpg?v=2">
+<!-- Шрифт Inter — САМОХОСТ (woff2 в /fonts/, только cyrillic+latin подмножества). НЕ грузим
+     из внешнего Google Fonts CDN: (1) идеологически — данные не уходят в Google/США, визитёр
+     не светит свой IP; (2) нет внешней зависимости (замедлят CDN — шрифт не отвалится).
+     font-display:swap → текст рендерится системным фолбэком сразу (быстрый LCP для холодного
+     трафика), Inter подменяет без блокировки. Веса: 200/400/500/600/700/800. -->
+<style>
+/* Golos Text — самохост, переменный 400–800, /fonts/golos-text-*.woff2 (07.10: Костя — Inter с тонкими заголовками не нравился) */
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/golos-text-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/golos-text-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --void:#ffffff; --bone:#0e1613; --ash:#3d5850; --smoke:#66756f;
+  --plum:#0a7d56; --amber:#ffb829; --lichen:#15846e;
+  --line:rgba(0,0,0,.12); --line2:rgba(0,0,0,.06);
+  --font:'Golos Text',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --r:24px; --max:1200px;
+}
+body{background:var(--void);color:var(--bone);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden;font-weight:400}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 1.6rem}
+a{color:inherit;text-decoration:none}
+.sec{padding:60px 0}
+.eyebrow{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--plum)}
+.kicker{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--bone)}
+.h-display{font-weight:600;font-size:clamp(2rem,5.2vw,4.2rem);line-height:1;letter-spacing:-.03em;color:var(--bone);text-wrap:balance}
+.hero-nocard{margin-top:14px;font-size:14px;color:var(--smoke)}.hero-nocard b{color:var(--bone)}
+.h-sec{font-weight:600;font-size:clamp(2rem,5vw,3.6rem);line-height:1;letter-spacing:-.04em}
+.body{font-weight:400;font-size:clamp(15px,1.4vw,18px);line-height:1.5;letter-spacing:.025em;color:var(--ash);max-width:60ch}
+.muted{color:var(--smoke)}
+.plum{color:var(--plum)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;border-radius:var(--r);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:14px 22px;font-family:inherit;border:1px solid transparent;transition:.15s}
+/* Белый текст на --plum давал контраст 3.39:1 при норме 4.5 — кнопку плохо видно
+   на солнце и людям со слабым зрением. Свой тон ТОЛЬКО для заливки: бренд-цвет
+   остаётся прежним, меняется лишь фон кнопок (5.01:1). Чинили это 30.07 и вернулось —
+   теперь через отдельную переменную, чтобы правка не терялась при смене --plum. */
+  .btn-fill{background:var(--plum-btn,#0b7f58);color:#fff;border:none}
+.btn-fill:hover{filter:brightness(1.12)}
+.btn-ghost{background:transparent;color:var(--bone);border:1px solid var(--line)}
+.btn-vk{background:#0077ff;color:#fff;border:none;text-decoration:none}.vk-m{display:inline-flex;width:17px;height:17px;border-radius:4px;background:#fff;color:#0077ff;align-items:center;justify-content:center;font-weight:800;font-size:9.5px;line-height:1}.btn-ya{background:#fc3f1d;color:#fff;border:none}.btn-ya:hover{background:#e5381a}
+.btn-ya .ya-m{display:inline-flex;width:17px;height:17px;border-radius:4px;background:#fff;color:#fc3f1d;align-items:center;justify-content:center;font-weight:800;font-size:13px;line-height:1}
+.ya-link{color:var(--smoke);font-size:13.5px;display:inline-block;padding:7px 2px;line-height:1.2}@media(max-width:600px){.btn{padding:16px 22px}.ya-link{padding:10px 4px}}.ya-link:hover{color:var(--bone)}.ya-link b{color:#fc3f1d}.vk-link b{color:#0077ff}
+.btn-ghost:hover{border-color:var(--bone)}
+.pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:var(--r);padding:.5rem 1rem;font-size:14px;color:var(--ash);transition:.15s}
+.pill:hover{border-color:var(--bone);color:var(--bone)}
+.hairline{border:1px solid var(--line);border-radius:var(--r)}
+/* 15.10: пункт «Проверка на ИИ» в меню — только на широком экране; на узком меню и так тесное, там есть полоса #proverka */
+@media(max-width:1100px){.nav-links .nav-ii{display:none}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.vis{opacity:1;transform:none}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.6rem;max-width:var(--max);margin:0 auto}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:22px;letter-spacing:-.015em}
+.logo svg{display:block}
+.nav-links{display:flex;gap:1.6rem;font-size:14px;letter-spacing:.021em}
+.nav-links a{color:var(--smoke)}.nav-links a:hover{color:var(--bone)}
+@media(max-width:760px){.nav-links{display:none}}
+@media(max-width:600px){.nav-in{padding:.7rem 1rem;gap:.6rem}.logo{font-size:17px;gap:.4rem;white-space:nowrap;flex:0 0 auto}.logo svg{width:26px;height:26px}.nav-in .btn-fill{padding:11px 15px;font-size:11px;letter-spacing:.03em;white-space:nowrap}}
+
+/* HERO */
+.hero{padding:40px 0 30px;position:relative}
+.hero-in{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;min-height:74vh}
+.hero-l{max-width:520px}
+.hero-l h1{margin:18px 0 0}
+.hero-l .body{margin-top:22px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero-stats{display:flex;gap:30px;flex-wrap:wrap;margin-top:36px;font-size:14px;color:var(--smoke)}
+.hero-stats b{color:var(--bone);font-weight:500}
+.hero-r{position:relative;height:520px}
+#constellation{position:absolute;inset:0;width:100%;height:100%}
+/* карта возможностей (граф) — отдельная секция ниже */
+.graph-wrap{position:relative;height:560px;border-radius:22px;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 42%,#12271f 0%,#0b1613 55%,#081210 100%);
+  border:1px solid rgba(21,132,110,.28);box-shadow:0 30px 80px -30px rgba(8,40,30,.55),inset 0 0 0 1px rgba(52,211,153,.05)}
+.graph-wrap::before{content:"";position:absolute;inset:0;background:
+  linear-gradient(rgba(52,211,153,.05) 1px,transparent 1px) 0 0/100% 34px,
+  linear-gradient(90deg,rgba(52,211,153,.05) 1px,transparent 1px) 0 0/34px 100%;
+  -webkit-mask:radial-gradient(85% 75% at 50% 50%,#000,transparent);mask:radial-gradient(85% 75% at 50% 50%,#000,transparent);pointer-events:none}
+#featgraph{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+/* Телефон (03.10, задача GEO-чата): подсказка про мышь там не к месту, а touch-action:none не давал листать
+   страницу пальцем по схеме высотой 460 px — человек «застревал» на ней. Вертикальный свайп теперь листает,
+   нажатие на узел работает как раньше. */
+.gh-palec{display:none}
+@media (hover:none){.gh-mysh{display:none}.gh-palec{display:inline}#featgraph{touch-action:pan-y}}
+.graph-hint{position:absolute;right:16px;bottom:14px;font-size:11px;letter-spacing:.05em;color:rgba(143,230,200,.75);
+  display:flex;align-items:center;gap:6px;pointer-events:none;text-transform:uppercase}
+.graph-hint::before{content:"";width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;animation:ghp 1.6s infinite}
+.graph-tag{position:absolute;left:16px;top:14px;font-size:11px;font-weight:600;letter-spacing:.14em;color:rgba(143,230,200,.8);text-transform:uppercase;pointer-events:none}
+@keyframes ghp{0%,100%{opacity:.4}50%{opacity:1}}
+@media(max-width:820px){.hero-in{grid-template-columns:1fr;min-height:0}.hero-r{height:230px;order:1}.graph-wrap{height:460px}}
+/* Мобильный первый экран: текст и CTA ВЫШЕ декоративной сферы (раньше order:-1 выносил сферу
+   вверх и уводил кнопку под фолд — холодный трафик видел картинку вместо оффера). */
+
+/* FOR WHOM */
+.chips{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:26px}
+
+/* STEPS */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:36px}
+.step{padding:24px}
+.step .n{font-weight:600;font-size:48px;letter-spacing:-.04em;color:var(--plum);line-height:1}
+.step h4{margin:14px 0 6px;font-size:18px;font-weight:500}
+.step p{color:var(--smoke);font-size:14px;line-height:1.5}
+@media(max-width:780px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+
+/* CONFIG */
+.cfg-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px;align-items:start}
+.personas{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:18px}
+.persona{cursor:pointer;border:1px solid var(--line);border-radius:var(--r);padding:.5rem .9rem;font-size:13px;color:var(--ash);transition:.15s}
+.persona:hover{border-color:var(--bone);color:var(--bone)}
+.persona.active{border-color:var(--plum);color:#fff;background:var(--plum)}
+.sliders{padding:24px}
+.srow{margin-bottom:16px}
+.shd{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
+.sval{color:var(--plum);font-variant-numeric:tabular-nums}
+.poles{display:flex;justify-content:space-between;font-size:12px;color:var(--smoke);margin-top:3px;letter-spacing:.05em}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--plum) var(--p,50%),rgba(0,0,0,.12) var(--p,50%));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--void);border:2px solid var(--plum);cursor:grab}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--void);border:2px solid var(--plum)}
+.pv-card{padding:24px;min-height:320px}
+.pv-top{display:flex;align-items:center;gap:.6rem;margin-bottom:18px}
+.pv-mark{width:34px;height:34px;border:1px solid var(--plum);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--plum)}
+.pv-name{font-weight:500;font-size:14px}.pv-h{font-size:12px;color:var(--smoke)}
+.pv-text{white-space:pre-wrap;font-size:16px;line-height:1.55;color:var(--bone);min-height:170px}
+.badge{display:inline-flex;gap:.4rem;margin-top:16px;font-size:12px;color:var(--lichen);border:1px solid rgba(21,132,110,.4);border-radius:var(--r);padding:.3rem .8rem;letter-spacing:.03em}
+.hookbox{margin-top:18px;padding:24px;display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.hookbox textarea{flex:1;min-width:240px;min-height:60px;background:transparent;border:1px solid var(--line);border-radius:14px;color:var(--bone);padding:.8rem;font-family:inherit;font-size:15px}
+@media(max-width:820px){.cfg-grid{grid-template-columns:1fr}}
+
+/* BEFORE/AFTER */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:36px}
+.ba-card{padding:24px;font-size:16px;line-height:1.55;white-space:pre-wrap}
+.ba-tag{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:14px}
+.ba-slop{color:var(--smoke)}.ba-slop .ba-tag{color:var(--ash)}
+.ba-live{color:var(--bone);border-color:rgba(14,159,110,.4)}.ba-live .ba-tag{color:var(--plum)}
+.insight{margin-top:36px;font-weight:500;font-size:clamp(1.2rem,3vw,1.9rem);letter-spacing:-.02em;text-align:center;line-height:1.25;color:var(--bone)}
+@media(max-width:720px){.ba{grid-template-columns:1fr}}
+
+/* BENEFITS */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:36px}
+.bcard{padding:24px}
+.bcard .ic{color:var(--plum);margin-bottom:12px}
+.bcard h4{font-size:18px;font-weight:500;margin-bottom:6px}
+.bcard p{color:var(--smoke);font-size:14px;line-height:1.5}
+@media(max-width:780px){.bento{grid-template-columns:1fr}}
+
+/* PRICING */
+.price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:36px;align-items:stretch}
+.pcard{display:flex;flex-direction:column;padding:24px}
+.pcard.feat{border-color:var(--plum)}
+.ptag{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--smoke)}
+.pcard.feat .ptag{color:var(--plum)}
+.price{font-weight:600;font-size:36px;letter-spacing:-.04em;margin:.3rem 0}
+.price small{font-size:15px;color:var(--smoke);letter-spacing:0}
+.pdesc{color:var(--smoke);font-size:13px;min-height:2.6em;line-height:1.4}
+.pli{display:flex;gap:.5rem;font-size:13px;color:var(--ash);margin-top:.5rem;line-height:1.4}
+.pli svg{flex:none;margin-top:.2rem}
+.pcard .btn{margin-top:auto;width:100%;justify-content:center}.pcard>div:last-of-type{margin-bottom:18px}
+@media(max-width:900px){.price-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.price-grid{grid-template-columns:1fr}}
+
+/* FAQ */
+.faq{max-width:760px;margin:36px auto 0}
+@media(min-width:820px){.faq{max-width:1040px;display:grid;grid-template-columns:1fr 1fr;column-gap:44px;align-items:start}}  /* вопросов много → 2 колонки на десктопе */
+.q{border-bottom:1px solid var(--line2);padding:18px 0;cursor:pointer}
+.q-h{display:flex;justify-content:space-between;gap:1rem;font-size:18px;font-weight:500}
+.q-h .pl{color:var(--plum);transition:transform .3s}
+.q.open .q-h .pl{transform:rotate(45deg)}
+.q-a{max-height:0;overflow:hidden;transition:max-height .35s ease;color:var(--smoke);font-size:15px;line-height:1.5}
+.q.open .q-a{max-height:var(--maxa,240px)}.q-a p{padding-top:12px}
+
+footer{border-top:1px solid var(--line2);padding:60px 1.6rem;text-align:center;color:var(--smoke);font-size:14px;margin-top:60px;letter-spacing:.02em}
+.center{text-align:center}
+.noscript-show{}
+</style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","sameAs":["https://t.me/superwallets"],"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"info@tvoimgolosom.ru","availableLanguage":["ru"]},"name":"Твоим голосом","alternateName":"Голос бренда","url":"https://tvoimgolosom.ru","logo":"https://tvoimgolosom.ru/og-cover.jpg?v=2","description":"Российский сервис, который пишет посты для соцсетей в голосе конкретного автора по его же примерам, с двухуровневой анти-слоп проверкой и публикацией в VK в один клик и готовым текстом для Telegram."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Твоим голосом","url":"https://tvoimgolosom.ru","inLanguage":"ru"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Твоим голосом","operatingSystem":"Web, iOS, Android (PWA)","applicationCategory":"BusinessApplication","url":"https://tvoimgolosom.ru","inLanguage":"ru","description":"AI-сервис: строит паспорт голоса эксперта по 5–8 постам и пишет контент в его стиле. Контент-план, двухуровневый анти-слоп, адаптация под Telegram, VK, Instagram, Threads, X, vc.ru, Дзен; публикация в VK и MAX в один клик, готовый текст для самостоятельной публикации в Telegram. Открытие сервиса — в январе.","offers":[{"@type":"Offer","name":"Пробный","price":"0","priceCurrency":"RUB","description":"Бесплатно и без карты: снятие голоса по вашим примерам, 5 постов, 1 переписывание готового текста, 1 эфир до 60 минут и 1 ролик-анонс поста"},{"@type":"Offer","name":"Старт","price":"990","priceCurrency":"RUB","description":"1 голос бренда, контент каждый день"},{"@type":"Offer","name":"Стандарт","price":"1990","priceCurrency":"RUB","description":"3 голоса бренда, 75 постов и 30 переписываний в месяц"},{"@type":"Offer","name":"Премиум","price":"3990","priceCurrency":"RUB","description":"7 голосов бренда, 147 постов и 70 переписываний в месяц, приоритет в очереди генерации"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://tvoimgolosom.ru/"},{"@type":"ListItem","position":2,"name":"Тарифы","item":"https://tvoimgolosom.ru/#price"},{"@type":"ListItem","position":3,"name":"Вопросы","item":"https://tvoimgolosom.ru/#faq"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Как сделать, чтобы пост не звучал как нейросеть","inLanguage":"ru","step":[{"@type":"HowToStep","position":1,"name":"Писать на своих примерах","text":"Дайте системе 5–8 своих реальных постов, чтобы она опиралась на вашу лексику, а не на усреднённый стиль."},{"@type":"HowToStep","position":2,"name":"Прогнать через фильтр штампов","text":"Уберите клише: «в современном мире», «важно понимать», «подводя итог», предложения-близнецы одной длины."},{"@type":"HowToStep","position":3,"name":"Проверить на отклеиваемость","text":"Уберите имя автора. Если текст подходит любому — перепишите. Если его нельзя отклеить от конкретного человека — он живой."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Чем это лучше, чем просто ChatGPT?", "acceptedAnswer": {"@type": "Answer", "text": "ChatGPT пишет «похоже» по одному запросу. Мы строим профиль твоего голоса, прогоняем через двухуровневый анти-слоп и AI-судью — и присылаем готовое каждый день. Промпты и первичная проверка — на стороне сервиса; перед публикацией ты проверяешь результат."}}, {"@type": "Question", "name": "Какая нейросеть пишет посты в моём стиле на русском?", "acceptedAnswer": {"@type": "Answer", "text": "«Твоим голосом» — российский сервис, который пишет посты в стиле конкретного автора по его же примерам. Вставляешь 5–8 своих постов — система собирает паспорт голоса (лексика, ритм, обороты) и пишет новые тексты, которые звучат как ты. Универсальные модели пишут «похоже» по одному запросу, но голос расползается уже к 3–4 посту; здесь он держится стабильным через сотни текстов, плюс двухуровневый анти-слоп под русский язык."}}, {"@type": "Question", "name": "Как убрать нейросетевые штампы (нейрослоп) из текста?", "acceptedAnswer": {"@type": "Answer", "text": "Три шага: 1) писать на своих примерах, а не «в общем стиле»; 2) прогнать через фильтр штампов («в современном мире», «важно понимать», «подводя итог», предложения-близнецы одной длины); 3) проверить на отклеиваемость: убери имя автора — если текст подойдёт любому, переписывай. В «Твоим голосом» это встроено: голос по примерам, двухуровневый анти-слоп и режим «Переписать» для готовых черновиков."}}, {"@type": "Question", "name": "А это не будет звучать как робот?", "acceptedAnswer": {"@type": "Answer", "text": "Задача системы — твой голос, а не «грамотный текст». Анти-слоп режет клише, AI-судья отклоняет шаблонное. Перед публикацией проверь, что результат звучит как ты и не содержит ошибок."}}, {"@type": "Question", "name": "А можно писать в голосе другого человека / известного эксперта?", "acceptedAnswer": {"@type": "Answer", "text": "Манеру подачи можно задать любую — свою по примерам, готовый стиль из базы или в манере заданного образца; система берёт только манеру, а не копирует чужие тексты. Одно ограничение: нельзя выдавать сгенерированное за конкретного живого человека — это стилизация, а не имперсонация. «По мотивам классики» — тоже стилизация, а не выдача за Чехова или Есенина."}}, {"@type": "Question", "name": "Что такое «голос бренда» и зачем их несколько?", "acceptedAnswer": {"@type": "Answer", "text": "Голос — это отдельное направление со своим стилем, нишей и лентой. Ведёшь психологию и бизнес-канал — это два голоса, между ними переключаешься в кабинете. Сколько голосов доступно — зависит от тарифа (1 / 3 / 7)."}}, {"@type": "Question", "name": "Подходит для разных соцсетей и ниш?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Любая ниша и бизнес, своя длина и стиль для Telegram, Instagram, Threads, VK, X, vc.ru и Дзена."}}, {"@type": "Question", "name": "Что если мне не нравится пост?", "acceptedAnswer": {"@type": "Answer", "text": "👎 «Переделать» — система перепишет ту же тему, а по 👍 подстраивается и делает следующий точнее. Не понравилась тема — правишь её в плане и пересобираешь."}}, {"@type": "Question", "name": "Чем это лучше, чем нанять копирайтера или SMM-агентство?", "acceptedAnswer": {"@type": "Answer", "text": "Копирайтер вживается в твой стиль два-три месяца, стоит от 15–30 тыс. ₽ в месяц, а уходит — и всё начинается заново. Система снимает голос по твоим 5–8 постам за пару минут и держит его стабильным через сотни текстов, дешевле в разы. Для лонгридов и интервью живой автор глубже — рабочая схема: ежедневный поток на системе, один-два больших текста в месяц у автора."}}, {"@type": "Question", "name": "Чем это лучше обычных AI-генераторов постов?", "acceptedAnswer": {"@type": "Answer", "text": "Большинство генераторов задают стиль настройками из списка, и любой автор звучит одинаково. Мы разбираем твои реальные тексты: паспорт голоса по 5–8 постам плюс двухуровневый анти-слоп под русский. Задачу «чтобы пост звучал как ты, а не как нейросеть» универсальные генераторы обычно не ставят — мы решаем только её. Сравнение носит общий характер и описывает различие подходов, а не конкретные продукты."}}, {"@type": "Question", "name": "А чем вы лучше бесплатных нейросетей?", "acceptedAnswer": {"@type": "Answer", "text": "По цене бесплатные модели выигрывают. Но тон там — пресет, а не твой голос, и анти-слопа нет. Мы берём деньги за то, чего в них нет: голос по твоим примерам, фильтр русских клише плюс AI-судья, контент-план и публикация в один клик. Генерируем тоже в российском облаке. Сравнение носит общий характер."}}, {"@type": "Question", "name": "Мои данные в безопасности? Тексты не уходят за границу?", "acceptedAnswer": {"@type": "Answer", "text": "ИИ работает на серверах российского облака, тексты обрабатываются в России и за границу не передаются — он и нужен тем, у кого это требование закона: психологам, медицине, праву. Твои посты-примеры нужны только чтобы собрать твой голос — мы не выдаём их третьим лицам и не используем в чужих аккаунтах. Про себя пиши что считаешь нужным; данные третьих лиц вписывать нельзя. Вход в кабинет по почте и паролю, пароль мы храним не сам, а его необратимый отпечаток — даже мы его не видим."}}, {"@type": "Question", "name": "Мне всё равно придётся редактировать каждый пост?", "acceptedAnswer": {"@type": "Answer", "text": "Правок должно быть по минимуму. Текст проходит анти-слоп и AI-судью до тебя — слабое переписывается автоматически. Обычно остаётся прочитать, поправить пару слов и одобрить. Не понравился целиком — «Переделать». Без твоего «ок» ничего не публикуется."}}, {"@type": "Question", "name": "Куда можно публиковать?", "acceptedAnswer": {"@type": "Answer", "text": "Во ВКонтакте и мессенджере MAX одобренный пост можно отправить кнопкой из кабинета после подключения площадки. Для Telegram — скопировать готовый текст и вставить его в канал самостоятельно: сервис не отправляет пост в Telegram. Для остальных площадок готовим версии под их формат — их ты тоже публикуешь сам. Логин и пароль от соцсетей нам не нужны."}}, {"@type": "Question", "name": "Сколько это стоит и что входит в бесплатный период?", "acceptedAnswer": {"@type": "Answer", "text": "Бесплатно и без карты. В пробном: снимаем твой голос по твоим примерам, 5 постов в нём, 1 переписывание готового текста, 1 эфир до 60 минут (загружаешь запись эфира, получаешь из неё мысли и посты своим голосом) и 1 ролик-анонс — короткое видео из фраз готового поста для сторис и Reels. Переделки — уже на платных тарифах. Дальше от 990 ₽ в месяц за один голос бренда, при оплате за год — от 825 ₽ в месяц (два месяца в подарок); тарифы постарше добавляют голоса. Автосписаний нет — продление только по новой оплате."}}, {"@type": "Question", "name": "Можно вернуть деньги?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Автосписаний нет, а за неиспользованный срок подписки вернём деньги пропорционально — за вычетом использованного периода и комиссии платёжной системы. Напиши в поддержку."}}, {"@type": "Question", "name": "Посты кончились раньше конца месяца — что делать?", "acceptedAnswer": {"@type": "Answer", "text": "Докупи пакет в кабинете, «Тарифы и оплата»: 10 постов за 190 ₽ или 30 за 490 ₽. Докупленное не сгорает, тариф менять не нужно."}}, {"@type": "Question", "name": "Можно забрать свой голос в свою нейросеть?", "acceptedAnswer": {"@type": "Answer", "text": "Да, двумя способами. Файлом — «пакет голоса» для ChatGPT, Claude или любой другой нейросети: 3 990 ₽ за первый голос, 1 990 ₽ за следующие, навсегда. Или подключением: твоя программа берёт у нас задание под твой голос и проверку готового текста — 4 890 ₽ за год (пакет голоса входит), а при годовой оплате любого тарифа — бесплатно."}}, {"@type": "Question", "name": "Почему тексты из ChatGPT звучат как робот?", "acceptedAnswer": {"@type": "Answer", "text": "Модель обучена на миллиардах чужих текстов и по умолчанию выдаёт «среднее по больнице»: «давайте разберёмся», «в современном мире», ровные предложения одной длины. Твой голос — это твои словечки, рваный ритм, любимые заходы, и целиком в промпт их не упихнёшь: после пары правок модель всё равно съезжает обратно в шаблон. Лечится двумя вещами — работой по твоим примерам и фильтром, который отлавливает штампы до публикации."}}, {"@type": "Question", "name": "Какая нейросеть лучше всего пишет по-русски?", "acceptedAnswer": {"@type": "Answer", "text": "Смотря что считать «хорошо»: грамотно — почти все, живо и в твоём голосе — почти никакие. GigaChat и YandexGPT натренированы на русском корпусе и не спотыкаются о падежи; ChatGPT и Claude сильнее в логике, но тащат в русский кальки с английского. Общая беда — гладкий безличный текст, который читатель узнаёт с первого абзаца. Поэтому выбирать стоит не модель, а обвязку вокруг неё: твои примеры на входе и фильтр русских штампов на выходе дают больше, чем переход с одной модели на другую."}}, {"@type": "Question", "name": "Есть ли русский аналог Jasper Brand Voice?", "acceptedAnswer": {"@type": "Answer", "text": "Есть: «Твоим голосом» делает то же для русскоязычных текстов — строит голос бренда по твоим примерам, а не по галочкам в настройках. Сам Jasper из России оплачивается только с танцами вокруг карт, а его русский — уровня «понятно, но не по-нашему». Российские AI-генераторы постов обычно пишут по шаблонам или предлагают выбрать тон из готовых — голос по твоим примерам они не снимают. Вдобавок у нас есть то, чего нет и у Jasper: анти-слоп под русские штампы и готовый текст для Telegram одной кнопкой."}}, {"@type": "Question", "name": "Можно ли обучить нейросеть на своих текстах?", "acceptedAnswer": {"@type": "Answer", "text": "Да, и программировать ничего не нужно. Путей два: дообучение модели (fine-tuning — дорого, долго, нужен разработчик) и профиль стиля по примерам — так работает «Твоим голосом». Вставляешь 5–8 постов, система вытаскивает лексику, длину фраз и характерные обороты и пишет новые тексты по этому профилю. Одно условие: примеры должны быть твоими, а не причёсанными копирайтером, — иначе паспорт голоса соберётся по стилю копирайтера."}}]}</script>
+  <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/favicon.png">
+<!-- Yandex.Metrika counter — ЗАПУСКАЕТСЯ ТОЛЬКО ПОСЛЕ СОГЛАСИЯ.
+     Правовой аудит 04.08 (высокий риск #03): счётчик стартовал в <head>, то есть трекер
+     ставил cookie раньше, чем человек вообще увидел баннер. Согласие, полученное после
+     обработки, юридически не согласие. Теперь загрузка — функция, и зовёт её только кнопка
+     «Принять». noscript-пиксель убран по той же причине: он срабатывал вообще без спроса. -->
+<script type="text/javascript">
+function loadMetrika(){
+    if (window.__ymLoaded) return; window.__ymLoaded = true;
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=110748703', 'ym');
+    ym(110748703, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", accurateTrackBounce:true, trackLinks:true});
+}
+</script>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<aside id="vosstanovlenie" role="status" data-nosnippet style="position:relative;z-index:1000;background:#fff3cd;color:#382b00;padding:14px 20px;text-align:center;font:15px/1.5 system-ui,sans-serif">Сайт и статьи доступны. Кабинет, генерация и проверка текста временно недоступны — восстанавливаем сервис.</aside>
+<!-- 18.10.2026: пауза до января (Костя: «плашку мини»); убрать при открытии вместе с SERVIS_PAUZA -->
+<div id="pauza-bar" style="background:#FFF6E0;color:#5B4A1A;text-align:center;font-size:13px;line-height:1.35;padding:5px 12px;border-bottom:1px solid #F1E2B8">Открытие сервиса — в январе · <a href="https://max.ru/id100402632500_biz" target="_blank" rel="noopener" style="color:#5B4A1A;text-decoration:underline">сообщим в канале MAX</a></div>
+
+
+<nav><div class="nav-in">
+  <div class="logo">
+    <svg width="30" height="30" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0a7d56"/><g fill="#fff"><rect x="140" y="216" width="34" height="80" rx="17"/><rect x="196" y="176" width="34" height="160" rx="17"/><rect x="252" y="128" width="34" height="256" rx="17"/><rect x="308" y="176" width="34" height="160" rx="17"/><rect x="364" y="216" width="34" height="80" rx="17"/></g></svg>
+    Твоим голосом
+  </div>
+  <div class="nav-links">
+    <a href="#how">Как работает</a><a href="#why">Преимущества</a><a href="#price">Тарифы</a><a href="#faq">Вопросы</a><a href="/blog/">Блог</a><a class="nav-ii" href="/proverka-teksta-na-ii.html">Проверка на ИИ</a><a href="https://cabinet.tvoimgolosom.ru/login">Войти</a>
+  </div>
+  <a href="https://cabinet.tvoimgolosom.ru/signup" class="btn btn-fill">Начать бесплатно</a>
+</div></nav>
+
+<!-- HERO -->
+<header class="hero"><div class="wrap"><div class="hero-in">
+  <div class="hero-l">
+    <span class="eyebrow reveal">не чат с промптами — контент-процесс в твоём голосе</span>
+    <h1 class="h-display reveal">Загрузи 5 постов — получай посты в своём голосе на каждый день</h1>
+    <p class="body reveal">Система собирает твой голос по 5–8 постам и пишет новые на каждый день — по твоей теме или по контент-плану. Двухуровневая проверка вычищает штампы и «AI-язык», прежде чем текст дойдёт до тебя — ты только одобряешь и публикуешь. Первый пост — за 5 минут после старта.</p>
+    <div class="hero-cta reveal">
+      <a href="https://cabinet.tvoimgolosom.ru/signup" class="btn btn-fill">Получить первый пост в своём голосе</a>
+      <button class="btn btn-ghost" onclick="go('#cfg')">Собрать свой голос</button>
+    </div>
+    <div class="reveal hero-nocard">Бесплатно и без карты · снимем твой голос по твоим постам · 5&nbsp;постов и 1&nbsp;переписывание</div>
+    <div class="reveal" style="margin-top:12px"><a class="ya-link" href="https://cabinet.tvoimgolosom.ru/auth/yandex">или войти через <b>Яндекс&nbsp;ID</b></a><span class="ya-link"> · </span><a class="ya-link vk-link" href="https://cabinet.tvoimgolosom.ru/auth/vk"><b>ВКонтакте</b> →</a></div>
+    <div class="hero-stats reveal">
+      <span><b>5</b> постов бесплатно</span><span><b>2</b> уровня анти-слоп</span>
+      <span><b>7</b> площадок</span><span><b>5 мин</b> до 1-го поста</span>
+    </div>
+    <div class="reveal" style="margin-top:14px;display:inline-flex;align-items:center;gap:.5rem;background:rgba(14,159,110,.08);border:1px solid rgba(14,159,110,.3);border-radius:10px;padding:.5rem .8rem;font-size:14px;line-height:1.4">
+      <span style="font-size:1.1rem">🇷🇺</span><span><b>Российский контур: тексты обрабатываются в России.</b> Генерация идёт в российском облаке, за границу ничего не передаётся. Что вносить в сервис — решаешь ты и под свою ответственность. Данные других людей — клиентов, пациентов, доверителей — вносить нельзя, если человек по ним узнаваем.</span>
+    </div>
+  </div>
+  <div class="hero-r"><canvas id="constellation"></canvas></div>
+</div></div></header>
+
+<!-- FOR WHOM -->
+<section class="sec" id="forwhom"><div class="wrap">
+  <span class="eyebrow reveal">для кого</span>
+  <h2 class="h-sec reveal" style="margin-top:14px">Для всех, кому контент = деньги, <br>но писать некогда</h2>
+  <div class="chips">
+    <span class="pill reveal">психологи</span><span class="pill reveal">коучи</span><span class="pill reveal">эксперты</span>
+    <span class="pill reveal">предприниматели</span><span class="pill reveal">бренды и магазины</span><span class="pill reveal">блогеры</span>
+    <span class="pill reveal">SMM и агентства</span><span class="pill reveal">инфобизнес</span><span class="pill reveal">наставники</span>
+    <span class="pill reveal">фрилансеры и услуги</span>
+  </div>
+</div></section>
+
+<!-- HOW -->
+<section class="sec" id="how"><div class="wrap">
+  <span class="eyebrow reveal">как это работает</span>
+  <h2 class="h-sec reveal" style="margin-top:14px">От голоса до готового поста — 4 шага</h2>
+  <div class="steps">
+    <div class="step hairline reveal"><div class="n">01</div><h4>Заведи голос</h4><p>Регистрация бесплатно, без карты. Загрузи 5–8 своих постов — или возьми готовый стиль из базы. Система снимает твой голос.</p></div>
+    <div class="step hairline reveal"><div class="n">02</div><h4>Первые посты — в тот же день</h4><p>Как правило, в день регистрации система пишет посты в твоём голосе. Докрути 12 ползунками, как ты звучишь.</p></div>
+    <div class="step hairline reveal"><div class="n">03</div><h4>Тройная проверка</h4><p>Фильтр ловит канцелярит и клише, AI-судья возвращает шаблонное на переписывание, а если текст так и не дотянул — покажет его с пометкой. А скептик-читатель показывает, чем возразит аудитория, — закрываешь возражения до публикации.</p></div>
+    <div class="step hairline reveal"><div class="n">04</div><h4>Одобрил → опубликовал</h4><p>В один клик в VK-сообщество или MAX-канал, в Telegram — вставкой готового текста. Минута вместо двух часов.</p></div>
+  </div>
+</div></section>
+
+<!-- КАРТА ВОЗМОЖНОСТЕЙ (граф) -->
+<section class="sec" id="map"><div class="wrap">
+  <span class="eyebrow reveal">карта возможностей</span>
+  <h2 class="h-sec reveal" style="margin-top:14px">Одна система вокруг твоего голоса</h2>
+  <p class="body reveal" style="margin-top:14px">Всё связано: голос по примерам, анти-слоп, контент-план, публикация, визуал и мультиголос. Наведи на любой узел — покажет, что он делает.</p>
+  <div class="graph-wrap reveal" style="margin-top:28px"><canvas id="featgraph"></canvas><span class="graph-tag">/ как всё связано</span><span class="graph-hint"><span class="gh-mysh">двигай мышью · наведи на узел</span><span class="gh-palec">нажми на узел</span></span></div>
+</div></section>
+
+<!-- CONFIGURATOR -->
+<section class="sec" id="cfg"><div class="wrap">
+  <span class="eyebrow reveal">живой конфигуратор</span>
+  <h2 class="h-sec reveal" style="margin-top:14px">Один пост — разные голоса. Меняй вживую.</h2>
+  <p class="body reveal" style="margin-top:14px">Выбери аудиторию — или собери голос ползунками. Пост справа переписывается на глазах.</p>
+  <div id="cfg-banner" class="hairline reveal" style="display:none;max-width:640px;margin-top:18px;color:var(--lichen);padding:.8rem 1rem;font-size:14px">✓ Профиль собран по твоему посту. Крути ползунки — нащупай стиль.</div>
+  <div class="cfg-grid">
+    <div>
+      <div style="font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ash);margin:0 0 8px 2px">Аудитория</div>
+      <div class="personas" id="audiences"></div>
+      <div class="sliders hairline" id="sliders" style="margin-top:18px"></div>
+    </div>
+    <div class="pv-card hairline">
+      <div class="pv-top"><div class="pv-mark">◇</div><div><div class="pv-name">Твой голос</div><div class="pv-h">предпросмотр поста</div></div></div>
+      <div class="pv-text" id="pv-text"></div>
+      <span class="badge">✓ прошёл анти-слоп + AI-судью</span>
+    </div>
+  </div>
+  <div class="reveal" style="margin-top:20px;border:1px solid var(--line);border-radius:var(--r);padding:20px 22px">
+    <div style="font-weight:700;font-size:16px;margin-bottom:6px">🎭 Не хочешь крутить ползунки? Возьми готовый голос</div>
+    <p class="body" style="max-width:none;margin:0 0 12px;font-size:14px">В кабинете — <b>больше 40 готовых стилей</b>: от делового и тёплого до дерзкого и по мотивам русской классики. Примеряются к твоей теме одним кликом, можно комбинировать со своим голосом.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:13px">
+      <span style="border:1px solid var(--line2);border-radius:999px;padding:5px 12px;color:var(--ash)">💼 Экспертные: чёткий разбор, эксперт-практик</span>
+      <span style="border:1px solid var(--line2);border-radius:999px;padding:5px 12px;color:var(--ash)">🤝 Тёплые: душевная история, наставник</span>
+      <span style="border:1px solid var(--line2);border-radius:999px;padding:5px 12px;color:var(--ash)">🔥 Дерзкие: панч, провокатор, ирония</span>
+      <span style="border:1px solid var(--line2);border-radius:999px;padding:5px 12px;color:var(--ash)">🎨 Необычные: сторителлер у костра, стендап, дзен-наставник, письмо другу, репортёр</span>
+      <span style="border:1px solid var(--line2);border-radius:999px;padding:5px 12px;color:var(--ash)">📖 По мотивам классики: ясная проза, народный распев, долгий период</span>
+    </div>
+  </div>
+  <p class="reveal" style="margin-top:10px;font-size:12.5px;color:var(--smoke);line-height:1.5;max-width:70ch">Примеры на этом экране — демонстрационные: показывают, как меняется стиль при разных настройках, и не являются гарантией конкретного результата. Текст под ваш голос, нишу и тему система собирает индивидуально, качество зависит от загруженных вами примеров; итоговый пост вы всегда проверяете и одобряете сами. Стили «по мотивам классики» — авторская стилизация, а не воспроизведение произведений авторов.</p>
+  <div class="hookbox hairline reveal">
+    <textarea id="hook-input" class="ym-disable-keys" aria-label="Ваш пост для разбора голоса" placeholder="Вставь свой пост — узнай свой голос…"></textarea>
+    <button class="btn btn-fill" id="hook-btn">Узнать голос</button>
+    <div id="hook-action" style="flex-basis:100%"></div>
+  </div>
+</div></section>
+
+<!-- CUBE BAND (между блоками) -->
+<section style="padding:24px 0"><div class="wrap">
+  <canvas id="cubeband" style="width:100%;height:180px;display:block"></canvas>
+</div></section>
+
+<!-- BEFORE/AFTER -->
+<section class="sec" id="ba"><div class="wrap">
+  <span class="eyebrow reveal">познавательно</span>
+  <h2 class="h-sec reveal" style="margin-top:14px">Живой текст против слопа</h2>
+  <p class="body reveal" style="margin-top:8px;font-size:14px">Выбери аудиторию выше в конфигураторе — пример меняется под неё. <b class="plum">Плюс сверху накладываем твой стиль</b> (или играем стилями), чтобы твоей аудитории не было скучно.</p>
+  <div class="ba">
+    <div class="ba-card hairline ba-slop reveal"><div class="ba-tag">✗ Слоп — так пишет обычная нейросеть</div><span id="ba-slop-txt">В современном мире эта тема играет ключевую роль. Не секрет, что многие сталкиваются с трудностями. Важно понимать, что вопрос актуален. Давайте разберёмся вместе.</span></div>
+    <div class="ba-card hairline ba-live reveal"><div class="ba-tag">✓ Живой — твой голос</div><span id="ba-live-txt">Он снова не заметил. Ты привыкла.</span></div>
+  </div>
+  <p class="insight reveal">Убери имя автора. Если текст подойдёт любому — это слоп.<br>Если его не отклеить от конкретного человека — он живой.</p>
+</div></section>
+
+<!-- ПРОВЕРКА ТЕКСТА НА ИИ (15.10): бесплатный инструмент — отдельной полосой, а не среди «частых запросов» (Костя) -->
+<section class="sec" id="proverka" style="padding-top:0"><div class="wrap">
+  <div class="hairline reveal" style="padding:24px 26px;border-radius:24px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(180deg,rgba(14,159,110,.08),transparent)">
+    <div style="max-width:60ch">
+      <span class="eyebrow">бесплатно · без регистрации</span>
+      <h3 style="font-weight:600;font-size:clamp(1.3rem,3vw,1.75rem);line-height:1.15;letter-spacing:-.02em;margin:10px 0 6px">Проверь свой текст на приметы нейросети</h3>
+      <p class="body">Вставь пост или статью — покажем шаблонные фразы, канцелярит, ровный ритм и объясним каждую находку. Текст не сохраняем.</p>
+    </div>
+    <a href="/proverka-teksta-na-ii.html" class="btn btn-fill">Проверить текст</a>
+  </div>
+</div></section>
+
+<!-- BENEFITS -->
+<section class="sec" id="why"><div class="wrap">
+  <span class="eyebrow reveal">почему мы, а не ChatGPT</span>
+  <h2 class="h-sec reveal" style="margin-top:14px">ChatGPT пишет похоже на тебя. <br>Мы пишем тобой.</h2>
+  <div class="bento">
+    <div class="bcard hairline reveal"><div class="ic">●</div><h4>Твой голос — на ползунках</h4><p>Паспорт из твоих примеров + 12 ползунков и любимые слова. Докрути, как ты звучишь. Узнаётся с трёх строк.</p></div>
+    <div class="bcard hairline reveal"><div class="ic">●</div><h4>База готовых голосов</h4><p>Не хочешь настраивать — возьми готовый стиль: экспертный, тёплый, дерзкий или по мотивам классики. Одним кликом.</p></div>
+    <div class="bcard hairline reveal"><div class="ic">●</div><h4>Двухуровневый анти-слоп</h4><p>Фильтр режет канцелярит. AI-судья ловит коуч-клише. Живой текст, не шаблон.</p></div>
+    <div class="bcard hairline reveal"><div class="ic">●</div><h4>Публикация в 1 клик</h4><p>Подключи VK-сообщество или MAX-канал — и публикуешь одобренный пост из кабинета одной кнопкой. Для Telegram — копирование готового текста тоже одной кнопкой.</p></div>
+    <div class="bcard hairline reveal"><div class="ic">●</div><h4>Несколько голосов бренда</h4><p>Ведёшь разные направления или бизнесы — до 7 отдельных голосов, у каждого свой стиль и лента.</p></div>
+    <div class="bcard hairline reveal"><div class="ic">●</div><h4>Первые посты — быстро</h4><p>Собрал голос — и посты, как правило, в тот же день. Минута вместо двух часов.</p></div>
+    <div class="bcard hairline reveal"><div class="ic">●</div><h4>Под каждую площадку</h4><p>Своя длина и стиль для Telegram, Instagram, Threads, VK, X, vc.ru и Дзена.</p></div>
+    <div class="bcard hairline reveal"><div class="ic">●</div><h4>Пишет по твоим примерам</h4><p>Опирается на твои 5–8 постов — лексику, ритм, обороты; 👍/👎 уточняют следующий.</p></div>
+    <div class="bcard hairline reveal"><div class="ic">●</div><h4>Контент-план на неделю</h4><p>Не знаешь, о чём писать — система подберёт темы под твою нишу и распишет неделю. Ты только правишь и одобряешь.</p></div>
+    
+</div></section>
+
+<!-- НОВОЕ: ПРОВЕРКИ И КАНАЛЫ -->
+<section class="sec" id="new"><div class="wrap">
+  <span class="eyebrow reveal">новое в сервисе</span>
+  <h2 class="h-sec reveal" style="margin-top:14px">Не только пишет — <br>ещё и проверяет.</h2>
+  <p class="body reveal" style="margin-top:14px">Пост мало написать в твоём голосе — важно не подставиться под претензии и довести его до нужной площадки. Это система теперь берёт на себя.</p>
+  <div class="bento">
+    <div class="bcard hairline reveal"><div class="ic">🧐</div><h4>Взгляд скептика</h4><p>Показывает, чем читатель может возразить на пост, — и ты закрываешь эти возражения заранее, пока текст ещё у тебя. Отдельный слой проверки, а не просто генерация.</p></div>
+    <div class="bcard hairline reveal"><div class="ic">🛡️</div><h4>Мои стоп-слова</h4><p>Задаёшь, чего тебе нельзя обещать и писать — например, гарантию результата. Система сверяет каждый пост с твоими стопами и предупреждает до публикации. Подстраховка по ФАС и закону о правах потребителей.</p></div>
+    <div class="bcard hairline reveal"><div class="ic">🛒</div><h4>Карточки для Ozon и WB</h4><p>Кроме соцсетей — продающие описания товаров для Ozon и Wildberries: в голосе бренда и по правилам площадок. Тот же голос, другой формат.</p></div>
+    <div class="bcard hairline reveal"><div class="ic">💬</div><h4>Публикация в MAX</h4><p>К VK добавился мессенджер MAX. Одобрил пост — он уходит в канал в один клик, как и во ВКонтакте.</p></div>
+    <div class="bcard hairline reveal"><div class="ic">🔒</div><h4>Только твой канал</h4><p>VK подключается ключом твоего сообщества, MAX-канал — через поддержку: чужой привязать не выйдет. В Telegram сервис сам ничего не отправляет.</p></div>
+  </div>
+</div></section>
+
+<!-- ГОЛОС БРЕНДА vs НЕЙРОСЕТИ -->
+<section class="sec" id="vs-ai"><div class="wrap">
+  <span class="eyebrow reveal">голос бренда vs нейросети</span>
+  <h2 class="h-sec reveal" style="margin-top:14px">Нейросеть пишет текст. <br>Мы пишем тобой.</h2>
+  <p class="body reveal" style="margin-top:14px">Любой из этих движков напишет пост. Но «звучит как ты», фильтр русских штампов, план и публикация — это уже надстройка, а не сама модель. Вот честно, кто что умеет.</p>
+
+  <style>
+  .cmp-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:36px;border-radius:var(--r);border:1px solid var(--line)}
+  .cmp{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+  .cmp th,.cmp td{padding:14px 16px;text-align:center;border-bottom:1px solid var(--line2);white-space:nowrap}
+  .cmp thead th{position:sticky;top:0;background:var(--void);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--ash);z-index:2}
+  .cmp th.cmp-name,.cmp td.cmp-name{text-align:left;position:sticky;left:0;background:var(--void);z-index:1;white-space:normal;min-width:150px}
+  .cmp thead th.cmp-name{z-index:3}
+  .cmp tbody tr:last-child td{border-bottom:none}
+  .cmp .cmp-name b{font-weight:500;color:var(--bone)}
+  .cmp .cmp-name span{display:block;font-size:12px;color:var(--smoke);margin-top:2px;letter-spacing:.01em}
+  .cmp .yes{color:var(--plum);font-weight:600}
+  .cmp .no{color:var(--smoke)}
+  .cmp .part{color:var(--ash);font-size:12.5px;white-space:normal;line-height:1.35}
+  .cmp .r-us td,.cmp .r-us td.cmp-name{background:rgba(14,159,110,.05)}
+  /* ТЕЛЕФОН: таблица → карточки.
+     Замер 30.07 на 375 px: из 6 колонок влезали 2 — «Инструмент» и «Пишет пост». Прокрутка вбок
+     формально была (overflow-x:auto), но подсказки, что таблица едет, не было никакой, а за краем
+     оставались ровно те колонки, ради которых таблица и стоит на странице: «Твой голос по
+     примерам», «Анти-слоп», «В РФ без VPN». Люди таблицы вбок не листают — значит для половины
+     трафика этого блока просто не существовало.
+     Разворачиваем каждую строку в карточку: название инструмента заголовком, дальше пары
+     «колонка — значение». Названия колонок берём из CSS (::before), HTML не трогаем. */
+  @media (max-width:600px){
+    .cmp-scroll{overflow-x:visible;border:none;border-radius:0}
+    .cmp{min-width:0;width:100%;display:block;font-size:15px}
+    .cmp thead{display:none}
+    .cmp tbody,.cmp tr,.cmp td{display:block;width:auto}
+    .cmp tr{border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;padding:4px 0;background:var(--void)}
+    .cmp tr.r-us{border-color:rgba(14,159,110,.45)}
+    .cmp td{border-bottom:1px solid var(--line2);text-align:right;white-space:normal;
+            padding:10px 14px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+    .cmp tr td:last-child{border-bottom:none}
+    .cmp td.cmp-name{position:static;text-align:left;display:block;padding:12px 14px 10px;
+                     border-bottom:1px solid var(--line2);min-width:0}
+    /* подпись колонки перед значением — порядок ячеек в строке фиксирован разметкой */
+    .cmp td:not(.cmp-name)::before{content:attr(data-col);color:var(--ash);font-size:12px;
+        text-transform:uppercase;letter-spacing:.04em;text-align:left;flex:1 1 auto}
+    .cmp td:not(.cmp-name){flex-wrap:wrap}
+    .cmp .part{text-align:right;flex:0 1 auto}
+  }
+  .cmp .r-us .cmp-name b{color:var(--plum)}
+  .cmp .r-us td{border-bottom:1px solid rgba(14,159,110,.22)}
+  @media(max-width:520px){.cmp th,.cmp td{padding:12px 12px}}
+  </style>
+
+  <div class="cmp-scroll reveal">
+    <table class="cmp">
+      <thead>
+        <tr>
+          <th class="cmp-name">Инструмент</th>
+          <th>Пишет пост</th>
+          <th>Русский</th>
+          <th>Твой голос<br>по примерам</th>
+          <th>Анти-слоп</th>
+          <th>В РФ<br>без VPN</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="r-us">
+          <td class="cmp-name"><b>Твоим голосом</b><span>tvoimgolosom.ru</span></td>
+          <td data-col="Пишет пост" class="yes">✓</td><td data-col="Русский" class="yes">✓</td><td data-col="Твой голос" class="yes">✓</td><td data-col="Анти-слоп" class="yes">✓</td><td data-col="В РФ без VPN" class="yes">✓</td>
+        </tr>
+        <tr>
+          <td class="cmp-name"><b>ChatGPT</b><span>OpenAI</span></td>
+          <td data-col="Пишет пост" class="yes">✓</td><td data-col="Русский" class="yes">✓</td><td data-col="Твой голос" class="part">промптом, голос плывёт</td><td data-col="Анти-слоп" class="no">—</td><td data-col="В РФ без VPN" class="no">—</td>
+        </tr>
+        <tr>
+          <td class="cmp-name"><b>Claude</b><span>Anthropic</span></td>
+          <td data-col="Пишет пост" class="yes">✓</td><td data-col="Русский" class="yes">✓</td><td data-col="Твой голос" class="part">промптом, голос плывёт</td><td data-col="Анти-слоп" class="no">—</td><td data-col="В РФ без VPN" class="no">—</td>
+        </tr>
+        <tr>
+          <td class="cmp-name"><b>Gemini</b><span>Google</span></td>
+          <td data-col="Пишет пост" class="yes">✓</td><td data-col="Русский" class="yes">✓</td><td data-col="Твой голос" class="part">промптом, голос плывёт</td><td data-col="Анти-слоп" class="no">—</td><td data-col="В РФ без VPN" class="no">—</td>
+        </tr>
+        <tr>
+          <td class="cmp-name"><b>YandexGPT / Алиса</b><span>Яндекс</span></td>
+          <td data-col="Пишет пост" class="yes">✓</td><td data-col="Русский" class="yes">✓</td><td data-col="Твой голос" class="no">—</td><td data-col="Анти-слоп" class="no">—</td><td data-col="В РФ без VPN" class="yes">✓</td>
+        </tr>
+        <tr>
+          <td class="cmp-name"><b>GigaChat</b><span>Сбер</span></td>
+          <td data-col="Пишет пост" class="yes">✓</td><td data-col="Русский" class="yes">✓</td><td data-col="Твой голос" class="no">—</td><td data-col="Анти-слоп" class="no">—</td><td data-col="В РФ без VPN" class="yes">✓</td>
+        </tr>
+        <tr>
+          <td class="cmp-name"><b>DeepSeek</b><span>DeepSeek</span></td>
+          <td data-col="Пишет пост" class="yes">✓</td><td data-col="Русский" class="yes">✓</td><td data-col="Твой голос" class="no">—</td><td data-col="Анти-слоп" class="no">—</td><td data-col="В РФ без VPN" class="part">сайт капризит к РФ-IP</td>
+        </tr>
+        <tr>
+          <td class="cmp-name"><b>Grok</b><span>xAI</span></td>
+          <td data-col="Пишет пост" class="yes">✓</td><td data-col="Русский" class="yes">✓</td><td data-col="Твой голос" class="part">промптом, голос плывёт</td><td data-col="Анти-слоп" class="no">—</td><td data-col="В РФ без VPN" class="no">—</td>
+        </tr>
+        <tr>
+          <td class="cmp-name"><b>Qwen</b><span>Alibaba</span></td>
+          <td data-col="Пишет пост" class="yes">✓</td><td data-col="Русский" class="yes">✓</td><td data-col="Твой голос" class="no">—</td><td data-col="Анти-слоп" class="no">—</td><td data-col="В РФ без VPN" class="part">местами, нестабильно</td>
+        </tr>
+        <tr>
+          <td class="cmp-name"><b>Llama и локальные</b><span>Meta и др., офлайн</span></td>
+          <td data-col="Пишет пост" class="yes">✓</td><td data-col="Русский" class="part">слабее в русском</td><td data-col="Твой голос" class="no">—</td><td data-col="Анти-слоп" class="no">—</td><td data-col="В РФ без VPN" class="part">да, но своё железо</td>
+        </tr>
+        <tr>
+          <td class="cmp-name"><b>Mistral</b><span>Mistral AI</span></td>
+          <td data-col="Пишет пост" class="yes">✓</td><td data-col="Русский" class="part">слабее в русском</td><td data-col="Твой голос" class="no">—</td><td data-col="Анти-слоп" class="no">—</td><td data-col="В РФ без VPN" class="no">—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cmp-cols reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:32px">
+    <p class="body" style="max-width:none;margin:0">Смотри, что получается. «Пишет пост» и «русский» умеют почти все — это и есть движок, и он давно не проблема. А вот три правые колонки почти пустые у всех: <b class="plum">твой голос по примерам, анти-слоп под русские штампы и работу в один клик из РФ</b> ни одна модель сама не даёт. В промпт можно вставить свои тексты и попросить «пиши как я» — но голос расползается уже к третьему-четвёртому посту, а «важно понимать» и «давайте разберёмся» лезут обратно каждый раз.</p>
+    <p class="body" style="max-width:none;margin:0">Мы не соревнуемся с моделями — мы стоим сверху. Нейросеть остаётся движком, а «Твоим голосом» добавляет то, ради чего ты и читаешь эту страницу: паспорт голоса по твоим 5–8 постам, двухуровневый анти-слоп, контент-план и публикацию. Генерируем в российском облаке — поэтому русский и работа из РФ без VPN у нас в правой колонке тоже стоят. Ты один раз показываешь, как ты звучишь, — дальше это держится через сотни постов, а не собирается заново каждым промптом.</p>
+  </div>
+  <style>@media(max-width:640px){.cmp-cols{grid-template-columns:1fr!important;gap:16px!important}}</style>
+
+  <p class="reveal" style="margin-top:16px;font-size:12.5px;color:var(--smoke);line-height:1.5;max-width:70ch"><sup>*</sup> Нейросети в таблице — это инструменты, а не сервисы-конкуренты; сравниваем подход (голос по примерам + анти-слоп + план + публикация), а не бренды услуг. Возможности, языки и доступность сторонних моделей у всех разные и часто меняются — доступ «без VPN» зависит от способа входа, региона и оплаты. Данные актуальны на июль 2026, перед выбором сверяйся с их текущими условиями.</p>
+</div></section>
+
+<!-- PRICING -->
+<section class="sec" style="padding-top:0"><div class="wrap">
+  </div></section>
+
+<section class="sec" id="price"><div class="wrap">
+  <span class="eyebrow reveal">тарифы</span>
+  <h2 class="h-sec reveal" style="margin-top:14px">Бесплатно, без карты. <br>Дальше — от <span id="pz-from">825 ₽</span>/мес.</h2>
+  <p class="body reveal" style="margin-top:14px">Тариф = сколько голосов бренда ведёшь. Проверка качества (анти-слоп + AI-судья) и публикация в VK и MAX в один клик — на всех тарифах.</p>
+  <!-- Переключатель контура. До него витрина показывала только российские цены, и человек,
+       которому нужен дешёвый вариант, просто не знал, что он есть. -->
+  <!-- Переход на глобальный контур. Тумблер показывает цены, но человек должен видеть, что это
+       ОТДЕЛЬНЫЙ сайт со своими условиями и своей офертой, а не просто другая колонка цифр. -->
+  
+    <div id="zt-note" style="font-size:13.5px;color:var(--ash);max-width:64ch;text-align:center;line-height:1.5">
+      Тексты обрабатываются в России, за границу не передаются. Нужен, когда «данные в РФ» — требование закона.
+    </div>
+  </div>
+  <!-- 29.09 (pricing-strategy, «да» Кости): переключатель периода. По умолчанию год — деньги сразу,
+       а год при полной выборке лимитов ещё в плюсе (scripts/ekonomika.py); скидку больше 17% не давать. -->
+  <div id="per-tgl" style="display:flex;justify-content:center;gap:6px;margin:16px 0 6px">
+    <button id="per-m" type="button" onclick="setPeriod('m')">Помесячно</button>
+    <button id="per-y" type="button" onclick="setPeriod('y')">За год −17%</button>
+  </div>
+  <div class="price-grid">
+    <div class="pcard hairline reveal"><div class="ptag">Пробный</div><div class="price">0 ₽</div><div class="pdesc">Снять свой голос и попробовать его в деле.</div>
+      <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>без карты</div>
+      <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>снятие голоса по твоим примерам</div>
+      <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>5 постов и 1 переписывание</div>
+      <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>1 эфир до 60 минут → мысли и посты</div>
+      <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>1 ролик-анонс поста для сторис и Reels</div>
+      <div class="pli" style="opacity:.7"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M4 8h8" stroke="#888" stroke-width="2" fill="none"/></svg>переделки — на платных тарифах</div>
+      <button class="btn btn-fill" onclick="reg()">Начать бесплатно</button></div>
+    <div class="pcard hairline reveal"><div class="ptag">Старт</div><div class="price"><span id="pz-y-auto">825 ₽</span><small>/мес</small></div><div id="pz-s-auto" style="font-size:12px;color:var(--smoke);margin:-2px 0 6px">9 900 ₽ за год · помесячно 990 ₽</div><div class="pdesc">1 голос бренда, контент каждый день.</div>
+      <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>1 голос бренда</div>
+      <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>30 постов и 10 переписываний в месяц</div>
+      <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>эфир → посты: 2 часа записи в месяц</div>
+      <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>ролик-анонсы постов: 12 в месяц</div>
+      <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>публикация в VK в 1 клик</div>
+      <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>анти-слоп + AI-судья</div>
+      <button class="btn btn-ghost" onclick="tgPlan('Старт 990')">Выбрать</button></div>
+    <div class="pcard hairline feat reveal"><div class="ptag">Стандарт · популярный</div><div class="price plum"><span id="pz-y-sampled">1 658 ₽</span><small>/мес</small></div><div id="pz-s-sampled" style="font-size:12px;color:var(--smoke);margin:-2px 0 6px">19 900 ₽ за год · помесячно 1 990 ₽</div><div class="pdesc">3 голоса бренда — 3 направления.</div>
+      <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>3 голоса бренда</div>
+      <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>75 постов и 30 переписываний в месяц на все голоса</div>
+      <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>эфир → посты: 5 часов записи в месяц</div>
+      <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>ролик-анонсы постов: 30 в месяц</div>
+      <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>всё из «Старта»</div>
+      <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>3 ленты и контент-плана</div>
+      <button class="btn btn-fill" onclick="tgPlan('Стандарт 1990')">Выбрать</button></div>
+    <div class="pcard hairline reveal"><div class="ptag">Премиум</div><div class="price"><span id="pz-y-manual">3 325 ₽</span><small>/мес</small></div><div id="pz-s-manual" style="font-size:12px;color:var(--smoke);margin:-2px 0 6px">39 900 ₽ за год · помесячно 3 990 ₽</div><div class="pdesc">7 голосов — для агентств.</div>
+      <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>7 голосов бренда</div>
+      <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>всё из «Стандарта»</div>
+      <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>147 постов и 70 переписываний в месяц на все голоса</div>
+      <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>эфир → посты: 10 часов записи в месяц</div>
+      <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>ролик-анонсы постов: 60 в месяц</div>
+      <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>первый в очереди, когда сервис загружен</div>
+      <button class="btn btn-ghost" onclick="tgPlan('Премиум 3990')">Выбрать</button></div>
+  </div>
+  <p id="per-bonus" class="body reveal" style="margin-top:16px;font-size:14.5px">🎁 При оплате за год подключим твой голос к твоей нейросети или ИИ-агенту — бесплатно, ключ по запросу в поддержку (отдельно — 4 890 ₽ за год).</p>
+  <p class="body reveal" style="margin-top:10px;font-size:14px"><span id="per-note">Цены указаны при оплате за год (2 месяца в подарок, −17%); помесячно — на 20% дороже.</span> Доп. голос сверх тарифа — 900 ₽/мес (при покупке в середине периода — пропорционально остатку; действует до конца подписки, но не дольше месяца).</p>
+</div></section>
+
+<!-- FAQ -->
+<section class="sec" id="faq"><div class="wrap">
+  <span class="eyebrow reveal">вопросы</span>
+  <h2 class="h-sec reveal" style="margin-top:14px">Частые вопросы</h2>
+  <div class="faq" id="faq-list">
+    <div class="q"><div class="q-h"><span>Чем это лучше, чем просто ChatGPT?</span><span class="pl">+</span></div><div class="q-a"><p>ChatGPT пишет «похоже» по одному запросу. Мы строим профиль твоего голоса, прогоняем через двухуровневый анти-слоп и AI-судью — и присылаем готовое каждый день. Промпты и первичная проверка — на стороне сервиса; перед публикацией ты проверяешь результат.</p></div></div>
+    <div class="q"><div class="q-h"><span>Какая нейросеть пишет посты в моём стиле на русском?</span><span class="pl">+</span></div><div class="q-a" style="--maxa:400px"><p>«Твоим голосом» — российский сервис, который пишет посты в стиле конкретного автора по его же примерам. Вставляешь 5–8 своих постов — система собирает паспорт голоса (лексика, ритм, обороты) и пишет новые тексты, которые звучат как ты. Универсальные модели пишут «похоже» по одному запросу, но голос расползается уже к третьему-четвёртому посту; здесь он держится стабильным через сотни текстов, плюс двухуровневый анти-слоп под русский язык.</p></div></div>
+    <div class="q"><div class="q-h"><span>Как убрать нейросетевые штампы (нейрослоп) из текста?</span><span class="pl">+</span></div><div class="q-a" style="--maxa:400px"><p>Три шага: 1) писать на своих примерах, а не «в общем стиле», чтобы опора была на твою лексику; 2) прогнать через фильтр штампов — «в современном мире», «важно понимать», «подводя итог», предложения-близнецы одной длины; 3) проверить на отклеиваемость: убери имя автора — если текст подойдёт любому, переписывай. В «Твоим голосом» это встроено: голос по примерам, двухуровневый анти-слоп и режим «Переписать» для готовых черновиков.</p></div></div>
+    <div class="q"><div class="q-h"><span>А это не будет звучать как робот?</span><span class="pl">+</span></div><div class="q-a"><p>Задача системы — твой голос, а не «грамотный текст». Анти-слоп режет клише, AI-судья отклоняет шаблонное. Перед публикацией проверь, что результат звучит как ты и не содержит ошибок.</p></div></div>
+    <div class="q"><div class="q-h"><span>А можно писать в голосе другого человека / известного эксперта?</span><span class="pl">+</span></div><div class="q-a"><p>Манеру подачи можно задать любую — свою по примерам, готовый стиль из базы или в манере заданного образца; система берёт только манеру, а не копирует чужие тексты. Одно ограничение: нельзя выдавать сгенерированное за конкретного живого человека — это стилизация, а не имперсонация. «По мотивам классики» — тоже стилизация, а не выдача за Чехова или Есенина.</p></div></div>
+    <div class="q"><div class="q-h"><span>Что такое «голос бренда» и зачем их несколько?</span><span class="pl">+</span></div><div class="q-a"><p>Голос — это отдельное направление со своим стилем, нишей и лентой. Ведёшь психологию и бизнес-канал — это два голоса, между ними переключаешься в кабинете. Сколько голосов доступно — зависит от тарифа (1 / 3 / 7).</p></div></div>
+    <div class="q"><div class="q-h"><span>Подходит для разных соцсетей и ниш?</span><span class="pl">+</span></div><div class="q-a"><p>Да. Любая ниша и бизнес, своя длина и стиль для Telegram, Instagram, Threads, VK, X, vc.ru и Дзена.</p></div></div>
+    <div class="q"><div class="q-h"><span>Что если мне не нравится пост?</span><span class="pl">+</span></div><div class="q-a"><p>👎 «Переделать» — система перепишет ту же тему, а по 👍 подстраивается и делает следующий точнее. Не понравилась тема — правишь её в плане и пересобираешь.</p></div></div>
+    <div class="q"><div class="q-h"><span>Чем это лучше, чем нанять копирайтера или SMM-агентство?</span><span class="pl">+</span></div><div class="q-a" style="--maxa:420px"><p>Копирайтер вживается в твой стиль два-три месяца, стоит от 15–30 тыс. ₽ в месяц, а уходит — и всё начинается заново с новым человеком. Система снимает голос по твоим 5–8 постам за пару минут и держит его стабильным через сотни текстов, а стоит в разы дешевле. Честно: для лонгридов, продающих страниц и интервью живой автор глубже — он вытащит историю, которой нет в твоих старых постах. Рабочая схема — ежедневный поток постов на системе, один-два больших текста в месяц у автора.</p></div></div>
+    <div class="q"><div class="q-h"><span>Чем это лучше обычных AI-генераторов постов?<sup>*</sup></span><span class="pl">+</span></div><div class="q-a" style="--maxa:460px"><p>Большинство генераторов задают стиль настройками — выбираешь «дружелюбный / деловой / экспертный» из списка, и любой автор в итоге звучит одинаково. Мы учимся не на настройках, а на твоих реальных текстах: паспорт голоса по 5–8 постам плюс двухуровневый анти-слоп под русский язык. У универсальных генераторов свои плюсы — больше площадок и форматов «на всё сразу». Но задачу «чтобы пост звучал как ты, а не как нейросеть» они, как правило, не ставят. Мы решаем только её — зато по-настоящему.</p></div></div>
+    <div class="q"><div class="q-h"><span>А чем вы лучше бесплатных нейросетей?<sup>*</sup></span><span class="pl">+</span></div><div class="q-a" style="--maxa:400px"><p>По цене бесплатные модели выигрывают — старт без денег, рубли, без VPN. Для черновиков и разовых текстов это нормально, и начать с них разумно. Но тон там — пресет, а не твой голос: любой эксперт звучит одинаково. И анти-слопа нет — штампы остаются. Мы берём деньги ровно за то, чего в них нет: голос по твоим примерам, фильтр русских клише плюс AI-судья, контент-план и публикация в один клик. Генерируем мы тоже в российском облаке — так что «русский и в РФ» у нас тоже есть.</p></div></div>
+    <div class="q"><div class="q-h"><span>Мои данные в безопасности? Тексты не уходят за границу?</span><span class="pl">+</span></div><div class="q-a" style="--maxa:360px"><p>ИИ работает на серверах российского облака, тексты обрабатываются в России и не передаются в зарубежные нейросети — это и спокойнее по конфиденциальности, и корректнее по закону для бизнеса в РФ. Твои посты-примеры нужны только для того, чтобы собрать твой голос, — мы не выдаём их третьим лицам и не используем в чужих аккаунтах. Про себя пиши что считаешь нужным; данные третьих лиц (истории клиентов, пациентов, доверителей) вписывать нельзя даже обезличенно, если человек узнаваем. Вход в кабинет по почте и паролю, пароль мы храним не сам, а его необратимый отпечаток — даже мы его не видим.</p></div></div>
+    <div class="q"><div class="q-h"><span>Мне всё равно придётся редактировать каждый пост?</span><span class="pl">+</span></div><div class="q-a" style="--maxa:340px"><p>Задача системы — чтобы правок было по минимуму, а не ноль. Текст проходит анти-слоп и AI-судью до того, как попадёт к тебе, — слабое и шаблонное отклоняется и переписывается автоматически. Обычно остаётся прочитать, поправить пару слов под сегодняшний контекст и одобрить — это минута вместо двух часов. Не понравился пост целиком — жмёшь «Переделать», и система пишет заново. Финальное слово всегда за тобой: без твоего «ок» ничего не публикуется.</p></div></div>
+    <div class="q"><div class="q-h"><span>Куда можно публиковать?</span><span class="pl">+</span></div><div class="q-a" style="--maxa:400px"><p>Во ВКонтакте и мессенджере MAX одобренный пост можно отправить кнопкой из кабинета после подключения площадки. Для Telegram — скопировать готовый текст и вставить его в канал самостоятельно: сервис не отправляет пост в Telegram. Для остальных площадок готовим версии под их формат — их ты тоже публикуешь сам. Логин и пароль от соцсетей нам не нужны.</p></div></div>
+    <div class="q"><div class="q-h"><span>Сколько своих постов нужно, чтобы система поняла мой голос?</span><span class="pl">+</span></div><div class="q-a" style="--maxa:340px"><p>Достаточно 5–8 постов, минимум — от трёх. Одно важное условие: примеры должны быть действительно твоими, а не причёсанными копирайтером, — иначе паспорт голоса соберётся по стилю копирайтера, а не по твоему. Чем живее и разнообразнее тексты, тем точнее получится паспорт голоса. Если своих постов пока нет — можно стартовать с готового стиля из базы и докрутить его ползунками.</p></div></div>
+    <div class="q"><div class="q-h"><span>Сколько это стоит и что входит в бесплатный период?</span><span class="pl">+</span></div><div class="q-a" style="--maxa:560px"><p>Бесплатно и без карты. В пробном: снимаем твой голос по твоим примерам, 5 постов в нём, 1 переписывание готового текста, 1 эфир до 60 минут (загружаешь запись эфира, получаешь из неё мысли и посты своим голосом) и 1 ролик-анонс — короткое видео из фраз готового поста для сторис и Reels. Переделки — уже на платных тарифах. Дальше от 990 ₽ в месяц за один голос бренда, а при оплате за год — от 825 ₽ в месяц (два месяца в подарок); тарифы постарше добавляют голоса. Автосписаний нет: продление — только по новой оплате, так что забыть и «влететь на списание» невозможно.</p></div></div>
+    <div class="q"><div class="q-h"><span>Можно вернуть деньги?</span><span class="pl">+</span></div><div class="q-a" style="--maxa:360px"><p>Да. Автосписаний нет, а за неиспользованный срок подписки вернём деньги пропорционально — за вычетом использованного периода и комиссии платёжной системы. Напиши в поддержку.</p></div></div>
+    <div class="q"><div class="q-h"><span>Посты кончились раньше конца месяца — что делать?</span><span class="pl">+</span></div><div class="q-a" style="--maxa:360px"><p>Докупи пакет в кабинете, «Тарифы и оплата»: 10 постов за 190 ₽ или 30 за 490 ₽. Докупленное не сгорает, тариф менять не нужно.</p></div></div>
+    <div class="q"><div class="q-h"><span>Можно забрать свой голос в свою нейросеть?</span><span class="pl">+</span></div><div class="q-a" style="--maxa:360px"><p>Да, двумя способами. Файлом — «пакет голоса» для ChatGPT, Claude или любой другой нейросети: 3 990 ₽ за первый голос, 1 990 ₽ за следующие, навсегда. Или подключением: твоя программа берёт у нас задание под твой голос и проверку готового текста — 4 890 ₽ за год (пакет голоса входит), а при годовой оплате любого тарифа — бесплатно.</p></div></div>
+    <div class="q"><div class="q-h"><span>Почему тексты из ChatGPT звучат как робот?</span><span class="pl">+</span></div><div class="q-a" style="--maxa:360px"><p>Модель обучена на миллиардах чужих текстов и по умолчанию выдаёт «среднее по больнице»: «давайте разберёмся», «в современном мире», ровные предложения одной длины. Твой голос — это твои словечки, рваный ритм, любимые заходы, и целиком в промпт их не упихнёшь: после пары правок модель всё равно съезжает обратно в шаблон. Лечится двумя вещами — работой по твоим примерам и фильтром, который отлавливает штампы до публикации.</p></div></div>
+    <div class="q"><div class="q-h"><span>Какая нейросеть лучше всего пишет по-русски?</span><span class="pl">+</span></div><div class="q-a" style="--maxa:380px"><p>Смотря что считать «хорошо»: грамотно — почти все, живо и в твоём голосе — почти никакие. GigaChat и YandexGPT натренированы на русском корпусе и не спотыкаются о падежи; ChatGPT и Claude сильнее в логике, но тащат в русский кальки с английского. Общая беда — гладкий безличный текст, который читатель узнаёт с первого абзаца. Поэтому выбирать стоит не модель, а обвязку вокруг неё: твои примеры на входе и фильтр русских штампов на выходе дают больше, чем переход с одной модели на другую.</p></div></div>
+    <div class="q"><div class="q-h"><span>Есть ли русский аналог Jasper Brand Voice?</span><span class="pl">+</span></div><div class="q-a" style="--maxa:380px"><p>Есть: «Твоим голосом» делает то же для русскоязычных текстов — строит голос бренда по твоим примерам, а не по галочкам в настройках. Сам Jasper из России оплачивается только с танцами вокруг карт, а его русский — уровня «понятно, но не по-нашему». Российские AI-генераторы постов обычно пишут по шаблонам или предлагают выбрать тон из готовых — голос по твоим примерам они не снимают. Вдобавок у нас есть то, чего нет и у Jasper: анти-слоп под русские штампы и готовый текст для Telegram одной кнопкой.</p></div></div>
+    <div class="q"><div class="q-h"><span>Можно ли обучить нейросеть на своих текстах?</span><span class="pl">+</span></div><div class="q-a" style="--maxa:360px"><p>Да, и программировать ничего не нужно. Путей два: дообучение модели (fine-tuning — дорого, долго, нужен разработчик) и профиль стиля по примерам — так работает «Твоим голосом». Вставляешь 5–8 постов, система вытаскивает лексику, длину фраз и характерные обороты и пишет новые тексты по этому профилю. Одно условие: примеры должны быть твоими, а не причёсанными копирайтером, — иначе паспорт голоса соберётся по стилю копирайтера.</p></div></div>
+  </div>
+  <p class="reveal" style="margin-top:16px;font-size:12.5px;color:var(--smoke);line-height:1.5;max-width:70ch"><sup>*</sup> Сравнения носят общий характер и описывают различие подходов (работа по примерам автора + анти-слоп vs. настройки-пресеты), а не конкретные продукты; мы не сопоставляем себя с определёнными сервисами или брендами. Возможности сторонних инструментов у всех разные и меняются — проверяйте по их актуальным условиям.</p>
+</div></section>
+
+<!-- ТЕМЫ / INTENT-СТРАНИЦЫ -->
+<section class="sec" id="topics"><div class="wrap">
+  <div class="eyebrow reveal">Разбираем по темам</div>
+  <h2 class="h-sec reveal" style="margin-top:10px">Частые запросы</h2>
+  <div class="chips reveal" style="margin-top:24px">
+    <a class="pill" href="/neyroset-pishet-v-moyom-stile.html">Нейросеть пишет посты в вашем стиле</a>
+    <a class="pill" href="/ai-dlya-telegram-kanala-eksperta.html">AI для Telegram-канала эксперта</a>
+    <a class="pill" href="/kak-ubrat-neyrosetevoe-zvuchanie.html">Как убрать нейросеть из текста</a>
+    <a class="pill" href="/russkiy-analog-jasper-brand-voice.html">Русский аналог Jasper Brand Voice</a>
+  </div>
+</div></section>
+
+<!-- FINAL -->
+<section class="sec center"><div class="wrap">
+  <h2 class="h-sec reveal" style="max-width:18ch;margin:0 auto">Перестань быть SMM-щиком для самого себя.</h2>
+  <div class="reveal" style="margin-top:30px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><button class="btn btn-fill" onclick="reg()">Начать бесплатно</button> <a class="btn btn-ya" href="https://cabinet.tvoimgolosom.ru/auth/yandex"><span class="ya-m">Я</span> Войти через Яндекс</a> <a class="btn btn-vk" href="https://cabinet.tvoimgolosom.ru/auth/vk"><span class="vk-m">VK</span> Войти через ВКонтакте</a> <button class="btn btn-ghost" onclick="login()">Войти</button></div>
+</div></section>
+
+<footer>Твоим голосом · контент в твоём голосе, каждый день · © 2026
+  <div style="margin-top:12px;display:flex;gap:18px;justify-content:center;flex-wrap:wrap">
+    <a href="/privacy.html" style="color:var(--smoke)">Политика конфиденциальности</a>
+    <a href="/offer.html" style="color:var(--smoke)">Публичная оферта</a><a href="/cookie-policy.html">Файлы cookie</a>
+    <a href="/?cookie=nastroit" onclick="if(location.pathname==='/'||location.pathname==='/index.html'){event.preventDefault();$('#cookie-banner').style.display='flex';document.body.classList.add('cookie-shown');}" style="color:var(--smoke)">Настройки cookie</a>
+    <a href="/oplata.html" style="color:var(--smoke)">Оплата и безопасность</a>
+    <a href="https://t.me/superwallets" style="color:var(--plum);font-weight:600">Поддержка в Telegram</a>
+  </div>
+  <div style="margin-top:10px;font-size:12px;color:var(--smoke)">ИП Болдырев Константин Васильевич · ИНН 100402632500 · ОГРНИП 313103111200014 · <a href="mailto:info@tvoimgolosom.ru" style="color:var(--smoke)">info@tvoimgolosom.ru</a></div>
+  <div style="margin-top:14px;font-size:12px;color:var(--smoke);max-width:70ch;margin-left:auto;margin-right:auto;line-height:1.5">Демонстрационные примеры на сайте приведены для иллюстрации возможностей сервиса. Стили «по мотивам классики» — авторская стилизация, а не воспроизведение произведений указанных авторов. Итоговый контент проверяет и публикует пользователь. Оплата — по договору-оферте, с выдачей чека; продление подписки — только по новой оплате, автосписаний нет.</div>
+  <div style="margin-top:10px;font-size:11.5px;color:var(--smoke);max-width:70ch;margin-left:auto;margin-right:auto;line-height:1.5">Instagram и Threads принадлежат компании Meta Platforms Inc., признанной в Российской Федерации экстремистской организацией; её деятельность на территории РФ запрещена.</div>
+</footer>
+
+<style>/* пока баннер висит внизу — отодвигаем контент, иначе он закрывает последний экран */
+body.cookie-shown{padding-bottom:120px}
+@media(max-width:600px){body.cookie-shown{padding-bottom:150px}}
+@media(max-width:600px){#cookie-banner{padding:9px 12px!important;gap:8px!important;box-shadow:0 -4px 16px rgba(0,0,0,.12)!important}#cookie-banner span{font-size:11.5px!important;line-height:1.35!important;max-width:none!important}#cookie-banner .btn{padding:8px 14px!important;font-size:11px!important}}
+/* 03.10 (задача GEO-чата): на телефоне баннер в 4 строки закрывал конфигуратор голоса — короткая строка
+   и обе кнопки в один ряд. Полный текст со ссылкой на политику — на компьютере. */
+.ck-short{display:none}
+@media(max-width:600px){.ck-long{display:none}.ck-short{display:block;font-size:12.5px;color:var(--ash);line-height:1.35;flex:1 1 100%;text-align:center}#cookie-banner>span:last-child{width:100%;justify-content:center}#cookie-banner>span:last-child .btn{flex:1 1 0}}</style>
+<div id="cookie-banner" style="position:fixed;left:0;right:0;bottom:0;z-index:200;background:var(--void);border-top:1px solid var(--line);box-shadow:0 -8px 30px rgba(0,0,0,.08);padding:16px 20px;display:none;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center">
+  <span class="ck-short">Cookie для входа нужны всегда, аналитику включим только с вашего согласия. <a href="/cookie-policy.html" style="color:var(--plum);text-decoration:underline">Подробнее</a></span>
+  <span class="ck-long" style="font-size:14px;color:var(--ash);max-width:640px">Сайту нужны технические cookie, чтобы работал вход. С вашего согласия подключим ещё аналитику посещений (Яндекс.Метрика) — она помогает понять, что на сайте непонятно. Подробнее в <a href="/privacy.html" style="color:var(--plum);text-decoration:underline">Политике конфиденциальности</a> и <a href="/cookie-policy.html" style="color:var(--plum);text-decoration:underline">про файлы cookie</a>.</span>
+  <span style="display:flex;gap:8px;flex-shrink:0">
+    <button class="btn btn-ghost" onclick="declineCookies()" style="white-space:nowrap">Только необходимые</button>
+    <button class="btn btn-fill" onclick="acceptCookies()" style="white-space:nowrap">Принять</button>
+  </span>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+// Согласие на аналитику. Отказ хранится ТАКИМ ЖЕ явным значением ('0'), а не отсутствием
+// ключа: иначе «отказался» и «ещё не видел баннер» неотличимы, и баннер лез бы каждый раз.
+// Аудит 04.08 (#08): кнопка «Принять» без равнозначного отказа — dark pattern, согласие
+// в таком виде не считается свободным.
+function acceptCookies(){
+  try{localStorage.setItem('cookie_consent','1')}catch(e){}
+  $('#cookie-banner').style.display='none';
+  document.body.classList.remove('cookie-shown');
+  loadMetrika();                     // аналитика стартует ЗДЕСЬ, не раньше
+}
+function declineCookies(){
+  try{localStorage.setItem('cookie_consent','0')}catch(e){}
+  $('#cookie-banner').style.display='none';
+  document.body.classList.remove('cookie-shown');
+  // Метрику не грузим вообще: отказ значит отказ, а не «загрузим потише».
+  // 19.10: отказ после прежнего «Принять» (ссылка «Настройки cookie») = отзыв согласия — стираем метки,
+  // которые Метрика уже поставила, и перезагружаем страницу, если счётчик успел запуститься.
+  try{
+    document.cookie.split(';').forEach(function(k){ var n=k.split('=')[0].trim(); if(!/^_ym/.test(n)) return;
+      ['', '; domain=.tvoimgolosom.ru', '; domain=tvoimgolosom.ru'].forEach(function(d){ document.cookie=n+'=; Max-Age=0; path=/'+d; }); });
+    Object.keys(localStorage).forEach(function(k){ if(/^_ym/.test(k)) localStorage.removeItem(k); });
+  }catch(e){}
+  if(window.__ymLoaded){ location.replace(location.pathname); }
+}
+(function(){
+  let c=null; try{c=localStorage.getItem('cookie_consent')}catch(e){}
+  // «Настройки cookie» в подвале страниц ведёт сюда с ?cookie=nastroit: окно открывается снова, Метрика до выбора не грузится
+  const nastroit=/[?&]cookie=nastroit\b/.test(location.search);
+  if(nastroit){ try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} }
+  if(c==='1' && !nastroit){ loadMetrika(); }
+  else if(c!=='0' || nastroit){ addEventListener('DOMContentLoaded',()=>{
+    $('#cookie-banner').style.display='flex';
+    document.body.classList.add('cookie-shown');   // баннер закрывал низ страницы
+    // Отступ считаем по РЕАЛЬНОЙ высоте баннера, а не на глаз: в CSS стоит 150px,
+    // а сам баннер на 390px занимает 137px — запас 13px. Стоит тексту перенестись
+    // на строку больше, и он снова закрывает низ страницы (находка техаудита 13.08).
+    try{
+      var _cb = $('#cookie-banner');
+      var _fit = function(){ document.body.style.paddingBottom = (_cb.offsetHeight + 16) + 'px'; };
+      _fit(); addEventListener('resize', _fit);
+    }catch(e){}
+  }); }
+})();
+function go(s){const e=$(s);if(e)e.scrollIntoView({behavior:'smooth'})}
+// Витрина российского сервиса. Период меняет показ цен, оплата проходит в кабинете.
+const CABINET_HOST = 'https://cabinet.tvoimgolosom.ru';
+const LANDING_PRICES = {y:{auto:'825 ₽', sampled:'1 658 ₽', manual:'3 325 ₽'},
+                       m:{auto:'990 ₽', sampled:'1 990 ₽', manual:'3 990 ₽'},
+                       yt:{auto:'9 900 ₽', sampled:'19 900 ₽', manual:'39 900 ₽'}};
+// Период показа цен: год (по умолчанию) или месяц. Меняет только витрину — оплата всё равно в кабинете.
+let PER_VIEW='y';
+function setPeriod(v){ PER_VIEW=(v==='m')?'m':'y'; renderPrices(); }
+function renderPrices(){
+  const p=LANDING_PRICES, y=PER_VIEW==='y', set=(id,v)=>{ const e=document.getElementById(id); if(e) e.textContent=v; };
+  set('pz-from', y?p.y.auto:p.m.auto);
+  ['auto','sampled','manual'].forEach(k=>{
+    set('pz-y-'+k, y?p.y[k]:p.m[k]);
+    set('pz-s-'+k, y?(p.yt[k]+' за год · помесячно '+p.m[k]):('за год — '+p.y[k]+'/мес, два месяца в подарок'));
+  });
+  set('per-note', y?'Цены указаны при оплате за год (2 месяца в подарок, −17%); помесячно — на 20% дороже.'
+                   :'Цены — при помесячной оплате; за год выйдет на 17% дешевле (2 месяца в подарок).');
+  const b=document.getElementById('per-bonus'); if(b) b.style.display=y?'':'none';
+  const on='background:var(--plum);color:#fff', off='background:transparent;color:var(--ash)';
+  ['m','y'].forEach(x=>{ const e=document.getElementById('per-'+x); if(e) e.style.cssText='border:1px solid var(--line,#ddd);border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;'+(PER_VIEW===x?on:off); });
+}
+addEventListener('DOMContentLoaded', renderPrices);
+function tgPlan(plan){ reg(); }  // Выбор и оплата тарифа — в кабинете.
+function reg(){ const u=CABINET_HOST+'/signup'; location.href=(window.tvgKabinet?tvgKabinet(u):u); }
+function login(){location.href='https://cabinet.tvoimgolosom.ru/login';}
+
+/* ===== hero: rotating sphere of micro-shapes (шарик с частицами) ===== */
+(function(){
+  const cv=$('#constellation'); if(!cv) return; const ctx=cv.getContext('2d');
+  let W,H,DPR=Math.min(devicePixelRatio||1,2);
+  function size(){const r=cv.getBoundingClientRect();W=cv.width=r.width*DPR;H=cv.height=r.height*DPR}
+  size();addEventListener('resize',size);
+  const N=1300,PAL=['#0a7d56','#0a7d56','#0a7d56','#0e1613','#3d5850','#ffb829','#15846e'],pts=[];
+  for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(Math.max(0,1-y*y)),th=i*2.399963229,jit=0.86+Math.random()*0.16;
+    pts.push({x:Math.cos(th)*r*jit,y:y*jit,z:Math.sin(th)*r*jit,shp:i%4,col:PAL[(Math.random()*PAL.length)|0],s:2+Math.random()*4});}
+  function shp(x,y,s,t){ctx.beginPath();
+    if(t===0)ctx.arc(x,y,s/2,0,6.283);
+    else if(t===1){ctx.moveTo(x,y-s/2);ctx.lineTo(x+s/2,y+s/2);ctx.lineTo(x-s/2,y+s/2);ctx.closePath();}
+    else if(t===2){ctx.moveTo(x,y-s/2);ctx.lineTo(x+s/2,y);ctx.lineTo(x,y+s/2);ctx.lineTo(x-s/2,y);ctx.closePath();}
+    else ctx.rect(x-s/2,y-s/2,s,s); ctx.fill();}
+  let a=0,t=0,_vis=false;
+  function draw(){ctx.clearRect(0,0,W,H);a+=0.0016;t+=0.01;
+    const cx=W*0.52,cy=H*0.5,R=Math.min(W,H)*0.40*(1+0.015*Math.sin(t)),ca=Math.cos(a),sa=Math.sin(a);
+    for(const p of pts){const x=p.x*ca-p.z*sa,z=p.x*sa+p.z*ca,depth=(z+1)/2;
+      ctx.globalAlpha=0.18+0.72*depth;ctx.fillStyle=p.col;shp(cx+x*R,cy+p.y*R,(p.s*(0.5+depth))*DPR,p.shp);}
+    ctx.globalAlpha=1;if(_vis)requestAnimationFrame(draw);}
+  // Не запускаем анимацию во время первой отрисовки (бережём LCP) и когда сфера вне экрана
+  // (на мобильном она уведена вниз — незачем жечь CPU). reduced-motion → один статичный кадр.
+  const _io=new IntersectionObserver(e=>{const on=e[0].isIntersecting;if(on&&!_vis){_vis=true;draw();}else _vis=on;},{threshold:0.01});
+  const _start=()=>{a=0.6;if(matchMedia('(prefers-reduced-motion:reduce)').matches)draw();else _io.observe(cv);};
+  (document.readyState==='complete')?_start():addEventListener('load',_start,{once:true});
+})();
+
+/* ===== секция «как всё связано»: интерактивный граф возможностей (Obsidian-style) ===== */
+(function(){
+  const cv=$('#featgraph'); if(!cv) return; const ctx=cv.getContext('2d');
+  let W,H,DPR=Math.min(devicePixelRatio||1,2);
+  function size(){const r=cv.getBoundingClientRect();W=cv.width=Math.max(1,r.width*DPR);H=cv.height=Math.max(1,r.height*DPR);}
+  const COL={core:'#5ef2b5',voice:'#22c48f',slop:'#17a184',plan:'#3ecf9e',publish:'#2bb8d1',visual:'#86e07f',account:'#12a58a'};
+  const CATS=[['voice','Голос по примерам'],['slop','Анти-слоп'],['plan','Контент-план'],
+    ['publish','Публикация'],['visual','Визуал'],['account','Мультиголос']];
+  const LEAVES={
+    voice:['Паспорт голоса','12 ползунков тона','40+ готовых стилей','Переписать черновик','Эфир → посты','Диктовка голосом','Факты о себе'],
+    slop:['Словарь штампов','AI-судья 0–10','Взгляд скептика','«Звучит как ты»'],
+    plan:['Готовые шаблоны','Связки форматов','Подобрать идеи'],
+    publish:['Версии TG · Threads · VK','Публикация в MAX','Публикация в 1 клик'],
+    visual:['Идея визуала','Подсказка по кадру','Ролик-анонс поста','Картинки — скоро'],
+    account:['До 7 голосов бренда','Перенос постов','Приложение (PWA)','Данные в России'] };
+  const nodes=[],edges=[],byId={};
+  function add(id,label,cat,kind,r){const n={id,label,cat,kind,r,x:0,y:0,vx:0,vy:0};nodes.push(n);byId[id]=n;return n;}
+  add('core','Твоим голосом','core','core',12);
+  CATS.forEach(([id,label])=>{add(id,label,id,'cat',7);edges.push(['core',id]);});
+  Object.keys(LEAVES).forEach(cat=>LEAVES[cat].forEach((lab,i)=>{add(cat+i,lab,cat,'leaf',4);edges.push([cat,cat+i]);}));
+  [['slop2','voice3'],['visual0','publish0'],['plan2','voice0'],['account1','publish3']].forEach(e=>{if(byId[e[0]]&&byId[e[1]])edges.push(e);});
+  const adj={}; edges.forEach(([a,b])=>{(adj[a]=adj[a]||[]).push(b);(adj[b]=adj[b]||[]).push(a);});
+  const conn=(a,b)=>a===b||(adj[a]&&adj[a].indexOf(b)>=0);
+  function place(){
+    const cx=W/2,cy=H/2,R=Math.min(W,H)*0.26;
+    byId.core.x=cx;byId.core.y=cy;
+    CATS.forEach(([id],i)=>{const a=(i/CATS.length)*6.283-1.2,n=byId[id];n.x=cx+Math.cos(a)*R;n.y=cy+Math.sin(a)*R;
+      LEAVES[id].forEach((_,j)=>{const m=byId[id+j],L=LEAVES[id].length,a2=a+(j-(L-1)/2)*0.4,R2=R+Math.min(W,H)*0.19;m.x=cx+Math.cos(a2)*R2;m.y=cy+Math.sin(a2)*R2;});});
+  }
+  size();place();addEventListener('resize',()=>{size();place();});
+  let mx=-1e5,my=-1e5,hover=null,drag=null;
+  function pos(ev){const r=cv.getBoundingClientRect(),t=ev.touches&&ev.touches[0],X=t?t.clientX:ev.clientX,Y=t?t.clientY:ev.clientY;return{x:(X-r.left)*DPR,y:(Y-r.top)*DPR};}
+  function hit(){let best=null,bd=24*DPR;for(const n of nodes){const d=Math.hypot(n.x-mx,n.y-my);if(d<bd+n.r*DPR){bd=d;best=n;}}hover=best;cv.style.cursor=best?'grab':'default';}
+  cv.addEventListener('mousemove',ev=>{const p=pos(ev);mx=p.x;my=p.y;if(drag){drag.x=mx;drag.y=my;drag.vx=drag.vy=0;}else hit();});
+  cv.addEventListener('mouseleave',()=>{mx=my=-1e5;hover=null;});
+  cv.addEventListener('mousedown',ev=>{const p=pos(ev);mx=p.x;my=p.y;hit();drag=hover;});
+  addEventListener('mouseup',()=>{drag=null;});
+  cv.addEventListener('touchstart',ev=>{const p=pos(ev);mx=p.x;my=p.y;hit();drag=hover;},{passive:true});
+  cv.addEventListener('touchmove',ev=>{const p=pos(ev);mx=p.x;my=p.y;if(drag){drag.x=mx;drag.y=my;ev.preventDefault();}},{passive:false});
+  addEventListener('touchend',()=>{drag=null;hover=null;mx=my=-1e5;});
+  function step(){
+    const cx=W/2,cy=H/2,K=(Math.min(W,H)*0.9)**2*0.006,mn=Math.min(W,H);
+    for(let i=0;i<nodes.length;i++){const a=nodes[i];
+      for(let j=i+1;j<nodes.length;j++){const b=nodes[j];
+        let dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy||1,d=Math.sqrt(d2),f=K/d2,ux=dx/d,uy=dy/d;
+        a.vx+=ux*f;a.vy+=uy*f;b.vx-=ux*f;b.vy-=uy*f;}}
+    for(const [a,b] of edges){const na=byId[a],nb=byId[b];
+      let dx=nb.x-na.x,dy=nb.y-na.y,d=Math.hypot(dx,dy)||1;
+      const rest=(na.kind==='core'||nb.kind==='core')?mn*0.19:(nb.kind==='leaf'?mn*0.12:mn*0.14);
+      const f=(d-rest)*0.02,ux=dx/d,uy=dy/d;
+      na.vx+=ux*f;na.vy+=uy*f;nb.vx-=ux*f;nb.vy-=uy*f;}
+    for(const n of nodes){
+      n.vx+=(cx-n.x)*0.005;n.vy+=(cy-n.y)*0.005;
+      if(mx>-1e4){let dx=n.x-mx,dy=n.y-my,d2=dx*dx+dy*dy,rad=110*DPR;if(d2<rad*rad){const d=Math.sqrt(d2)||1,f=(1-d/rad)*3.2*DPR;n.vx+=dx/d*f;n.vy+=dy/d*f;}}
+      n.vx*=0.84;n.vy*=0.84;const sp=Math.hypot(n.vx,n.vy),mxs=6*DPR;if(sp>mxs){n.vx*=mxs/sp;n.vy*=mxs/sp;}}
+    byId.core.vx*=0.25;byId.core.vy*=0.25;
+    for(const n of nodes){if(n===drag)continue;n.x+=n.vx;n.y+=n.vy;const m=16*DPR;n.x=Math.max(m,Math.min(W-m,n.x));n.y=Math.max(m,Math.min(H-m,n.y));}
+  }
+  function label(n,txt,size,col){
+    ctx.font=(n.kind==='core'?'700 ':n.kind==='cat'?'600 ':'500 ')+(size*DPR)+"px 'Golos Text',sans-serif";
+    const tw=ctx.measureText(txt).width,pad=5*DPR,h=size*1.55*DPR,left=n.x>W*0.6;
+    const tx=left?n.x-(n.r*DPR+7*DPR)-tw:n.x+(n.r*DPR+7*DPR);
+    ctx.fillStyle='rgba(6,16,13,.6)';
+    if(ctx.roundRect){ctx.beginPath();ctx.roundRect(tx-pad,n.y-h/2,tw+pad*2,h,6*DPR);ctx.fill();}else ctx.fillRect(tx-pad,n.y-h/2,tw+pad*2,h);
+    ctx.fillStyle=col;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(txt,tx,n.y);
+  }
+  function draw(){
+    step();ctx.clearRect(0,0,W,H);
+    for(const [a,b] of edges){const na=byId[a],nb=byId[b],hot=hover&&(hover.id===a||hover.id===b);
+      ctx.strokeStyle=hot?'rgba(94,242,181,.85)':'rgba(30,150,120,.28)';ctx.lineWidth=(hot?1.7:0.8)*DPR;
+      ctx.beginPath();ctx.moveTo(na.x,na.y);ctx.lineTo(nb.x,nb.y);ctx.stroke();}
+    for(const n of nodes){
+      const isH=hover===n,near=hover&&conn(hover.id,n.id),dim=hover&&!isH&&!near,r=n.r*DPR*(isH?1.6:1);
+      if(n.kind==='core'){const g=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,r*4.5);g.addColorStop(0,'rgba(94,242,181,.42)');g.addColorStop(1,'rgba(94,242,181,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(n.x,n.y,r*4.5,0,6.283);ctx.fill();}
+      ctx.globalAlpha=dim?0.38:1;ctx.fillStyle=COL[n.cat]||'#22c48f';
+      ctx.beginPath();ctx.arc(n.x,n.y,r,0,6.283);ctx.fill();
+      if(isH||n.kind==='core'){ctx.lineWidth=1.4*DPR;ctx.strokeStyle='rgba(255,255,255,.5)';ctx.stroke();}
+      ctx.globalAlpha=1;}
+    for(const n of nodes){
+      const isH=hover===n,near=hover&&conn(hover.id,n.id),dim=hover&&!isH&&!near;
+      if(n.kind==='core')label(n,n.label,15,'#eafff6');
+      else if(n.kind==='cat')label(n,n.label,11.5,dim&&!near?'rgba(167,240,211,.5)':'#a7f0d3');
+      else label(n,n.label,9.5,dim?'rgba(150,200,180,.34)':(isH||near?'#eafff6':'#9fd2c0'));}  // все фишки подписаны (широкая секция)
+    if(_vis)requestAnimationFrame(draw);
+  }
+  let _vis=false;  // граф ниже фолда — анимируем только когда он на экране
+  const _io=new IntersectionObserver(e=>{const on=e[0].isIntersecting;if(on&&!_vis){_vis=true;draw();}else _vis=on;},{threshold:0.01});
+  (document.readyState==='complete')?_io.observe(cv):addEventListener('load',()=>_io.observe(cv),{once:true});
+})();
+
+/* ===== cube band: ряд кубов-эквалайзер между блоками ===== */
+(function(){
+  const cv=$('#cubeband'); if(!cv) return; const ctx=cv.getContext('2d');
+  let W,H,DPR=Math.min(devicePixelRatio||1,2);
+  function size(){const r=cv.getBoundingClientRect();W=cv.width=Math.max(1,r.width*DPR);H=cv.height=Math.max(1,r.height*DPR);}
+  size();addEventListener('resize',size);
+  function poly(p,fill,stroke){ctx.beginPath();p.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=DPR;ctx.stroke();}}
+  let t=0;
+  function draw(){
+    ctx.clearRect(0,0,W,H); t+=0.03;
+    const N=15, gap=W/(N+2), TW=gap*0.7, TH=TW*0.5, cy=H*0.78, x0=(W-(N-1)*gap)/2;
+    for(let i=0;i<N;i++){
+      const ox=x0+i*gap, wave=Math.sin(t - i*0.55);
+      const hgt=(0.5+0.5*wave)*(H*0.52)+H*0.1, act=wave>0.5, ty=cy-hgt;
+      const top=[[ox,ty-TH/2],[ox+TW/2,ty],[ox,ty+TH/2],[ox-TW/2,ty]];
+      const left=[[ox-TW/2,ty],[ox,ty+TH/2],[ox,cy+TH/2],[ox-TW/2,cy]];
+      const right=[[ox,ty+TH/2],[ox+TW/2,ty],[ox+TW/2,cy],[ox,cy+TH/2]];
+      poly(left,'#0e1613','#3d5850');
+      poly(right,'#16211c','#3d5850');
+      poly(top,act?'#0a7d56':'#8a9891',act?'#34d399':'#c5cfc9');
+    }
+    if(_vis)requestAnimationFrame(draw);
+  }
+  let _vis=false;  // куб-эквалайзер ниже фолда — анимируем только на экране
+  const _io=new IntersectionObserver(e=>{const on=e[0].isIntersecting;if(on&&!_vis){_vis=true;draw();}else _vis=on;},{threshold:0.01});
+  (document.readyState==='complete')?_io.observe(cv):addEventListener('load',()=>_io.observe(cv),{once:true});
+})();
+
+/* ===== reveal ===== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ===== FAQ ===== */
+document.querySelectorAll('#faq-list .q').forEach(q=>q.addEventListener('click',()=>q.classList.toggle('open')));
+
+/* ===== configurator ===== */
+const PARAMS=[
+  {k:'humor',name:'Юмор',lo:'серьёзно',hi:'с юмором',v:3},{k:'tone',name:'Тон',lo:'тёплый',hi:'жёсткий',v:4},
+  {k:'imagery',name:'Образность',lo:'факты',hi:'метафоры',v:7},{k:'rhythm',name:'Ритм',lo:'плавно',hi:'рублено',v:7},
+  {k:'expertise',name:'Экспертность',lo:'просто',hi:'глубоко',v:6},{k:'personal_stories',name:'Личные истории',lo:'по сути',hi:'через себя',v:8},
+  {k:'self_disclosure',name:'Откровенность',lo:'сдержанно',hi:'уязвимо',v:7},{k:'post_length',name:'Длина',lo:'коротко',hi:'длинно',v:6},
+  {k:'sales_intensity',name:'Продажа',lo:'без оффера',hi:'оффер',v:3},{k:'audience_age',name:'Возраст ЦА',lo:'18-30',hi:'45+',v:8},
+  {k:'audience_gender',name:'Пол ЦА',lo:'женщины',hi:'мужчины',v:1},{k:'provocation',name:'Провокация',lo:'бережно',hi:'остро',v:4},
+];
+const state={};const box=$('#sliders');
+PARAMS.forEach(p=>{state[p.k]=p.v;
+  const row=document.createElement('div');row.className='srow';
+  row.innerHTML='<div class="shd"><span>'+p.name+'</span><span class="sval" id="v-'+p.k+'">'+p.v+'</span></div>'+
+    '<input type="range" min="1" max="10" value="'+p.v+'" id="s-'+p.k+'" aria-label="'+p.name+'"><div class="poles"><span>'+p.lo+'</span><span>'+p.hi+'</span></div>';
+  box.appendChild(row);
+  const inp=row.querySelector('input');const fill=()=>inp.style.setProperty('--p',((inp.value-1)/9*100)+'%');fill();
+  inp.addEventListener('input',()=>{state[p.k]=+inp.value;$('#v-'+p.k).textContent=inp.value;fill();render();});
+});
+const CFG_DATA = {"expert": {"label": "Эксперт", "base": "Ты соглашаешься, когда внутри всё кричит «нет».\n\nПодвозишь подругу через весь город, хотя валишься с ног. Берёшь чужую смену. Улыбаешься свекрови, стиснув зубы.\n\nИ ведь не от доброты. От страха: откажешь — станешь плохой. Ненужной.\n\nТебя приучили, что удобную любят. Удобную не бросают.\n\nА теперь честно. Тебя любят за то, что ты никогда не создаёшь неудобств. Это не про тебя. Это про твою функцию.\n\nБлизость начинается там, где ты говоришь «нет» и остаёшься.\n\nПопробуй один раз. Не объясняйся, не оправдывайся. Просто «мне сейчас неудобно».\n\nМир не рухнет. А ты выдохнешь.", "cta": "Хватит быть удобной за свой счёт. На разборе покажу, где именно ты сливаешься и как перестать. Запись открыта.", "wink": "Спойлер: «удобная» — не комплимент. Это диагноз из детства, который ты до сих пор лечишь чужими просьбами.", "punch": "Тебя любят не тебя. Любят версию, которая никогда не отказывает."}, "blog": {"label": "Блог", "base": "Три недели я откладывала один разговор.\n\nКаждое утро обещала себе: сегодня. К вечеру находилась причина. Устала. Не время. Он занят.\n\nА на самом деле боялась. Скажу не так, обидится, окажется зря.\n\nВчера села и написала одну строчку. Не весь разговор, не идеальный текст. Одну фразу.\n\nИ дальше пошло само.\n\nТяжело оказалось не поговорить. Тяжело начать. А начать — это одна строчка.", "cta": "Если тоже носишь в себе разговор — напиши прямо сейчас одну строчку. Я подожду.", "wink": "У меня чёрный пояс по «сделаю завтра». Пояс, кстати, до сих пор недокуплен.", "punch": "Три недели я боялась одного сообщения. Десять слов. Три недели."}, "business": {"label": "Бизнес", "base": "Первые два года мы жили одним правилом: делай больше.\n\nБольше функций. Больше поддержки. Больше бонусов в тарифе.\n\nМы вкалывали, а отток стоял на месте. Люди уходили молча.\n\nОднажды я села и позвонила пятерым, кто ушёл. Не продавать — спросить.\n\nОказалось, «больше» им и даром не нужно. Нужно было одно, но чтобы работало без танцев с бубном.\n\nМы вырезали половину и починили это одно.\n\nВпервые за год отток пошёл вниз.\n\nМы не стали работать больше. Мы стали слушать.", "cta": "Хватит гадать за клиента. Приходите — за неделю услышим то, что он вам давно говорит.", "wink": "Мы построили пять функций, которыми никто не пользовался. Зато в презентации смотрелось богато.", "punch": "Мы делали всё больше и больше. А клиенты всё тише закрывали за собой дверь."}, "coach": {"label": "Коуч", "base": "Ты не разучилась хотеть. Ты просто устала врать себе.\nЦель висит на доске полгода. Мотивации нет? Да мотивации навалом.\nПроблема в другом: ты знаешь, что делать. И не делаешь.\nКаждый вечер обещаешь «с понедельника». Понедельников было двадцать.\nДело не в силе воли. Дело в том, что цель — не твоя.\nТы взяла её, потому что так «правильно». А внутри — ноль отклика.\nЧестный вопрос на сегодня: чего ты хочешь на самом деле?\nНе то, что положено. Не то, что одобрят. Твоё.\nПока не ответишь честно — будешь буксовать красиво.", "cta": "Разбери одну свою застрявшую цель на честность — 30 минут, и станет ясно, тащить её дальше или отпустить.", "wink": "Сила воли — это миф, который придумали люди, ни разу не пробовавшие встать в 6 утра.", "punch": "Тебе не нужна ещё одна мотивационная цитата. Тебе нужно перестать врать себе про то, чего ты хочешь."}, "nastavnik": {"label": "Наставник", "base": "«Я не умею продавать» — это не про навык.\nТы прекрасно продаёшь, когда советуешь подруге сериал или своего косметолога.\nЗагорается глаза, приводишь три аргумента, даёшь ссылку — и человек идёт.\nА как доходит до своей услуги — горло сжимается, цена застревает где-то в районе рёбер.\nЗначит, дело не в умении. Дело в том, что ты не разрешила себе брать деньги за то, что даётся легко.\n«Легко» в голове почему-то равно «недостойно платы».\nВот тут и ломается. Не в скриптах. В праве.", "cta": "Разберём на разборе, где именно у тебя застревает цена — и как вернуть себе право на неё. Пиши «продажи» в личку.", "wink": "Ты можешь час взахлёб продавать чужой крем за 400 рублей, но свою консультацию за 15 тысяч выдавливаешь как признание в любви.", "punch": "«Я не умею продавать» — врёшь. Умеешь. Просто себе — жалко, а чужое — не жалко."}, "services": {"label": "Услуги", "base": "Вчера пришла клиентка перекрашиваться после «мастера за 900».\nТон в тон не попали, волосы у корней рыжие, дальше зелень.\nТри часа я вытягивала это в нормальный цвет.\nВышло почти как две моих обычных покраски.\nДёшево — это когда один раз и забыла.\nА не когда сначала сэкономила, потом переплатила за спасение.\nЯ не самая доступная в городе. Знаю.\nПросто ко мне не приходят переделывать.", "cta": "Хотите сразу нормально, без второго круга, — запишитесь, пока есть окна на неделе.", "wink": "Дешёвый мастер — это как купон на два визита: один к нему, второй ко мне.", "punch": "«Мастер за 900» обошёлся ей в две мои покраски и три часа моего времени."}, "shop": {"label": "Магазин", "base": "Убрала с полки девять свитеров. Оставила один.\n\nТот самый, который сама ношу вторую зиму и не скатался.\n\nРаньше думала: чем больше выбор, тем лучше. Люди приходили, зависали на полчаса, уходили без всего.\n\nА теперь один хороший — и его берут. Возвращаются за таким же в подарок маме.\n\nМне не стыдно за него. Я знаю, откуда шерсть и кто вязал.\n\nДесять случайных вещей — это склад. Одна хорошая — это выбор за тебя уже сделали.", "cta": "Заходи в субботу — покажу тот самый свитер и расскажу, почему оставила именно его.", "wink": "Полки стали пустее, а чек — нет. Кто бы мог подумать.", "punch": "Выкинула восемь свитеров из десяти. И продажи выросли."}, "health": {"label": "Здоровье", "base": "Ты не сорвалась, потому что слабая.\nТы сорвалась в 22:40, потому что весь день держалась на одной силе воли — а она к вечеру кончается, как зарядка на телефоне.\nСила воли — это батарейка. Привычка — розетка.\nЖенщина, которая «просто пьёт воду по утрам», не боролась за это. Она делает это на автомате, пока чистит зубы.\nНикакого героизма. Никаких срывов в полночь.\nНачни не с «питаться правильно». Начни со стакана воды рядом с кофемашиной.\nОдно движение. Каждый день. Пока не перестанешь его замечать.", "cta": "Хочешь, покажу, как собрать первую привычку, которая держится без насилия над собой? Приходи на разбор — за 30 минут вытащим одну, с которой всё сдвинется.", "wink": "Сила воли к вечеру уходит туда же, куда мои планы на утреннюю пробежку.", "punch": "Ты не ленивая. У тебя просто сел аккумулятор к 22:40 — и это нормально."}};
+const SLOP={
+  expert:"В современном мире умение говорить «нет» играет ключевую роль. Не секрет, что многие люди сталкиваются с трудностями в отношениях. Важно понимать, что данная проблема является актуальной. Давайте разберёмся и позвольте себе быть собой.",
+  blog:"В наше время каждый из нас сталкивается с прокрастинацией. Не секрет, что откладывание важных дел является распространённой проблемой. Важно понимать, что первый шаг — самый сложный. Давайте вместе двигаться к цели.",
+  business:"В условиях современного рынка удержание клиентов играет ключевую роль. Не секрет, что многие компании сталкиваются с оттоком. Важно понимать, что клиентоориентированность является залогом успеха. Давайте улучшать продукт вместе.",
+  coach:"В современном мире мотивация играет ключевую роль в достижении целей. Не секрет, что многие сталкиваются с недостатком силы воли. Важно понимать, что успех требует усилий. Верьте в себя и всё получится.",
+  nastavnik:"В современном мире умение продавать играет ключевую роль. Не секрет, что многие эксперты испытывают трудности. Важно понимать, что продажи — это навык. Давайте прокачаем его вместе.",
+  services:"В современном мире качество услуг играет ключевую роль. Не секрет, что цена не всегда отражает качество. Важно понимать, что профессионализм имеет значение. Выбирайте проверенных специалистов.",
+  shop:"В современном мире осознанное потребление играет ключевую роль. Не секрет, что качество важнее количества. Важно понимать, что правильный выбор экономит деньги. Покупайте с умом.",
+  health:"В современном мире здоровые привычки играют ключевую роль. Не секрет, что многие сталкиваются со срывами. Важно понимать, что дисциплина — залог результата. Начните свой путь к здоровью уже сегодня.",
+};
+let curAud='expert';
+const abox=$('#audiences');
+Object.keys(CFG_DATA).forEach((k,i)=>{const b=document.createElement('div');b.className='persona'+(i===0?' active':'');b.textContent=CFG_DATA[k].label;
+  b.addEventListener('click',()=>{document.querySelectorAll('#audiences .persona').forEach(x=>x.classList.remove('active'));b.classList.add('active');curAud=k;render();});
+  abox.appendChild(b);});
+function curText(){
+  const a=CFG_DATA[curAud]; if(!a) return '';
+  let lines=(a.base||'').split(/\n+/).map(function(s){return s.trim();}).filter(Boolean);
+  const pl=state.post_length||6;
+  const keep=Math.max(2,Math.round(lines.length*Math.min(1,(pl+1)/10)));
+  lines=lines.slice(0,keep);
+  const sep=state.rhythm>=5?'\n\n':'\n';
+  let t=lines.join(sep);
+  if(state.provocation>=8&&a.punch) t=a.punch+'\n\n'+t;
+  if(state.humor>=8&&a.wink) t=t+'\n\n'+a.wink;
+  if(state.sales_intensity>=7&&a.cta) t=t+'\n\n'+a.cta;
+  return t;
+}
+const pv=$('#pv-text');
+function render(){const full=curText();let i=0;pv.textContent='';clearInterval(render._t);
+  render._t=setInterval(function(){pv.textContent=full.slice(0,++i);if(i>=full.length)clearInterval(render._t);},6);
+  const bs=$('#ba-slop-txt'), bl=$('#ba-live-txt');
+  if(bs) bs.textContent=SLOP[curAud]||SLOP.expert;
+  if(bl) bl.textContent=full;}
+render();
+
+/* free-post gate */
+/* Лид-магнит ведёт В КАБИНЕТ, а не в сторонний телеграм.
+   🔴 24.09.2026. Этот комментарий стоял здесь с прошлой правки и описывал то, чего
+   в коде не было: ссылка на @Perevozyvii_bot — бота ДРУГОГО проекта (перевозки) —
+   осталась в кнопке живой. Починили описание, а не код. Самый горячий посетитель,
+   только что вставивший свой пост, по главной кнопке уходил на постороннюю страницу,
+   а к сентябрю тот бот ещё и выключили — кнопка вела в никуда.
+   Теперь кнопка ОДНА и ведёт в кабинет. Не добавляй сюда вторую: развилка на этом
+   шаге делила самый горячий трафик пополам. */
+$('#hook-btn').addEventListener('click',()=>{
+  const ta=$('#hook-input'),post=ta.value.trim();
+  if(post.length<20){ta.focus();ta.placeholder='Вставь свой пост — хотя бы пару строк…';return;}
+  try{localStorage.setItem('draftPost',post);}catch(e){}
+  let copied=false;
+  try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(post); copied=true; } }catch(e){}
+  $('#hook-action').innerHTML='<div class="hairline" style="margin-top:14px;padding:1rem">'+
+    '<div style="margin-bottom:.7rem;color:var(--ash)">Зарегистрируйся, вставь этот пост и ещё пару своих — сниму по ним твой голос и напишу первые посты. <b>Бесплатно и без карты.</b></div>'+
+    '<a class="btn btn-fill" href="https://cabinet.tvoimgolosom.ru/signup">Получить первые посты бесплатно</a>'+
+    (copied?'<div style="margin-top:.6rem;font-size:13px;color:var(--smoke)">Твой пост скопирован — вставь его в кабинете, он станет первым примером твоего голоса.</div>':'')+
+    '</div>';
+});
+</script>
+<script src="/istochnik.js" defer></script>
+</body>
+</html>

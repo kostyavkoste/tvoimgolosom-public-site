@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Нейросеть для онлайн-школы: голос каждого спикера</title>
+<meta name="description" content="Нейросеть для онлайн-школы: контент в голосе каждого спикера и эксперта для соцсетей школы. Как держать единый стиль и объём постов.">
+<link rel="canonical" href="https://tvoimgolosom.ru/blog/neyroset-dlya-onlayn-shkoly.html">
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Твоим голосом">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://tvoimgolosom.ru/blog/neyroset-dlya-onlayn-shkoly.html">
+<meta property="og:title" content="Нейросеть для онлайн-школы: посты, которые не сливаются в шаблон">
+<meta property="og:description" content="Нейросеть для онлайн-школы пишет посты в голосе каждого эксперта, а не одним усреднённым тоном. Как вести до 7 голосов и не скатиться в конвейер.">
+<meta property="og:image" content="https://tvoimgolosom.ru/og-cover.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Нейросеть для онлайн-школы: посты, которые не сливаются в шаблон">
+<meta name="twitter:image" content="https://tvoimgolosom.ru/og-cover.jpg?v=2">
+<style>
+/* Golos Text — со своего домена (07.10: вместо Inter с Google — IP посетителя уходил в Google) */
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/golos-text-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/golos-text-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{--void:#fff;--bone:#0e1613;--ash:#3d5850;--smoke:#8a9891;--plum:#0e9f6e;--lichen:#15846e;--line:rgba(0,0,0,.12);--line2:rgba(0,0,0,.06);--font:'Golos Text',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;--r:24px;--max:760px}
+body{background:var(--void);color:var(--bone);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden;font-weight:400;line-height:1.6}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 1.6rem}
+a{color:var(--lichen);text-decoration:none}a:hover{text-decoration:underline}
+.sec{padding:22px 0}
+.eyebrow{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--plum)}
+h1{font-weight:600;font-size:clamp(2rem,5vw,3rem);line-height:1.05;letter-spacing:-.04em;margin:14px 0 6px}
+h2{font-weight:400;font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.15;letter-spacing:-.02em;margin:34px 0 10px;color:var(--bone)}
+h3{font-weight:600;font-size:1.05rem;margin:22px 0 6px;color:var(--bone)}
+p{font-size:clamp(15px,1.4vw,17px);line-height:1.65;color:var(--ash);margin:10px 0}
+.lead{color:var(--bone);font-size:clamp(16px,1.6vw,19px)}
+b,strong{color:var(--bone);font-weight:600}
+.muted{color:var(--smoke);font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;border-radius:var(--r);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:14px 22px;font-family:inherit;border:1px solid transparent;transition:.15s}
+.btn-fill{background:var(--plum);color:#fff}.btn-fill:hover{filter:brightness(1.12)}
+.hairline{border:1px solid var(--line);border-radius:var(--r)}
+.cta-box{padding:24px;margin:32px 0;background:linear-gradient(180deg,rgba(14,159,110,.06),transparent)}
+ul,ol{margin:10px 0 10px 1.2rem}li{font-size:clamp(15px,1.4vw,17px);color:var(--ash);margin:6px 0;line-height:1.6}
+.toc{padding:18px 22px;margin:18px 0}.toc a{display:block;padding:3px 0;color:var(--ash);font-size:15px}.toc a:hover{color:var(--bone)}
+details{border-bottom:1px solid var(--line2);padding:16px 0}
+details summary{list-style:none;cursor:pointer;font-size:17px;font-weight:500;display:flex;justify-content:space-between;gap:1rem;color:var(--bone)}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--plum)}details[open] summary::after{content:"\2013"}
+details p{padding-top:8px;font-size:15px;color:var(--smoke)}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.6rem;max-width:1100px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:20px;letter-spacing:-.015em;color:var(--bone)}
+.nav-links{display:flex;gap:1.4rem;font-size:14px}.nav-links a{color:var(--smoke)}.nav-links a:hover{color:var(--bone)}
+@media(max-width:640px){.nav-links{display:none}}
+footer{border-top:1px solid var(--line2);padding:40px 1.6rem;text-align:center;color:var(--smoke);font-size:14px;margin-top:40px}
+footer a{color:var(--ash)}
+.crumbs{font-size:13px;color:var(--smoke);margin-top:18px}.crumbs a{color:var(--smoke)}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Нейросеть для онлайн-школы: посты, которые не сливаются в шаблон", "description": "Нейросеть для онлайн-школы пишет посты в голосе каждого эксперта, а не одним усреднённым тоном. Как вести до 7 голосов и не скатиться в конвейер.", "inLanguage": "ru", "datePublished": "2026-07-13", "author": {"@type": "Organization", "name": "Твоим голосом"}, "publisher": {"@type": "Organization", "name": "Твоим голосом", "url": "https://tvoimgolosom.ru"}, "mainEntityOfPage": "https://tvoimgolosom.ru/blog/neyroset-dlya-onlayn-shkoly.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Может ли одна нейросеть вести посты за нескольких экспертов онлайн-школы?", "acceptedAnswer": {"@type": "Answer", "text": "Да. На каждого эксперта заводится отдельный паспорт голоса по его 5–8 примерам, и посты выходят в разных голосах, даже если их собирает один менеджер. На старшем тарифе таких голосов можно вести до семи — по числу экспертов школы."}}, {"@type": "Question", "name": "Чем это отличается от дообучения нейросети под эксперта?", "acceptedAnswer": {"@type": "Answer", "text": "Веса модели не трогаются, отдельную модель никто не обучает. Работа идёт по 5–8 примерам как по образцу манеры: это стилизация по образцам, а не fine-tuning. Поэтому голос настраивается за минуты и не требует сотен текстов или технической возни."}}, {"@type": "Question", "name": "Забанят ли Telegram или ВК за посты, написанные нейросетью?", "acceptedAnswer": {"@type": "Answer", "text": "За сам факт, что текст сгенерирован, площадки не банят. Санкции прилетают за спам, накрутку и запрещённый контент. Если школа постит по-человечески и по делу, происхождение текста роли не играет. Автором постов остаётся эксперт, который под ними подписывается."}}, {"@type": "Question", "name": "Сколько примеров нужно, чтобы поймать голос эксперта?", "acceptedAnswer": {"@type": "Answer", "text": "Обычно хватает 5–8 постов, которые сам эксперт считает написанными в его манере. Если готовых текстов нет, подойдут 2–3 расшифрованных голосовых: живая речь для паспорта голоса работает даже лучше вылизанных текстов."}}]}</script>
+<!-- Yandex.Metrika counter — стартует ТОЛЬКО после согласия (см. cookie-баннер внизу) -->
+<script type="text/javascript">
+function loadMetrika(){
+  if (window.__ymLoaded) return; window.__ymLoaded = true;
+  (function(m,e,t,r,i,k,a){ m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j=0;j<document.scripts.length;j++){ if(document.scripts[j].src===r){return;} }
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+  })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=110748703','ym');
+  ym(110748703,'init',{ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer",
+                       accurateTrackBounce:true, trackLinks:true});
+}
+</script>
+
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<aside id="vosstanovlenie" role="status" data-nosnippet style="position:relative;z-index:1000;background:#fff3cd;color:#382b00;padding:14px 20px;text-align:center;font:15px/1.5 system-ui,sans-serif">Сайт и статьи доступны. Кабинет, генерация и проверка текста временно недоступны — восстанавливаем сервис.</aside>
+<nav><div class="nav-in">
+  <a class="logo" href="/">
+    <svg width="28" height="28" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0e9f6e"/><g fill="#fff"><rect x="140" y="216" width="34" height="80" rx="17"/><rect x="196" y="176" width="34" height="160" rx="17"/><rect x="252" y="128" width="34" height="256" rx="17"/><rect x="308" y="176" width="34" height="160" rx="17"/><rect x="364" y="216" width="34" height="80" rx="17"/></g></svg>
+    Твоим голосом
+  </a>
+  <div class="nav-links"><a href="/blog/">Блог</a><a href="/#how">Как работает</a><a href="/#price">Тарифы</a><a href="https://cabinet.tvoimgolosom.ru/signup">Начать бесплатно</a></div>
+</div></nav>
+
+<main class="wrap">
+<div class="crumbs"><a href="/">Главная</a> · <a href="/blog/">Блог</a> · Нейросеть для онлайн-школы: посты, которые не сливаются в шаблон</div>
+<article>
+<div class="eyebrow" style="margin-top:14px">Гайд</div>
+<h1>Нейросеть для онлайн-школы: посты, которые не сливаются в шаблон</h1>
+<p class="lead">У школы пять экспертов. Психолог, нутрициолог, два методиста и приглашённый юрист. А в канале — один человек. Ровный, вежливый, безликий. Пишет обо всём одинаково: «Сегодня поговорим о том, как правильно выстроить режим». Подписчик листает ленту и не помнит, кто это сказал. Потому что сказал никто. Голос, за который люди и покупают курс, растворился в «тоне школы». А пришли-то они именно за этим голосом.</p>
+
+<div class="toc hairline">
+  <b style="color:var(--bone);font-size:14px">В статье:</b>
+  <a href="#s0">Откуда у школы берётся один голос на всех</a>
+  <a href="#s1">Голос эксперта — это привычки, а не «дружелюбный тон»</a>
+  <a href="#s2">Как нейросеть держит несколько голосов по примерам</a>
+  <a href="#s3">Стилизация, а не подделка: что важно не перепутать</a>
+  <a href="#s4">Где заканчивается голос и начинается конвейер</a>
+  <a href="#s5">Как запустить мультиголос в школе за неделю</a>
+</div>
+
+<h2 id="s0">Откуда у школы берётся один голос на всех</h2>
+<p>Обезличивание — не случайность и не лень контентщика. Так закономерно выходит везде, где экспертов много, а рук одни. Чинить надо причину, а не симптом, поэтому пройдёмся по механике.</p>
+<p>Один человек физически ведёт пять-семь экспертных линий. Он не психолог и не нутрициолог, он контент-менеджер. Вжиться в манеру каждого он не успевает и пишет «средним по школе» голосом, который подойдёт кому угодно и не подойдёт никому конкретно. Дальше подключается ChatGPT с промптом «напиши экспертный дружелюбный пост про выгорание». Модель отдаёт свой дефолтный тон: гладкий, обтекаемый, одинаковый на всех темах и у всех экспертов. Психолог и юрист начинают звучать как один копирайтер.</p>
+<p>Добавь сюда редполитику. Живую реплику эксперта причёсывают под «тон бренда»: вырезают резкость, вставляют вводные обороты, смягчают формулировки. То, что делало текст его, исчезает первым, потому что именно оно торчит из ровного фона. И последнее — страх. Чем нейтральнее пост, тем безопаснее, тем меньше шанс, что кто-то придерётся. Нейтральность выбирают не потому что она лучше, а потому что за неё не влетит.</p>
+<ul><li>Один менеджер на 5–7 экспертов: не успевает вжиться в каждого, пишет усреднённо</li><li>Общий промпт в ChatGPT: модель отдаёт свой дефолтный голос, а не голос эксперта</li><li>Редполитика причёсывает и вырезает ровно то, что делало текст живым</li><li>Пишет методист вместо эксперта: знает предмет, но не знает, как эксперт разговаривает</li><li>Страх ошибки: нейтральное безопаснее, поэтому канал сползает в «никакое»</li></ul>
+<h2 id="s1">Голос эксперта — это привычки, а не «дружелюбный тон»</h2>
+<p>Когда говорят «нам нужен голос эксперта», обычно имеют в виду настройку из двух галочек: тон дружелюбный, обращение на «ты». Этого мало. Так звучит половина каналов рунета. Голос — это набор конкретных речевых привычек, по которым подписчик узнаёт человека, ещё не дочитав до подписи.</p>
+<p>Смотри, из чего он реально складывается. Лексика: какие слова человек говорит постоянно, а какие не скажет никогда. Один нутрициолог пишет «еда», другой — «рацион», третий — «то, что ты кидаешь в рот на бегу». Ритм: кто-то рубит короткими фразами, кто-то гонит длинными периодами с придаточными. Заход: с вопроса, с личной истории, со спорного тезиса в лоб. Источник примеров: один тянет метафоры из спорта, другой из кухни, третий из клиентских историй на сессиях. И стоп-слова: то, от чего эксперта передёргивает и что он ни за что не поставит в свой пост.</p>
+<p>Почему за это стоит держаться. Люди подписываются на человека, а не на логотип школы. Узнаёшь голос — начинаешь доверять. Доверяешь — с большей охотой берёшь курс именно у этого эксперта, а не «у школы вообще». Когда все пятеро звучат одинаково, школа теряет ровно то, за что платит эксперту: его лицо. Канал превращается в рассылку банка, которую открывают по привычке и закрывают через две секунды.</p>
+<h2 id="s2">Как нейросеть держит несколько голосов по примерам</h2>
+<p>Теперь к решению. Держать разные голоса руками не выходит, причину мы уже разобрали. А нейросеть, настроенная по примерам, справляется — если работать не в лоб «напиши пост про X», а через паспорт голоса.</p>
+<p>Паспорт голоса собирается так. Берёшь 5–8 постов эксперта, которые он сам считает «прям в его манере». Система вытаскивает из них не темы, а признаки идиолекта: как человек строит фразу, какой у него ритм, лексика, любимые заходы, стоп-слова. Дальше каждый новый пост пишется с оглядкой на эту карту. Психолог звучит психологом, нутрициолог нутрициологом, даже если оба поста собирает один аккаунт-менеджер за один заход.</p>
+<p>Для школы это и есть главное. Заводишь отдельный паспорт на каждого эксперта и ведёшь до семи голосов параллельно: один человек в редакции, семь узнаваемых голосов на выходе. Процесс для эксперта щадящий. Он один раз даёт примеры, а по каждой теме скидывает сырьё: факты, цифры, случай из практики, свою позицию. На выходе получает черновик в собственном голосе и правит уже готовое, а не пишет с нуля. Раньше эксперт молчал, потому что «некогда писать». Теперь он не пишет, а надиктовывает суть, и текст выходит его.</p>
+<ul><li>5–8 постов эксперта дают паспорт голоса: лексика, ритм, заходы, стоп-слова</li><li>До 7 паспортов параллельно, по одному на каждого эксперта школы</li><li>Эксперт даёт факты и позицию, форму держит нейросеть</li><li>Правка вместо письма с нуля: эксперт остаётся в процессе, но тратит минуты</li></ul>
+<h2 id="s3">Стилизация, а не подделка: что важно не перепутать</h2>
+<p>Тут нужна честная оговорка, потому что вокруг «нейросеть в голосе человека» много путаницы. Речь про стилизацию под манеру, а не про подделку конкретного живого человека. Разница принципиальная.</p>
+<p>Во-первых, это не дообучение модели. Веса нейросети никто не трогает, отдельную модель «под эксперта» не обучают. Работа идёт по 5–8 примерам как по образцу манеры, поэтому паспорт голоса заводится за минуты, а не за недели, и не требует массива из сотен текстов. Кто ждёт «fine-tuning под каждого сотрудника», ждёт не того и переплачивает за задачу, которая этого не требует.</p>
+<p>Во-вторых, манеру можно задать любую, но выдавать сгенерированный текст за собственную речь конкретного человека без его ведома нельзя. В школе это решается просто: эксперт сам сдаёт свои примеры и сам подписывается под тем, что выходит. Он остаётся автором своих постов, нейросеть держит его форму и экономит время. Это рабочий инструмент внутри команды, а не способ говорить чужим ртом.</p>
+<h2 id="s4">Где заканчивается голос и начинается конвейер</h2>
+<p>Мультиголос сам по себе не спасает от главной беды, от слопа. Можно завести семь паспортов и всё равно выкатывать семь потоков гладкой пустоты, если внутри сидит «важно понимать» и «играет ключевую роль». Инструмент про голос обязан этот мусор резать на входе, иначе он такой же конвейер, только с семью табличками.</p>
+<p>Работает это в два уровня. Первый — жёсткий фильтр штампов. Есть список стоп-фраз, по которым текст палится как машинный: «в современном мире», «в наше время», «давайте разберёмся», «стоит отметить», «подводя итог». Проскочило — режется и переписывается. Второй уровень — ИИ-судья: он ставит тексту оценку за живость и попадание в голос по шкале от 0 до 10. Не дотянул до порога — уходит на переделку, а не в канал. Два фильтра ловят разное: первый бьёт по конкретным штампам, второй чует общую водянистость, которую списком не опишешь.</p>
+<p>Но фильтры — половина дела. Вторая половина — процесс в самой школе, и её никакая нейросеть за тебя не выстроит:</p>
+<ul><li>Давай сырьё. Голос без фактуры — красивый ноль. Цифра, случай, позиция эксперта важнее любой формулировки</li><li>Не причёсывай в ноль. Резкость эксперта — часть голоса, а не ошибка, которую надо смягчить</li><li>Меняй форматы. Не только «польза-пост»: разбор чужой ошибки, история клиента, мнение против течения</li><li>Держи ритм канала, а не план по штукам. Пять постов в день ради галочки убивают канал быстрее, чем молчание</li><li>Назначь владельца голоса — одного человека, который отвечает, что голос эксперта не поплыл со временем</li></ul>
+<h2 id="s5">Как запустить мультиголос в школе за неделю</h2>
+<p>Чтобы это не осталось теорией, вот приземлённый план на пять рабочих дней. В неделю он реально укладывается, если эксперты не пропадают на созвонах.</p>
+<p>День 1–2: собери с каждого эксперта по 5–8 эталонных постов, тех, что он сам считает «в его манере». Если эксперт новый и постов ещё нет, возьми 2–3 голосовых на любую тему, расшифруй и используй как образец речи: живая речь для паспорта голоса работает даже лучше вылизанного текста. День 3: заведи паспорта голосов, по одному на эксперта. День 4: прогоните несколько тестовых тем и покажите эксперту, вопрос ровно один — «это похоже на тебя?». Где не похоже, докрутите примеры. День 5: поставь ритм публикаций и подключи каналы в Telegram и ВК, чтобы одобренный текст уходил туда одной кнопкой, без ручного копипаста.</p>
+<p>Дальше система живёт сама: эксперт скидывает сырьё по теме, менеджер прогоняет его через нужный голос, владелец голоса приглядывает, чтобы манера не размывалась. Семь экспертов, семь узнаваемых голосов, один человек в редакции. Канал школы перестаёт звучать как один усталый копирайтер и снова звучит как команда живых людей.</p>
+
+<div class="cta-box hairline">
+  <p class="lead" style="margin:0 0 10px">«Твоим голосом» заводит отдельный паспорт голоса на каждого эксперта школы: до 7 голосов в одном тарифе, публикация в VK и MAX в один клик, в Telegram — копированием, попробовать можно бесплатно, без карты.</p>
+  <p style="margin:0 0 14px">«Твоим голосом» пишет посты по вашим 5–8 примерам — в вашем голосе, с двухуровневым анти-слопом, контент-планом под нишу и публикацией в VK в один клик и готовым текстом для Telegram. От 990 ₽/мес, бесплатно, без карты.</p>
+  <p style="margin:0 0 14px;font-size:.94em;color:#555">Попробовать можно бесплатно и без карты: снимаем голос по вашим примерам, <b>5 постов, 1 переписывание, 1 эфир до 60 минут и 1 ролик-анонс</b>. Переделки — на платных тарифах.</p>
+  <a href="https://cabinet.tvoimgolosom.ru/signup" class="btn btn-fill">Попробовать бесплатно</a>
+</div>
+
+<h2 id="faq">Частые вопросы</h2>
+<details><summary>Может ли одна нейросеть вести посты за нескольких экспертов онлайн-школы?</summary><p>Да. На каждого эксперта заводится отдельный паспорт голоса по его 5–8 примерам, и посты выходят в разных голосах, даже если их собирает один менеджер. На старшем тарифе таких голосов можно вести до семи — по числу экспертов школы.</p></details><details><summary>Чем это отличается от дообучения нейросети под эксперта?</summary><p>Веса модели не трогаются, отдельную модель никто не обучает. Работа идёт по 5–8 примерам как по образцу манеры: это стилизация по образцам, а не fine-tuning. Поэтому голос настраивается за минуты и не требует сотен текстов или технической возни.</p></details><details><summary>Забанят ли Telegram или ВК за посты, написанные нейросетью?</summary><p>За сам факт, что текст сгенерирован, площадки не банят. Санкции прилетают за спам, накрутку и запрещённый контент. Если школа постит по-человечески и по делу, происхождение текста роли не играет. Автором постов остаётся эксперт, который под ними подписывается.</p></details><details><summary>Сколько примеров нужно, чтобы поймать голос эксперта?</summary><p>Обычно хватает 5–8 постов, которые сам эксперт считает написанными в его манере. Если готовых текстов нет, подойдут 2–3 расшифрованных голосовых: живая речь для паспорта голоса работает даже лучше вылизанных текстов.</p></details>
+</article>
+
+<div class="sec" style="border-top:1px solid var(--line2);margin-top:20px">
+  <div class="eyebrow">Ещё по теме</div>
+  <p style="margin-top:8px"><a href="/neyroset-pishet-v-moyom-stile.html">Нейросеть в вашем стиле</a> · <a href="/blog/neyroslop-chto-eto-kak-ubrat.html">Нейрослоп: что это и как убрать</a> · <a href="/blog/">Все статьи</a></p>
+</div>
+</main>
+
+<footer>Твоим голосом · контент в вашем голосе, каждый день · <a href="/">tvoimgolosom.ru</a> · <a href="/blog/">Блог</a> · <a href="/offer.html">Оферта</a> · <a href="/?cookie=nastroit">Настройки cookie</a> · 2026</footer>
+<div id="cookie-banner" style="position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:var(--void,#0f1115);border-top:1px solid var(--line,rgba(255,255,255,.12));box-shadow:0 -8px 30px rgba(0,0,0,.18);padding:14px 18px;display:none;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;font-family:inherit">
+  <span style="font-size:13.5px;color:var(--ash,#c9cdd4);max-width:640px;line-height:1.4">Сайту нужны технические cookie, чтобы работал вход. С вашего согласия подключим ещё аналитику посещений (Яндекс.Метрика) — она помогает понять, что на сайте непонятно. Подробнее в <a href="/cookie-policy.html" style="color:var(--plum,#0e9f6e);text-decoration:underline">политике cookie</a>.</span>
+  <span style="display:flex;gap:8px;flex-shrink:0"><button id="cookie-no" style="white-space:nowrap;cursor:pointer;border:1px solid var(--line,rgba(255,255,255,.3));border-radius:8px;background:transparent;color:var(--ash,#c9cdd4);font-size:12px;padding:10px 14px;font-family:inherit">Только необходимые</button><button id="cookie-ok" style="white-space:nowrap;cursor:pointer;border:none;border-radius:8px;background:var(--plum,#0e9f6e);color:#fff;font-weight:600;font-size:12px;padding:10px 18px;font-family:inherit">Принять</button></span>
+</div>
+<script>(function(){try{
+  var b=document.getElementById('cookie-banner'); if(!b) return;
+  var c=null; try{ c=localStorage.getItem('cookie_consent'); }catch(e){}
+  if(c==='1'){ if(typeof loadMetrika==='function') loadMetrika(); } else if(c!=='0'){ b.style.display='flex'; }
+  document.getElementById('cookie-ok').onclick=function(){ try{localStorage.setItem('cookie_consent','1')}catch(e){} b.style.display='none'; if(typeof loadMetrika==='function') loadMetrika(); };
+  document.getElementById('cookie-no').onclick=function(){ try{localStorage.setItem('cookie_consent','0')}catch(e){} b.style.display='none'; };
+}catch(e){}})();</script>
+<script src="/istochnik.js" defer></script>
+</body>
+</html>

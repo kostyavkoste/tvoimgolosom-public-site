@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Контент для Дзен: что заходит алгоритму — Твоим голосом</title>
+<meta name="description" content="Каким должен быть контент для Дзен, чтобы канал рос: показы, дочитывания, карма, форматы и типичные ошибки авторов. Разбор без воды и обещаний чудес.">
+<link rel="canonical" href="https://tvoimgolosom.ru/blog/kontent-dlya-dzen-chto-algoritm-schitaet-horoshim-i-kak-pod-eto-pisat.html">
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Твоим голосом">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://tvoimgolosom.ru/blog/kontent-dlya-dzen-chto-algoritm-schitaet-horoshim-i-kak-pod-eto-pisat.html">
+<meta property="og:title" content="Контент для Дзен: честный разбор для авторов">
+<meta property="og:description" content="Что алгоритм Дзена считает хорошим контентом и как под это писать, не теряя свой голос.">
+<meta property="og:image" content="https://tvoimgolosom.ru/og-cover.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Контент для Дзен: честный разбор для авторов">
+<meta name="twitter:description" content="Что алгоритм Дзена считает хорошим контентом и как под это писать, не теряя свой голос.">
+<meta name="twitter:image" content="https://tvoimgolosom.ru/og-cover.jpg?v=2">
+
+<style>
+/* Golos Text — со своего домена (07.10: вместо Inter с Google — IP посетителя уходил в Google) */
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/golos-text-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/golos-text-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{--void:#fff;--bone:#0e1613;--ash:#3d5850;--smoke:#8a9891;--plum:#0e9f6e;--lichen:#15846e;--line:rgba(0,0,0,.12);--line2:rgba(0,0,0,.06);--font:'Golos Text',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;--r:24px;--max:760px}
+body{background:var(--void);color:var(--bone);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden;font-weight:400;line-height:1.6}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 1.6rem}
+a{color:var(--lichen);text-decoration:none}a:hover{text-decoration:underline}
+.sec{padding:22px 0}
+.eyebrow{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--plum)}
+h1{font-weight:600;font-size:clamp(2rem,5vw,3rem);line-height:1.05;letter-spacing:-.04em;margin:14px 0 6px}
+h2{font-weight:400;font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.15;letter-spacing:-.02em;margin:34px 0 10px;color:var(--bone)}
+h3{font-weight:600;font-size:1.05rem;margin:22px 0 6px;color:var(--bone)}
+p{font-size:clamp(15px,1.4vw,17px);line-height:1.65;color:var(--ash);margin:10px 0}
+.lead{color:var(--bone);font-size:clamp(16px,1.6vw,19px)}
+b,strong{color:var(--bone);font-weight:600}
+.muted{color:var(--smoke);font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;border-radius:var(--r);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:14px 22px;font-family:inherit;border:1px solid transparent;transition:.15s}
+.btn-fill{background:var(--plum);color:#fff}.btn-fill:hover{filter:brightness(1.12)}
+.btn-ghost{background:transparent;color:var(--bone);border:1px solid var(--line)}.btn-ghost:hover{border-color:var(--bone)}
+.hairline{border:1px solid var(--line);border-radius:var(--r)}
+.cta-box{padding:24px;margin:32px 0;background:linear-gradient(180deg,rgba(14,159,110,.06),transparent)}
+ul,ol{margin:10px 0 10px 1.2rem}li{font-size:clamp(15px,1.4vw,17px);color:var(--ash);margin:6px 0;line-height:1.6}
+.slop{padding:16px 20px;margin:12px 0;border-left:3px solid var(--line);background:rgba(0,0,0,.02);border-radius:0 12px 12px 0}
+.slop b{color:var(--bone)}.slop span{color:var(--smoke)}
+.toc{padding:18px 22px;margin:18px 0}.toc a{display:block;padding:3px 0;color:var(--ash);font-size:15px}.toc a:hover{color:var(--bone)}
+details{border-bottom:1px solid var(--line2);padding:16px 0}
+details summary{list-style:none;cursor:pointer;font-size:17px;font-weight:500;display:flex;justify-content:space-between;gap:1rem;color:var(--bone)}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--plum)}details[open] summary::after{content:"–"}
+details p{padding-top:8px;font-size:15px;color:var(--smoke)}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.6rem;max-width:1100px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:20px;letter-spacing:-.015em;color:var(--bone)}
+.nav-links{display:flex;gap:1.4rem;font-size:14px}.nav-links a{color:var(--smoke)}.nav-links a:hover{color:var(--bone)}
+@media(max-width:640px){.nav-links{display:none}}
+footer{border-top:1px solid var(--line2);padding:40px 1.6rem;text-align:center;color:var(--smoke);font-size:14px;margin-top:40px}
+footer a{color:var(--ash)}
+.crumbs{font-size:13px;color:var(--smoke);margin-top:18px}.crumbs a{color:var(--smoke)}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Контент для Дзен: что алгоритм считает хорошим и как под это писать", "description": "Каким должен быть контент для Дзен, чтобы канал рос: показы, дочитывания, карма, форматы и типичные ошибки авторов. Разбор без воды и обещаний чудес.", "inLanguage": "ru", "datePublished": "2026-10-10", "author": {"@type": "Organization", "name": "Твоим голосом"}, "publisher": {"@type": "Organization", "name": "Твоим голосом", "url": "https://tvoimgolosom.ru"}, "mainEntityOfPage": "https://tvoimgolosom.ru/blog/kontent-dlya-dzen-chto-algoritm-schitaet-horoshim-i-kak-pod-eto-pisat.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какой контент для Дзена набирает больше всего показов?", "acceptedAnswer": {"@type": "Answer", "text": "Больше всего показов собирают материалы с высоким процентом дочитываний: практические разборы, личный опыт с конкретикой и цифрами, истории с узнаваемыми ситуациями. Алгоритм расширяет показы, когда случайный читатель из тестовой выборки дочитывает и взаимодействует с текстом. Формат вторичен — и лонгрид, и короткий пост могут выстрелить, если тема и заголовок попали в интерес аудитории."}}, {"@type": "Question", "name": "Сколько статей нужно публиковать в Дзене для роста канала?", "acceptedAnswer": {"@type": "Answer", "text": "Стабильность важнее объёма. Один-два материала в неделю на протяжении месяцев дают больше, чем десять статей за вечер и потом пауза. Алгоритм реагирует на регулярную активность и накопленную карму канала, а читатель — на привычку видеть вас в ленте. Оценивайте результаты не по первым пяти публикациям, а по горизонту в двадцать-тридцать материалов."}}, {"@type": "Question", "name": "Можно ли переносить в Дзен тексты из блога или соцсетей?", "acceptedAnswer": {"@type": "Answer", "text": "Можно, но с адаптацией. Дзен — лента рекомендаций, где текст видят случайные люди, а не подписчики, поэтому убирайте отсылки «как я писал в прошлый раз», добавляйте контекст для новичка и проверяйте заголовок под логику ленты. Дублировать один в один без правок — плохая идея: текст, написанный под подписчиков, часто не удерживает случайного читателя."}}, {"@type": "Question", "name": "Почему в Дзене мало показов, хотя тексты хорошие?", "acceptedAnswer": {"@type": "Answer", "text": "Сначала посмотрите на дочитывания. Если они высокие, а показов мало — проблема в заголовке или обложке: алгоритм не даёт расширение, потому что мало людей кликают. Если показы есть, а дочитывания низкие — проблема в тексте: читатель уходит в первых абзацах. Также показы зависят от кармы канала: молодой канал получает маленькие тестовые выборки, и это нормально, разгон занимает месяцы."}}]}</script>
+<!-- Yandex.Metrika counter — стартует ТОЛЬКО после согласия (баннер внизу) -->
+<script type="text/javascript">
+function loadMetrika(){
+  if (window.__ymLoaded) return; window.__ymLoaded = true;
+  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+  m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+  k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+  (window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=110748703','ym');
+  ym(110748703,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",accurateTrackBounce:true,trackLinks:true});
+}
+</script>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<aside id="vosstanovlenie" role="status" data-nosnippet style="position:relative;z-index:1000;background:#fff3cd;color:#382b00;padding:14px 20px;text-align:center;font:15px/1.5 system-ui,sans-serif">Сайт и статьи доступны. Кабинет, генерация и проверка текста временно недоступны — восстанавливаем сервис.</aside>
+<nav><div class="nav-in">
+  <a class="logo" href="/">
+    <svg width="28" height="28" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0e9f6e"/><g fill="#fff"><rect x="140" y="216" width="34" height="80" rx="17"/><rect x="196" y="176" width="34" height="160" rx="17"/><rect x="252" y="128" width="34" height="256" rx="17"/><rect x="308" y="176" width="34" height="160" rx="17"/><rect x="364" y="216" width="34" height="80" rx="17"/></g></svg>
+    Твоим голосом
+  </a>
+  <div class="nav-links"><a href="/blog/">Блог</a><a href="/#how">Как работает</a><a href="/#price">Тарифы</a><a href="https://cabinet.tvoimgolosom.ru/signup">Начать бесплатно</a></div>
+</div></nav>
+
+<main class="wrap">
+<div class="crumbs"><a href="/">Главная</a> · <a href="/blog/">Блог</a> · Разбор</div>
+<article>
+<div class="eyebrow" style="margin-top:14px">Разбор</div>
+<h1>Контент для Дзен: что алгоритм считает хорошим и как под это писать</h1>
+<p class="lead">Вы написали сорок статей, а показы стоят на трёх сотнях. Соседний канал с текстами попроще собирает десятки тысяч. Знакомо? Дело почти никогда не в таланте. Дзен — это лента рекомендаций, и у неё свои правила отбора: она меряет поведение читателя, а не красоту слога. Разберём, как эти правила устроены и что с ними делать.</p>
+
+<div class="toc hairline">
+  <b style="color:var(--bone);font-size:14px">В статье:</b>
+  <a href="#s1">Как Дзен решает, кому показывать ваши тексты</a><a href="#s2">Какие форматы работают в Дзене сейчас</a><a href="#s3">Темы и заголовки: где контент для Дзена набирает силу</a><a href="#s4">Ошибки, из-за которых канал не растёт</a><a href="#s5">Как писать регулярно и не сгореть</a><a href="#s6">Чек-лист перед публикацией</a>
+  <a href="#faq">Частые вопросы</a>
+</div>
+
+<h2 id="s1">Как Дзен решает, кому показывать ваши тексты</h2>
+<p>В Дзене нет подписной модели в чистом виде. Даже канал с двумя тысячами подписчиков может собрать миллион показов, если материал удержал случайного читателя из ленты. Алгоритм сначала даёт статье небольшую тестовую выборку и смотрит на метрики: дочитали ли, лайкнули ли, ушли ли в первые строки. Если цифры хорошие — расширяет аудиторию. Если нет — статья остаётся при своих.</p><p>Ключевая метрика — дочитывания. Не просмотры, не клики по заголовку, а доля людей, которые дошли до конца. Читатель, ушедший после первого абзаца, для алгоритма хуже того, кто вообще не открыл текст: вы пообещали заголовком и не выполнили. Отсюда первое правило контента для Дзен — держать интригу до последнего экрана, разбивать текст на короткие блоки и не выкладывать всё в первых трёх строках.</p><p>Второй фактор — карма канала. Это накопленная статистика: как в среднем читатели реагируют на ваши материалы. Канал с высокой кармой получает больше тестовых показов, и одна слабая статья его почти не ломает. Канал с низкой кармой вынужден пробиваться каждой публикацией заново. Поэтому первые месяцы важнее регулярность и стабильное качество, чем редкие шедевры.</p>
+<h2 id="s2">Какие форматы работают в Дзене сейчас</h2>
+<p>Лонгрид в Дзене — это статья от 3–4 тысяч знаков с подзаголовками, примерами и структурой. Такой формат хорошо держит читателя и даёт алгоритму сигнал «интересно». Но работает он только если тема действительно требует объёма: пошаговые инструкции, разборы, личный опыт с деталями. Растянутая на три экрана мысль, которой хватило бы поста, убивает дочитывания.</p><p>Короткие посты тоже живут своей жизнью: их быстро читают, легко лайкают, они хорошо поднимают карму канала. Хороший ритм для многих авторов — чередовать: одна большая статья в неделю плюс два-три коротких поста между ними. Лента видит активный канал, читатель видит разнообразие.</p><p>Видео и ролики в Дзене показываются в отдельной ветке ленты, и там конкуренция другая. Если вы умеете говорить камере — снимайте. Если нет — не заставляйте себя: текстовый канал в Дзене растёт ничуть не хуже видео, просто медленнее набирает первые показы. Выберите формат, который вы сможете тянуть месяцами без ненависти к себе.</p><ul><li>Лонгрид: разбор, инструкция, личный опыт с цифрами и деталями</li><li>Короткий пост: одна мысль, один вывод, вопрос читателю в конце</li><li>Ролик: если вам комфортно перед камерой, иначе не мучайтесь</li><li>Нарративы и подборки: работают при сильной первой строке</li></ul>
+<h2 id="s3">Темы и заголовки: где контент для Дзена набирает силу</h2>
+<p>Дзен — платформа «полезного и интересного», а не новостей и не корпоративных анонсов. Лучше всего заходят три типа тем: практическая польза (как решить конкретную проблему), личный опыт с выводами (я сделал так — получилось вот так) и эмоциональные истории с узнаваемой ситуацией. Чистая реклама и пересказ пресс-релизов в ленте умирают мгновенно.</p><p>Заголовок в Дзене — это контракт с читателем. Он должен пообещать конкретную выгоду или интригу и выполнить её в тексте. «Как я снизил расходы на рекламу на треть за квартал» работает лучше «Немного о продвижении». При этом кликбейт без выполнения обещания — путь в минус: читатель закроет статью, алгоритм это увидит, и следующие ваши тексты получат меньше тестовых показов.</p><p>Проверяйте тему простым вопросом: станет ли случайный человек из ленты читать это до конца? Не ваш подписчик, не коллега — именно случайный. Если ответ «зачем ему это», тему лучше переупаковать: сузить до конкретной ситуации, добавить конфликт или цифры, привязать к сезону или событию.</p>
+<h2 id="s4">Ошибки, из-за которых канал не растёт</h2>
+<p>Первая и самая частая — нерегулярность. Два месяца тишины, потом пять статей за вечер. Алгоритм воспринимает это как всплеск и затухание, читатель вообще не успевает привыкнуть к каналу. Лучше один материал в неделю стабильно, чем десять разово.</p><p>Вторая — тексты для себя, а не для ленты. Автор пишет то, что интересно ему, не объясняя, зачем это читателю. В Дзене у читателя нет обязательств перед вами: он скроллит ленту и тратит на решение «читать или нет» пару секунд. Каждый текст должен проходить тест «что я даю читателю в первых трёх строках».</p><p>Третья — перекос в метриках. Автор смотрит на показы и расстраивается, хотя показы — следствие, а не причина. Смотрите на дочитывания и вовлечённость: если 60% читателей доходят до конца, но показов мало, проблема в заголовке и обложке. Если показы есть, а дочитывания 15% — проблема в тексте. Диагноз разный, лечение разное.</p>
+<h2 id="s5">Как писать регулярно и не сгореть</h2>
+<p>Главная причина брошенных каналов в Дзене — не отсутствие идей, а выгорание на производстве контента. Придумать тему, написать, отредактировать, оформить, опубликовать — это цикл, который нужно повторять десятки раз. Ручками каждый раз — тяжело. Поэтому выстраивайте конвейер: копите темы в отдельный список, пишите сериями, храните черновики недописанных мыслей.</p><p>Хороший приём — говорить контент, а не печатать. Прогулялись, записали голосом двадцать минут мыслей по своей теме — вот вам заготовка для двух-трёх постов. Речь обычно живее текста: меньше канцелярита, больше живых примеров. Осталось превратить записи в текст.</p><p>Здесь помогает сервис «Твоим голосом»: он снимает ваш голос по примерам текстов и дальше пишет посты в этом голосе — из ваших же черновиков или записанных мыслей. Есть режим «Переписать»: берёте готовый текст, который звучит не как вы, и получаете его в своей манере. А «Эфир → посты» превращает запись вашего вебинара или эфира в набор постов — вы читаете кусок расшифровки перед каждым постом, правите имена и цифры, отмечаете проверку, и пост выходит вашим голосом. Так канал в Дзене наполняется без ежедневной писанины с нуля.</p>
+<h2 id="s6">Чек-лист перед публикацией</h2>
+<p>Перед тем как нажать «опубликовать», прогоните материал по короткому списку. Он не гарантирует виральность — её не гарантирует никто, — но отсекает типичные провалы, которые топят карму канала.</p><p>И главное: оценивайте динамику за месяц, а не реакцию на одну статью. Алгоритм Дзена инерционный, канал разгоняется медленно, и выводы по первым пяти публикациям — самая частая ошибка новичка. Дайте себе горизонт в двадцать-тридцать материалов, прежде чем решать, работает тема или нет.</p><ul><li>Заголовок обещает конкретику — и текст её выполняет</li><li>Первые три строки отвечают на вопрос «зачем мне это читать»</li><li>Текст разбит на блоки, есть подзаголовки и примеры</li><li>Нет воды: каждый абзац можно пересказать одним предложением</li><li>В конце — вывод или вопрос читателю, а не обрыв</li></ul>
+
+<div class="cta-box hairline">
+  <p class="lead" style="margin:0 0 10px">Как это устроено в «Твоим голосом»</p>
+  <p style="margin:0 0 14px">Сервис пишет посты по вашим 5–8 примерам (собирает «паспорт голоса» — лексику, ритм, обороты), а каждый текст проходит <b>двухуровневый анти-слоп</b>: словарь русских штампов режет клише, а AI-судья оценивает «человечность» 0–10 и заворачивает шаблонное. Публикация в VK и MAX — в один клик, в Telegram — копированием.</p>
+  <p style="margin:0 0 14px">Есть запись эфира или вебинара — загрузите её в раздел «Эфир → посты»: сервис распознает речь, найдёт законченные мысли и из каждой напишет пост вашим голосом.</p>
+  <p style="margin:0 0 14px;font-size:.94em;color:#555">Попробовать можно бесплатно и без карты: снимаем голос по вашим примерам, <b>5 постов, 1 переписывание, 1 эфир до 60 минут и 1 ролик-анонс</b>. Переделки — на платных тарифах.</p>
+  <a href="https://cabinet.tvoimgolosom.ru/signup" class="btn btn-fill">Попробовать бесплатно</a>
+</div>
+
+<h2 id="faq">Частые вопросы</h2>
+<details><summary>Какой контент для Дзена набирает больше всего показов?</summary><p>Больше всего показов собирают материалы с высоким процентом дочитываний: практические разборы, личный опыт с конкретикой и цифрами, истории с узнаваемыми ситуациями. Алгоритм расширяет показы, когда случайный читатель из тестовой выборки дочитывает и взаимодействует с текстом. Формат вторичен — и лонгрид, и короткий пост могут выстрелить, если тема и заголовок попали в интерес аудитории.</p></details><details><summary>Сколько статей нужно публиковать в Дзене для роста канала?</summary><p>Стабильность важнее объёма. Один-два материала в неделю на протяжении месяцев дают больше, чем десять статей за вечер и потом пауза. Алгоритм реагирует на регулярную активность и накопленную карму канала, а читатель — на привычку видеть вас в ленте. Оценивайте результаты не по первым пяти публикациям, а по горизонту в двадцать-тридцать материалов.</p></details><details><summary>Можно ли переносить в Дзен тексты из блога или соцсетей?</summary><p>Можно, но с адаптацией. Дзен — лента рекомендаций, где текст видят случайные люди, а не подписчики, поэтому убирайте отсылки «как я писал в прошлый раз», добавляйте контекст для новичка и проверяйте заголовок под логику ленты. Дублировать один в один без правок — плохая идея: текст, написанный под подписчиков, часто не удерживает случайного читателя.</p></details><details><summary>Почему в Дзене мало показов, хотя тексты хорошие?</summary><p>Сначала посмотрите на дочитывания. Если они высокие, а показов мало — проблема в заголовке или обложке: алгоритм не даёт расширение, потому что мало людей кликают. Если показы есть, а дочитывания низкие — проблема в тексте: читатель уходит в первых абзацах. Также показы зависят от кармы канала: молодой канал получает маленькие тестовые выборки, и это нормально, разгон занимает месяцы.</p></details>
+</article>
+
+<div class="sec" style="border-top:1px solid var(--line2);margin-top:20px">
+  <div class="eyebrow">Ещё по теме</div>
+  <p style="margin-top:8px"><a href="/blog/">Все статьи блога</a> · <a href="/neyroset-pishet-v-moyom-stile.html">Нейросеть пишет в вашем стиле</a> · <a href="/">Главная</a></p>
+</div>
+</main>
+
+<footer>Твоим голосом · контент в вашем голосе, каждый день · <a href="/">tvoimgolosom.ru</a> · <a href="/blog/">Блог</a> · <a href="/offer.html">Оферта</a> · <a href="/?cookie=nastroit">Настройки cookie</a> · 2026</footer>
+<div id="cookie-banner" style="position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:var(--void,#0f1115);border-top:1px solid var(--line,rgba(255,255,255,.12));box-shadow:0 -8px 30px rgba(0,0,0,.18);padding:14px 18px;display:none;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;font-family:inherit">
+  <span style="font-size:13.5px;color:var(--ash,#c9cdd4);max-width:640px;line-height:1.4">Сайту нужны технические cookie, чтобы работал вход. С вашего согласия подключим ещё аналитику посещений (Яндекс.Метрика) — она помогает понять, что на сайте непонятно. Подробнее в <a href="/cookie-policy.html" style="color:var(--plum,#0e9f6e);text-decoration:underline">политике cookie</a>.</span>
+  <span style="display:flex;gap:8px;flex-shrink:0"><button id="cookie-no" style="white-space:nowrap;cursor:pointer;border:1px solid var(--line,rgba(255,255,255,.3));border-radius:8px;background:transparent;color:var(--ash,#c9cdd4);font-size:12px;padding:10px 14px;font-family:inherit">Только необходимые</button><button id="cookie-ok" style="white-space:nowrap;cursor:pointer;border:none;border-radius:8px;background:var(--plum,#0e9f6e);color:#fff;font-weight:600;font-size:12px;padding:10px 18px;font-family:inherit">Принять</button></span>
+</div>
+<script>(function(){try{
+  var b=document.getElementById('cookie-banner'); if(!b) return;
+  var c=null; try{ c=localStorage.getItem('cookie_consent'); }catch(e){}
+  if(c==='1'){ if(typeof loadMetrika==='function') loadMetrika(); } else if(c!=='0'){ b.style.display='flex'; }
+  document.getElementById('cookie-ok').onclick=function(){ try{localStorage.setItem('cookie_consent','1')}catch(e){} b.style.display='none'; if(typeof loadMetrika==='function') loadMetrika(); };
+  document.getElementById('cookie-no').onclick=function(){ try{localStorage.setItem('cookie_consent','0')}catch(e){} b.style.display='none'; };
+}catch(e){}})();</script>
+<script src="/istochnik.js" defer></script>
+</body>
+</html>

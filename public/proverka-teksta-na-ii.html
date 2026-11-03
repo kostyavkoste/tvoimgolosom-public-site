@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Проверка текста на ИИ онлайн бесплатно — приметы нейросети</title>
+<meta name="description" content="Бесплатная проверка текста на ИИ: вставьте текст и увидите шаблонные фразы, канцелярит, ровный ритм и другие приметы нейросети. Без регистрации, текст не сохраняем.">
+<link rel="canonical" href="https://tvoimgolosom.ru/proverka-teksta-na-ii.html">
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Твоим голосом">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://tvoimgolosom.ru/proverka-teksta-na-ii.html">
+<meta property="og:title" content="Проверка текста на ИИ — бесплатно">
+<meta property="og:description" content="Вставьте текст — покажем приметы нейросети и объясним каждую. Без регистрации.">
+<meta property="og:image" content="https://tvoimgolosom.ru/og-cover.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Проверка текста на ИИ — бесплатно">
+<meta name="twitter:description" content="Шаблонные фразы, канцелярит, ровный ритм — с объяснением. Текст не сохраняем.">
+<meta name="twitter:image" content="https://tvoimgolosom.ru/og-cover.jpg?v=2">
+<style>
+/* Golos Text — со своего домена (07.10: вместо Inter с Google — IP посетителя уходил в Google) */
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/golos-text-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/golos-text-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{--void:#fff;--bone:#0e1613;--ash:#3d5850;--smoke:#8a9891;--plum:#0e9f6e;--lichen:#15846e;--line:rgba(0,0,0,.12);--line2:rgba(0,0,0,.06);--font:'Golos Text',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;--r:24px;--max:900px}
+body{background:var(--void);color:var(--bone);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden;font-weight:400;line-height:1.5}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 1.6rem}
+a{color:inherit;text-decoration:none}
+.sec{padding:44px 0}
+.eyebrow{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--plum)}
+h1{font-weight:600;font-size:clamp(2.1rem,5.5vw,3.4rem);line-height:1.02;letter-spacing:-.04em;margin:16px 0}
+h2{font-weight:400;font-size:clamp(1.5rem,3.5vw,2.2rem);line-height:1.1;letter-spacing:-.03em;margin:0 0 8px}
+p{font-size:clamp(15px,1.4vw,17px);line-height:1.55;color:var(--ash);max-width:66ch}
+.lead{color:var(--bone);font-size:clamp(16px,1.6vw,19px)}
+.muted{color:var(--smoke)}.plum{color:var(--plum)}b,strong{color:var(--bone);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;border-radius:var(--r);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:14px 22px;font-family:inherit;border:1px solid transparent;transition:.15s}
+.btn-fill{background:var(--plum);color:#fff}.btn-fill:hover{filter:brightness(1.12)}
+.btn-ghost{background:transparent;color:var(--bone);border:1px solid var(--line)}.btn-ghost:hover{border-color:var(--bone)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hairline{border:1px solid var(--line);border-radius:var(--r)}
+.answer{padding:22px 24px;margin-top:26px;background:linear-gradient(180deg,rgba(14,159,110,.05),transparent)}
+.answer .lead{margin:0}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:14px}
+.pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:var(--r);padding:.45rem .9rem;font-size:13px;color:var(--ash)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.step{padding:22px}.step .n{font-weight:600;font-size:40px;color:var(--plum);line-height:1}
+.step h3{margin:12px 0 6px;font-size:17px;font-weight:500;color:var(--bone)}.step p{font-size:14px;color:var(--smoke)}
+ul.ticks{list-style:none;margin:18px 0 0}ul.ticks li{position:relative;padding:6px 0 6px 26px;font-size:15px;color:var(--ash);max-width:66ch}
+ul.ticks li::before{content:"";position:absolute;left:2px;top:12px;width:8px;height:8px;border-radius:50%;background:var(--plum)}
+ul.limits li::before{background:var(--smoke)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.ba-card{padding:22px;font-size:15px;line-height:1.55}
+.ba-tag{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px}
+.ba-slop{color:var(--smoke)}.ba-slop .ba-tag{color:var(--ash)}
+.ba-live{color:var(--bone);border-color:rgba(14,159,110,.4)}.ba-live .ba-tag{color:var(--plum)}
+@media(max-width:640px){.ba{grid-template-columns:1fr}}
+details{border-bottom:1px solid var(--line2);padding:16px 0}
+details summary{list-style:none;cursor:pointer;font-size:17px;font-weight:500;display:flex;justify-content:space-between;gap:1rem}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--plum);transition:.2s}details[open] summary::after{transform:rotate(45deg)}
+details p{padding-top:10px;font-size:15px;color:var(--smoke)}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.6rem;max-width:1200px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:20px;letter-spacing:-.015em}
+.nav-links{display:flex;gap:1.4rem;font-size:14px}.nav-links a{color:var(--smoke)}.nav-links a:hover{color:var(--bone)}
+@media(max-width:720px){.nav-links{display:none}.steps{grid-template-columns:1fr}}
+.crosslinks{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:18px}
+.crosslinks a{border:1px solid var(--line);border-radius:var(--r);padding:.5rem 1rem;font-size:13px;color:var(--ash);transition:.15s}.crosslinks a:hover{border-color:var(--bone);color:var(--bone)}
+footer{border-top:1px solid var(--line2);padding:48px 1.6rem;text-align:center;color:var(--smoke);font-size:14px;margin-top:40px}
+footer a{color:var(--ash)}
+.tool{padding:22px;margin-top:26px}
+.tool textarea{width:100%;min-height:220px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font:inherit;font-size:16px;line-height:1.5;color:var(--bone);background:#fff;resize:vertical}
+.tool textarea:focus{outline:2px solid rgba(14,159,110,.35);border-color:var(--plum)}
+.tool-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.tool-row .muted{font-size:13px}
+#rez{margin-top:20px}
+.itog{font-size:17px;color:var(--bone);font-weight:500}
+.nahodka{border-top:1px solid var(--line2);padding:12px 0}
+.nahodka .chto{display:inline-block;background:rgba(14,159,110,.08);color:var(--lichen);border-radius:10px;padding:.15rem .55rem;font-weight:600;font-size:14px}
+.nahodka .gde{font-size:14px;color:var(--ash);margin-top:6px;max-width:66ch}
+.nahodka .pochemu{font-size:14px;color:var(--smoke);margin-top:4px;max-width:66ch}
+.oshibka{color:#b42318;font-size:14px;margin-top:10px}
+@media(max-width:640px){.tool{padding:14px}}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/favicon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Проверка текста на ИИ","url":"https://tvoimgolosom.ru/proverka-teksta-na-ii.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ru","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"},"description":"Бесплатная проверка текста на ИИ: вставьте текст и увидите шаблонные фразы, канцелярит, ровный ритм и другие приметы нейросети. Без регистрации, текст не сохраняем."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Как понять, что текст написан нейросетью?","acceptedAnswer":{"@type":"Answer","text":"Наверняка — никак: ни один сервис не докажет авторство по тексту. Но у шаблонного текста есть приметы, которые видно глазами: «в современном мире», «важно понимать», канцелярит вроде «является», фразы одной длины, длинное тире через предложение, звёздочки от разметки. Чем их больше, тем быстрее читатель решит, что писал не человек. Эта проверка их и показывает."}},{"@type":"Question","name":"Проверка текста на ИИ бесплатно — есть ли ограничения?","acceptedAnswer":{"@type":"Answer","text":"Проверка бесплатная и без регистрации. Ограничения технические: до 8 000 знаков за раз и до 30 проверок в час с одного адреса."}},{"@type":"Question","name":"Вы сохраняете мой текст?","acceptedAnswer":{"@type":"Answer","text":"Нет. Текст проверяется и сразу забывается: мы не храним его и не пишем в журналы. Проверка идёт на наших серверах в России, без нейросети."}},{"@type":"Question","name":"Это антиплагиат?","acceptedAnswer":{"@type":"Answer","text":"Нет. Антиплагиат ищет совпадения с чужими текстами. Здесь другое: приметы шаблонного письма, по которым люди узнают машинный текст. Уникальный текст может быть насквозь шаблонным, и наоборот."}},{"@type":"Question","name":"Как убрать приметы нейросети из текста?","acceptedAnswer":{"@type":"Answer","text":"Заменить шаблонные фразы своими словами, сбить ровный ритм короткими фразами, убрать лишние тире и разметку. А лучше писать сразу своим голосом: «Твоим голосом» снимает манеру по 5–8 вашим постам и прогоняет каждый пост через ту же проверку."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://tvoimgolosom.ru/"},{"@type":"ListItem","position":2,"name":"Проверка текста на ИИ","item":"https://tvoimgolosom.ru/proverka-teksta-na-ii.html"}]}</script>
+
+<!-- Yandex.Metrika counter — стартует ТОЛЬКО после согласия (см. cookie-баннер внизу) -->
+<script type="text/javascript">
+function loadMetrika(){
+  if (window.__ymLoaded) return; window.__ymLoaded = true;
+  (function(m,e,t,r,i,k,a){ m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j=0;j<document.scripts.length;j++){ if(document.scripts[j].src===r){return;} }
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+  })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=110748703','ym');
+  ym(110748703,'init',{ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer",
+                       accurateTrackBounce:true, trackLinks:true});
+}
+</script>
+
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<aside id="vosstanovlenie" role="status" data-nosnippet style="position:relative;z-index:1000;background:#fff3cd;color:#382b00;padding:14px 20px;text-align:center;font:15px/1.5 system-ui,sans-serif">Сайт и статьи доступны. Кабинет, генерация и проверка текста временно недоступны — восстанавливаем сервис.</aside>
+<!-- 18.10.2026: пауза до января (Костя: «плашку мини»); убрать при открытии вместе с SERVIS_PAUZA -->
+<div id="pauza-bar" style="background:#FFF6E0;color:#5B4A1A;text-align:center;font-size:13px;line-height:1.35;padding:5px 12px;border-bottom:1px solid #F1E2B8">Открытие сервиса — в январе · <a href="https://max.ru/id100402632500_biz" target="_blank" rel="noopener" style="color:#5B4A1A;text-decoration:underline">сообщим в канале MAX</a></div>
+
+<nav><div class="nav-in">
+  <a class="logo" href="/">
+    <svg width="28" height="28" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0e9f6e"/><g fill="#fff"><rect x="140" y="216" width="34" height="80" rx="17"/><rect x="196" y="176" width="34" height="160" rx="17"/><rect x="252" y="128" width="34" height="256" rx="17"/><rect x="308" y="176" width="34" height="160" rx="17"/><rect x="364" y="216" width="34" height="80" rx="17"/></g></svg>
+    Твоим голосом
+  </a>
+  <div class="nav-links"><a href="/#how">Как работает</a><a href="/#price">Тарифы</a><a href="/#faq">Вопросы</a><a href="https://cabinet.tvoimgolosom.ru/login">Войти</a></div>
+  <a href="https://cabinet.tvoimgolosom.ru/signup" class="btn btn-fill">Начать бесплатно</a>
+</div></nav>
+
+<main class="wrap">
+<section class="sec">
+  <div class="eyebrow">Бесплатно · без регистрации</div>
+  <h1>Проверка текста на ИИ</h1>
+  <p class="lead">Вставьте пост или статью — покажем приметы, по которым читатель узнаёт нейросеть: шаблонные фразы, канцелярит, клише, ровный ритм, лишние тире. У каждой находки — объяснение. Текст не сохраняем.</p>
+  <div class="tool hairline">
+    <label for="tekst" class="muted" style="font-size:13px">Ваш текст — от пары предложений до 8&nbsp;000 знаков</label>
+    <textarea id="tekst" class="ym-disable-keys" maxlength="8000" placeholder="Вставьте сюда текст поста или статьи"></textarea>
+    <div class="tool-row">
+      <button class="btn btn-fill" id="proverit" disabled aria-disabled="true" title="Проверка временно недоступна" type="button">Проверить текст</button>
+      <button class="btn btn-ghost" id="primer" type="button">Вставить пример</button>
+      <span class="muted" id="schet">0 / 8&nbsp;000</span>
+    </div>
+    <div id="rez" class="ym-hide-content" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Что ищет проверка</h2>
+  <ul class="ticks">
+    <li><b>Шаблонные фразы.</b> «В современном мире», «важно понимать», «давайте разберёмся» — нейросети ставят их почти в каждый текст.</li>
+    <li><b>Канцелярит.</b> «Является», «осуществлять», «данный» — слова из отчётов, а не из живой речи.</li>
+    <li><b>Клише.</b> Само по себе не ошибка, но несколько подряд выдают шаблон.</li>
+    <li><b>Ровный ритм.</b> Все фразы одной длины. Человек пишет неровно: коротко, длинно, снова коротко.</li>
+    <li><b>Длинные тире и разметка.</b> Тире через фразу и звёздочки от разметки — следы чата с нейросетью.</li>
+    <li><b>Английские вставки.</b> Слово на латинице посреди русской фразы — частый сбой моделей.</li>
+  </ul>
+</section>
+
+<section class="sec">
+  <h2>Честно: это не детектор авторства</h2>
+  <p>Доказать по тексту, что его написала нейросеть, нельзя — ни нам, ни кому-то ещё. Проверка показывает то, что видно глазами: приметы шаблонного письма. Их ставит и нейросеть, и уставший человек. Ноль находок не значит, что писал человек, — значит, что текст не выдаёт себя этими приметами.</p>
+  <div class="answer hairline">
+    <p class="lead">Чтобы приметы не появлялись вовсе, пишите своим голосом. <b>«Твоим голосом»</b> снимает вашу манеру по 5–8 постам и прогоняет каждый пост через эту же проверку, а потом через второй уровень — оценку модели.</p>
+    <div class="cta-row">
+      <a href="https://cabinet.tvoimgolosom.ru/signup" class="btn btn-fill">5 постов бесплатно</a>
+      <a href="/kak-ubrat-neyrosetevoe-zvuchanie.html" class="btn btn-ghost">Как убрать нейросеть из текста</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Частые вопросы</h2>
+  <details><summary>Как понять, что текст написан нейросетью?</summary><p>Наверняка — никак: ни один сервис не докажет авторство по тексту. Но у шаблонного текста есть приметы, которые видно глазами: «в современном мире», «важно понимать», канцелярит вроде «является», фразы одной длины, длинное тире через предложение, звёздочки от разметки. Чем их больше, тем быстрее читатель решит, что писал не человек. Эта проверка их и показывает.</p></details>
+  <details><summary>Проверка текста на ИИ бесплатно — есть ли ограничения?</summary><p>Проверка бесплатная и без регистрации. Ограничения технические: до 8 000 знаков за раз и до 30 проверок в час с одного адреса.</p></details>
+  <details><summary>Вы сохраняете мой текст?</summary><p>Нет. Текст проверяется и сразу забывается: мы не храним его и не пишем в журналы. Проверка идёт на наших серверах в России, без нейросети.</p></details>
+  <details><summary>Это антиплагиат?</summary><p>Нет. Антиплагиат ищет совпадения с чужими текстами. Здесь другое: приметы шаблонного письма, по которым люди узнают машинный текст. Уникальный текст может быть насквозь шаблонным, и наоборот.</p></details>
+  <details><summary>Как убрать приметы нейросети из текста?</summary><p>Заменить шаблонные фразы своими словами, сбить ровный ритм короткими фразами, убрать лишние тире и разметку. А лучше писать сразу своим голосом: «Твоим голосом» снимает манеру по 5–8 вашим постам и прогоняет каждый пост через ту же проверку.</p></details>
+</section>
+
+<section class="sec">
+  <div class="eyebrow">Ещё по теме</div>
+  <div class="crosslinks">
+    <a href="/kak-ubrat-neyrosetevoe-zvuchanie.html">Как убрать нейросеть из текста</a>
+    <a href="/blog/neyroslop-chto-eto-kak-ubrat.html">Нейрослоп: что это</a>
+    <a href="/neyroset-pishet-v-moyom-stile.html">Нейросеть пишет в вашем стиле</a>
+    <a href="/">Главная</a>
+  </div>
+</section>
+</main>
+
+<footer>Твоим голосом · контент в вашем голосе, каждый день · <a href="/">tvoimgolosom.ru</a> · <a href="/offer.html">Оферта</a> · <a href="/privacy.html">Конфиденциальность</a> · <a href="/?cookie=nastroit">Настройки cookie</a> · 2026</footer>
+<div id="cookie-banner" style="position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:var(--void,#0f1115);border-top:1px solid var(--line,rgba(255,255,255,.12));box-shadow:0 -8px 30px rgba(0,0,0,.18);padding:14px 18px;display:none;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;font-family:inherit">
+  <span style="font-size:13.5px;color:var(--ash,#c9cdd4);max-width:640px;line-height:1.4">Сайту нужны технические cookie, чтобы работал вход. С вашего согласия подключим ещё аналитику посещений (Яндекс.Метрика) — она помогает понять, что на сайте непонятно. Подробнее в <a href="/cookie-policy.html" style="color:var(--plum,#0e9f6e);text-decoration:underline">политике cookie</a>.</span>
+  <span style="display:flex;gap:8px;flex-shrink:0"><button id="cookie-no" style="white-space:nowrap;cursor:pointer;border:1px solid var(--line,rgba(255,255,255,.3));border-radius:8px;background:transparent;color:var(--ash,#c9cdd4);font-size:12px;padding:10px 14px;font-family:inherit">Только необходимые</button><button id="cookie-ok" style="white-space:nowrap;cursor:pointer;border:none;border-radius:8px;background:var(--plum,#0e9f6e);color:#fff;font-weight:600;font-size:12px;padding:10px 18px;font-family:inherit">Принять</button></span>
+</div>
+<script>(function(){try{
+  var b=document.getElementById('cookie-banner'); if(!b) return;
+  var c=null; try{ c=localStorage.getItem('cookie_consent'); }catch(e){}
+  if(c==='1'){ if(typeof loadMetrika==='function') loadMetrika(); } else if(c!=='0'){ b.style.display='flex'; }
+  document.getElementById('cookie-ok').onclick=function(){ try{localStorage.setItem('cookie_consent','1')}catch(e){} b.style.display='none'; if(typeof loadMetrika==='function') loadMetrika(); };
+  document.getElementById('cookie-no').onclick=function(){ try{localStorage.setItem('cookie_consent','0')}catch(e){} b.style.display='none'; };
+}catch(e){}})();</script>
+<script>(function(){
+  var API="https://cabinet.tvoimgolosom.ru/api/proverka-teksta";
+  var PRIMER="В современном мире ведение блога является важной частью продвижения эксперта. Давайте разберёмся, почему это так. Важно понимать, что регулярность публикаций играет ключевую роль в формировании доверия аудитории. **Главное** — не останавливаться на достигнутом и постоянно развиваться!";
+  var ta=document.getElementById("tekst"), rez=document.getElementById("rez"), btn=document.getElementById("proverit"),
+      schet=document.getElementById("schet");
+  function el(tag,cls,txt){var e=document.createElement(tag); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e;}
+  function obnovit(){schet.textContent=ta.value.length.toLocaleString("ru-RU")+" / 8\u00a0000";}
+  ta.addEventListener("input",obnovit);
+  document.getElementById("primer").onclick=function(){ta.value=PRIMER; obnovit(); ta.focus();};
+  function itog(r){
+    var n=r.vsego;
+    if(!n) return "Примет не нашли — текст не выдаёт себя шаблонными оборотами.";
+    var slova=(n%10==1&&n%100!=11)?"примету":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?"приметы":"примет";
+    return "Нашли "+n+" "+slova+" на "+r.slov+" слов"+(r.uroven=="mnogo"?" — читатель, скорее всего, заметит шаблон.":".");
+  }
+  btn.onclick=function(){
+    var t=ta.value.trim(); rez.textContent="";
+    if(t.length<80){rez.appendChild(el("div","oshibka","Вставьте текст подлиннее — хотя бы пару предложений.")); return;}
+    btn.disabled=true; btn.textContent="Проверяю…";
+    fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:t})
+      .then(function(x){return x.json().then(function(d){return {ok:x.ok,d:d};});})
+      .then(function(o){
+        if(!o.ok){rez.appendChild(el("div","oshibka",o.d.error||"Не получилось проверить — попробуйте ещё раз.")); return;}
+        rez.appendChild(el("div","itog",itog(o.d)));
+        (o.d.nahodki||[]).forEach(function(h){
+          var b=el("div","nahodka"); b.appendChild(el("span","chto",h.chto));
+          if(h.gde) b.appendChild(el("div","gde",h.gde));
+          b.appendChild(el("div","pochemu",h.pochemu)); rez.appendChild(b);
+        });
+        if(o.d.vsego){var c=el("div","cta-row"); var a=el("a","btn btn-fill","Писать без этих примет — 5 постов бесплатно");
+          a.href="https://cabinet.tvoimgolosom.ru/signup"; c.appendChild(a); rez.appendChild(c);}
+        try{ if(window.ym) ym(110748703,"reachGoal","proverka_teksta"); }catch(e){}
+      })
+      .catch(function(){rez.appendChild(el("div","oshibka","Не получилось проверить — проверьте связь и попробуйте ещё раз."));})
+      .then(function(){btn.disabled=false; btn.textContent="Проверить текст";});
+  };
+})();</script>
+<script src="/istochnik.js" defer></script>
+</body>
+</html>

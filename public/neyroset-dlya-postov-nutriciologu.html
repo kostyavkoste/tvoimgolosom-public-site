@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Нейросеть для постов нутрициологу — Твоим голосом</title>
+<meta name="description" content="Нейросеть пишет посты нутрициологу в его голосе — экспертно и без стыда за тело. Российский контур обработки — на выбор. Бесплатно, без карты.">
+<link rel="canonical" href="https://tvoimgolosom.ru/neyroset-dlya-postov-nutriciologu.html">
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Твоим голосом">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://tvoimgolosom.ru/neyroset-dlya-postov-nutriciologu.html">
+<meta property="og:title" content="Посты о питании — вашим голосом, а не шаблоном">
+<meta property="og:description" content="Нейросеть пишет посты нутрициологу его голосом: мифы, разборы, рецепты — без шаблонов о ЗОЖ. Бесплатно, без карты.">
+<meta property="og:image" content="https://tvoimgolosom.ru/og-cover.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Посты о питании — вашим голосом, а не шаблоном">
+<meta name="twitter:description" content="Нейросеть пишет посты нутрициологу его голосом: мифы, разборы, рецепты — без шаблонов о ЗОЖ. Бесплатно, без карты.">
+<meta name="twitter:image" content="https://tvoimgolosom.ru/og-cover.jpg?v=2">
+<style>
+/* Golos Text — со своего домена (07.10: вместо Inter с Google — IP посетителя уходил в Google) */
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/golos-text-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/golos-text-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{--void:#fff;--bone:#0e1613;--ash:#3d5850;--smoke:#8a9891;--plum:#0e9f6e;--lichen:#15846e;--line:rgba(0,0,0,.12);--line2:rgba(0,0,0,.06);--font:'Golos Text',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;--r:24px;--max:900px}
+body{background:var(--void);color:var(--bone);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden;font-weight:400;line-height:1.5}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 1.6rem}
+a{color:inherit;text-decoration:none}
+.sec{padding:44px 0}
+.eyebrow{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--plum)}
+h1{font-weight:600;font-size:clamp(2.1rem,5.5vw,3.4rem);line-height:1.02;letter-spacing:-.04em;margin:16px 0}
+h2{font-weight:400;font-size:clamp(1.5rem,3.5vw,2.2rem);line-height:1.1;letter-spacing:-.03em;margin:0 0 8px}
+p{font-size:clamp(15px,1.4vw,17px);line-height:1.55;color:var(--ash);max-width:66ch}
+.lead{color:var(--bone);font-size:clamp(16px,1.6vw,19px)}
+.muted{color:var(--smoke)}.plum{color:var(--plum)}b,strong{color:var(--bone);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;border-radius:var(--r);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:14px 22px;font-family:inherit;border:1px solid transparent;transition:.15s}
+.btn-fill{background:var(--plum);color:#fff}.btn-fill:hover{filter:brightness(1.12)}
+.btn-ghost{background:transparent;color:var(--bone);border:1px solid var(--line)}.btn-ghost:hover{border-color:var(--bone)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hairline{border:1px solid var(--line);border-radius:var(--r)}
+.answer{padding:22px 24px;margin-top:26px;background:linear-gradient(180deg,rgba(14,159,110,.05),transparent)}
+.answer .lead{margin:0}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:14px}
+.pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:var(--r);padding:.45rem .9rem;font-size:13px;color:var(--ash)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.step{padding:22px}.step .n{font-weight:600;font-size:40px;color:var(--plum);line-height:1}
+.step h3{margin:12px 0 6px;font-size:17px;font-weight:500;color:var(--bone)}.step p{font-size:14px;color:var(--smoke)}
+ul.ticks{list-style:none;margin:18px 0 0}ul.ticks li{position:relative;padding:6px 0 6px 26px;font-size:15px;color:var(--ash);max-width:66ch}
+ul.ticks li::before{content:"";position:absolute;left:2px;top:12px;width:8px;height:8px;border-radius:50%;background:var(--plum)}
+ul.limits li::before{background:var(--smoke)}
+details{border-bottom:1px solid var(--line2);padding:16px 0}
+details summary{list-style:none;cursor:pointer;font-size:17px;font-weight:500;display:flex;justify-content:space-between;gap:1rem}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--plum);transition:.2s}details[open] summary::after{transform:rotate(45deg)}
+details p{padding-top:10px;font-size:15px;color:var(--smoke)}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.6rem;max-width:1200px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:20px;letter-spacing:-.015em}
+.nav-links{display:flex;gap:1.4rem;font-size:14px}.nav-links a{color:var(--smoke)}.nav-links a:hover{color:var(--bone)}
+@media(max-width:720px){.nav-links{display:none}.steps{grid-template-columns:1fr}}
+.crosslinks{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:18px}
+.crosslinks a{border:1px solid var(--line);border-radius:var(--r);padding:.5rem 1rem;font-size:13px;color:var(--ash);transition:.15s}.crosslinks a:hover{border-color:var(--bone);color:var(--bone)}
+footer{border-top:1px solid var(--line2);padding:48px 1.6rem;text-align:center;color:var(--smoke);font-size:14px;margin-top:40px}
+footer a{color:var(--ash)}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/favicon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как работает нейросеть для постов нутрициологу?", "acceptedAnswer": {"@type": "Answer", "text": "Вы даёте 5–8 своих текстов, сервис разбирает их в «паспорт голоса»: как вы строите фразы, на чём делаете акцент, что никогда не пишете. Дальше задаёте тему — «разбор этикетки протеина», «почему я против жёстких чисток» — и получаете пост в своей манере. Не универсальную статью про ЗОЖ, а текст, похожий на вас."}}, {"@type": "Question", "name": "Не будет ли контент как у любого другого нутрициолога?", "acceptedAnswer": {"@type": "Answer", "text": "Ради этого и сделан двойной анти-слоп. Сначала фильтр вычищает клише про «основу здоровья» и «путь к себе», потом ИИ-судья оценивает текст от 0 до 10 и заворачивает всё, что пахнет шаблоном. И опирается он на ваш паспорт голоса, а не на усреднённый блог о питании."}}, {"@type": "Question", "name": "Я работаю мягко, без «похудей к лету». Можно убрать такие слова?", "acceptedAnswer": {"@type": "Answer", "text": "Да, для этого есть «мои стоп-слова». Впишите «сжечь жир», «диета», «стройность к лету» — и сервис перестанет их предлагать. Так тексты остаются в вашей парадигме, будь то интуитивное питание или работа с пищевым поведением без давления."}}, {"@type": "Question", "name": "А если я не ставлю диагнозы — нейросеть не начнёт лечить в постах?", "acceptedAnswer": {"@type": "Answer", "text": "Она пишет про образ жизни и питание, а не про диагнозы и схемы приёма — и финал всегда за вами. Генерация в российском облаке, данные хранятся в РФ. Первые Бесплатно и без карты: попробуйте на своих темах, прежде чем платить от 990 ₽/мес."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://tvoimgolosom.ru/"}, {"@type": "ListItem", "position": 2, "name": "Нутрициологи и диетологи", "item": "https://tvoimgolosom.ru/neyroset-dlya-postov-nutriciologu.html"}]}</script>
+<!-- Yandex.Metrika counter — стартует ТОЛЬКО после согласия (см. cookie-баннер внизу) -->
+<script type="text/javascript">
+function loadMetrika(){
+  if (window.__ymLoaded) return; window.__ymLoaded = true;
+  (function(m,e,t,r,i,k,a){ m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j=0;j<document.scripts.length;j++){ if(document.scripts[j].src===r){return;} }
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+  })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=110748703','ym');
+  ym(110748703,'init',{ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer",
+                       accurateTrackBounce:true, trackLinks:true});
+}
+</script>
+
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<aside id="vosstanovlenie" role="status" data-nosnippet style="position:relative;z-index:1000;background:#fff3cd;color:#382b00;padding:14px 20px;text-align:center;font:15px/1.5 system-ui,sans-serif">Сайт и статьи доступны. Кабинет, генерация и проверка текста временно недоступны — восстанавливаем сервис.</aside>
+<nav><div class="nav-in">
+  <a class="logo" href="/">
+    <svg width="28" height="28" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0e9f6e"/><g fill="#fff"><rect x="140" y="216" width="34" height="80" rx="17"/><rect x="196" y="176" width="34" height="160" rx="17"/><rect x="252" y="128" width="34" height="256" rx="17"/><rect x="308" y="176" width="34" height="160" rx="17"/><rect x="364" y="216" width="34" height="80" rx="17"/></g></svg>
+    Твоим голосом
+  </a>
+  <div class="nav-links"><a href="/#how">Как работает</a><a href="/#price">Тарифы</a><a href="/#faq">Вопросы</a><a href="https://cabinet.tvoimgolosom.ru/login">Войти</a></div>
+  <a href="https://cabinet.tvoimgolosom.ru/signup" class="btn btn-fill">Начать бесплатно</a>
+</div></nav>
+
+<main class="wrap">
+<section class="sec">
+  <div class="eyebrow">Нутрициологам и диетологам</div>
+  <h1>Нейросеть для постов нутрициологу, <br>которая пишет вашим голосом</h1>
+  <div class="answer hairline">
+    <p class="lead">«Твоим голосом» — <b>нейросеть, которая пишет посты о питании так, как пишете их вы</b>: с вашими разборами этикеток, ответами на мифы про детокс и без безликого «основа здоровья». Вставляете 5–8 своих постов — сервис собирает паспорт голоса и выдаёт по нему хоть каждый день. Анти-слоп при этом ловит штампы, из-за которых текст начинает пахнуть нейросетью.</p>
+    <div class="chips">
+      <span class="pill">Бесплатно, без карты</span>
+      <span class="pill">Русский язык</span>
+      <span class="pill">Тексты обрабатываются в России</span>
+    </div>
+  </div>
+  <div class="cta-row">
+    <a href="https://cabinet.tvoimgolosom.ru/signup" class="btn btn-fill">Попробовать бесплатно</a>
+    <a href="/#how" class="btn btn-ghost">Как это работает</a>
+  </div>
+  <p style="margin:16px 0 0;font-size:.94em;color:#555">Попробовать можно бесплатно и без карты: снимаем голос по вашим примерам, <b>5 постов, 1 переписывание, 1 эфир до 60 минут и 1 ролик-анонс</b>. Переделки — на платных тарифах.</p>
+</section>
+
+<section class="sec">
+  <h2>Для кого</h2>
+  <p>Вы нутрициолог или диетолог, и клиенты приходят к вам на подход, а не на «правильное питание вообще». Значит, блог держится на ваших словах: как вы объясняете инсулинорезистентность, почему не назначаете чистки печени, что отвечаете на «а можно похудеть без спорта». Писать это самой каждый вечер после последнего клиента выжигает быстро. Особенно когда надо вести Telegram, VK и MAX разом, а до контент-плана руки не доходят неделями.</p>
+  <div class="chips" style="margin-top:16px"><span class="pill">Нутрициологи</span><span class="pill">Диетологи</span><span class="pill">Health-коучи</span><span class="pill">Спецы по ЖКТ и дефицитам</span><span class="pill">Пищевое поведение</span><span class="pill">Онлайн-школы питания</span></div>
+</section>
+
+<section class="sec">
+  <h2>Как это работает</h2>
+  <div class="steps"><div class="step hairline"><div class="n">1</div><h3>Загрузите свои посты</h3><p>Вставьте 5–8 текстов, где слышно вас: разбор анализов, ответ на миф про детокс, история клиента. Сервис соберёт паспорт голоса — лексику, интонацию, то, как вы отказываетесь обещать «−10 кг за месяц».</p></div><div class="step hairline"><div class="n">2</div><h3>Задайте тему и стоп-слова</h3><p>Впишите «ферритин и усталость» или «сахар под чужими именами в составе». Добавьте слова, которые не используете — «сжечь жир», «стройность к лету», — а взгляд скептика заранее подскажет, где читатель закатит глаза.</p></div><div class="step hairline"><div class="n">3</div><h3>Проверьте и опубликуйте</h3><p>Анти-слоп отсеет штампы, вы правите пару фраз под себя, добавляете картинку — и пост уходит в VK или MAX в один клик, в Telegram — копированием.</p></div></div>
+</section>
+
+<section class="sec">
+  <h2>Что вы получаете</h2>
+  <ul class="ticks"><li>Посты в вашей манере: разборы составов, мифы про суперфуды, личный путь в профессию — без гладкого «здоровое питание меняет жизнь».</li><li>Режим «Переписать»: надиктовали сумбур про дефицит витамина D между приёмами — сервис переписывает это в ваш пост, а не в чужой.</li><li>Контент-план на неделю-две, чтобы не выдумывать тему в 23:40 и не пропадать из ленты на полмесяца.</li><li>«Взгляд скептика» покажет, где читатель подумает «опять втюхивают БАДы по реф-ссылке», — и вы снимете возражение заранее.</li><li>До 7 голосов в аккаунте: ваш личный, аккаунт школы, второй эксперт — каждый пишет по-своему.</li></ul>
+</section>
+
+<section class="sec">
+  <h2>Честные ограничения</h2>
+  <ul class="ticks limits"><li>Это не медицинский консультант. Сервис пишет тексты, но не проверяет дозировки, диагнозы и назначения — за фактами и за «не навреди» следите вы.</li><li>Из 5–7 постов голос собирается точнее, чем из двух. Своих текстов пока нет — начнём со стартового брифа, но это скорее черновой набросок вас.</li><li>Черновик всё равно ваш. Свежий кейс клиента, цифру из анализов, живую деталь приёма нейросеть не придумает — их дописываете вы.</li></ul>
+  <div class="cta-row">
+    <a href="https://cabinet.tvoimgolosom.ru/signup" class="btn btn-fill">Начать бесплатно</a>
+    <a href="/#price" class="btn btn-ghost">Тарифы</a>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Частые вопросы</h2>
+  <details><summary>Как работает нейросеть для постов нутрициологу?</summary><p>Вы даёте 5–8 своих текстов, сервис разбирает их в «паспорт голоса»: как вы строите фразы, на чём делаете акцент, что никогда не пишете. Дальше задаёте тему — «разбор этикетки протеина», «почему я против жёстких чисток» — и получаете пост в своей манере. Не универсальную статью про ЗОЖ, а текст, похожий на вас.</p></details><details><summary>Не будет ли контент как у любого другого нутрициолога?</summary><p>Ради этого и сделан двойной анти-слоп. Сначала фильтр вычищает клише про «основу здоровья» и «путь к себе», потом ИИ-судья оценивает текст от 0 до 10 и заворачивает всё, что пахнет шаблоном. И опирается он на ваш паспорт голоса, а не на усреднённый блог о питании.</p></details><details><summary>Я работаю мягко, без «похудей к лету». Можно убрать такие слова?</summary><p>Да, для этого есть «мои стоп-слова». Впишите «сжечь жир», «диета», «стройность к лету» — и сервис перестанет их предлагать. Так тексты остаются в вашей парадигме, будь то интуитивное питание или работа с пищевым поведением без давления.</p></details><details><summary>А если я не ставлю диагнозы — нейросеть не начнёт лечить в постах?</summary><p>Она пишет про образ жизни и питание, а не про диагнозы и схемы приёма — и финал всегда за вами. Генерация в российском облаке, данные хранятся в РФ. Первые Бесплатно и без карты: попробуйте на своих темах, прежде чем платить от 990 ₽/мес.</p></details>
+</section>
+
+<section class="sec">
+  <div class="eyebrow">Ещё по теме</div>
+  <div class="crosslinks"><a href="/neyroset-dlya-postov-psihologu.html">Психологи и психотерапевты</a><a href="/neyroset-dlya-postov-rieltoru.html">Риелторы и агенты по недвижимости</a><a href="/neyroset-dlya-postov-kosmetologu.html">Косметологи</a><a href="/neyroset-dlya-postov-salona-krasoty.html">Салоны красоты</a><a href="/neyroset-dlya-postov-dizayneru.html">Дизайнеры (веб и графические)</a><a href="/">Главная</a></div>
+</section>
+</main>
+
+<footer>Твоим голосом · контент в вашем голосе, каждый день · <a href="/">tvoimgolosom.ru</a> · <a href="/offer.html">Оферта</a> · <a href="/privacy.html">Конфиденциальность</a> · <a href="/?cookie=nastroit">Настройки cookie</a> · 2026</footer>
+<div id="cookie-banner" style="position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:var(--void,#0f1115);border-top:1px solid var(--line,rgba(255,255,255,.12));box-shadow:0 -8px 30px rgba(0,0,0,.18);padding:14px 18px;display:none;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;font-family:inherit">
+  <span style="font-size:13.5px;color:var(--ash,#c9cdd4);max-width:640px;line-height:1.4">Сайту нужны технические cookie, чтобы работал вход. С вашего согласия подключим ещё аналитику посещений (Яндекс.Метрика) — она помогает понять, что на сайте непонятно. Подробнее в <a href="/cookie-policy.html" style="color:var(--plum,#0e9f6e);text-decoration:underline">политике cookie</a>.</span>
+  <span style="display:flex;gap:8px;flex-shrink:0"><button id="cookie-no" style="white-space:nowrap;cursor:pointer;border:1px solid var(--line,rgba(255,255,255,.3));border-radius:8px;background:transparent;color:var(--ash,#c9cdd4);font-size:12px;padding:10px 14px;font-family:inherit">Только необходимые</button><button id="cookie-ok" style="white-space:nowrap;cursor:pointer;border:none;border-radius:8px;background:var(--plum,#0e9f6e);color:#fff;font-weight:600;font-size:12px;padding:10px 18px;font-family:inherit">Принять</button></span>
+</div>
+<script>(function(){try{
+  var b=document.getElementById('cookie-banner'); if(!b) return;
+  var c=null; try{ c=localStorage.getItem('cookie_consent'); }catch(e){}
+  if(c==='1'){ if(typeof loadMetrika==='function') loadMetrika(); } else if(c!=='0'){ b.style.display='flex'; }
+  document.getElementById('cookie-ok').onclick=function(){ try{localStorage.setItem('cookie_consent','1')}catch(e){} b.style.display='none'; if(typeof loadMetrika==='function') loadMetrika(); };
+  document.getElementById('cookie-no').onclick=function(){ try{localStorage.setItem('cookie_consent','0')}catch(e){} b.style.display='none'; };
+}catch(e){}})();</script>
+<script src="/istochnik.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>✅ Оплата прошла · Твоим голосом</title>
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;color:#1b2230;background:#fff}
+.box{max-width:420px;margin:14vh auto;padding:0 1.2rem;text-align:center}
+.brand{font-size:1.3rem;font-weight:800;color:#0e9f6e}
+h1{color:#0e9f6e;margin:.8rem 0 .3rem;font-size:1.5rem}
+p{color:#5a6472;line-height:1.5}
+a.btn{display:inline-block;margin-top:1rem;padding:.75rem 1.4rem;background:#0e9f6e;color:#fff;border-radius:10px;
+  text-decoration:none;font-weight:800}
+</style>
+<!-- Сюда банк возвращает после оплаты РФ-контура (01.10.2026; раньше — страница кабинета /pay/ok).
+     Зачем на сайте: цель Метрики «oplata». В кабинете счётчиков нет по политике (п. 7.3), а здесь — публичная
+     страница. Метрика грузится ТОЛЬКО при уже данном согласии, как на оферте. Оплату засчитывает вебхук банка,
+     эта страница ничего не активирует. -->
+<script>
+(function(){
+  try { if (localStorage.getItem('cookie_consent') !== '1') return; } catch(e) { return; }
+  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=110748703','ym');
+  ym(110748703,'init',{ssr:true,webvisor:false,clickmap:false,accurateTrackBounce:true});
+  // 21.10 (проверка Codex PS06): цель — только при возврате из банка (кабинет кладёт в адрес номер заказа z) и
+  // один раз на заказ. Раньше считалось любое открытие страницы, а вторая покупка в той же вкладке — нет.
+  // Номер заказа в Метрику не уходит: он нужен только здесь, чтобы не засчитать дважды.
+  var z=''; try { z=(new URLSearchParams(location.search).get('z')||'').replace(/[^0-9a-f]/g,'').slice(0,36); } catch(e) {}
+  if (!z) return;
+  var k='tvg_oplata_'+z; try { if (localStorage.getItem(k)) return; localStorage.setItem(k,'1'); } catch(e) {}
+  ym(110748703,'reachGoal','oplata');
+})();
+</script>
+</head>
+<body>
+<aside id="vosstanovlenie" role="status" data-nosnippet style="position:relative;z-index:1000;background:#fff3cd;color:#382b00;padding:14px 20px;text-align:center;font:15px/1.5 system-ui,sans-serif">Сайт и статьи доступны. Кабинет, генерация и проверка текста временно недоступны — восстанавливаем сервис.</aside>
+<div class="box">
+  <div class="brand">🎙 Твоим голосом</div>
+  <h1>✅ Оплата прошла</h1>
+  <p>Зачисление — в течение минуты. Открой кабинет и загляни в «👤 Аккаунт» — там виден баланс: докупленные посты
+    (пул не сгорает). Если не появилось сразу — обнови страницу.</p>
+  <a class="btn" href="https://cabinet.tvoimgolosom.ru/">Открыть кабинет</a>
+</div>
+<p style="text-align:center;margin:22px 0 8px;font-size:13px"><a href="/?cookie=nastroit" style="color:#5a6472">Настройки cookie</a></p>
+</body>
+</html>

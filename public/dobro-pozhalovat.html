@@ -1,0 +1,42 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кабинет готов · Твоим голосом</title>
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;color:#1b2230;background:#fff}
+.box{max-width:420px;margin:18vh auto;padding:0 1.2rem;text-align:center}
+.brand{font-size:1.3rem;font-weight:800;color:#0e9f6e}
+p{color:#5a6472;line-height:1.5}
+a{color:#0e9f6e}
+</style>
+<!-- Сюда кабинет один раз отправляет НОВЫЙ аккаунт после первого входа (01.10.2026) — только если у человека есть
+     метка Метрики, то есть на сайте он сам нажал «Принять». Здесь Метрика засчитывает цель «registraciya»: по ней
+     видно, по каким запросам и откуда пришли зарегистрировавшиеся. В кабинете Метрики нет (политика п. 7.3).
+     Никаких данных сюда не передаётся — в адресе пусто. Через секунду — обратно в кабинет. -->
+<script>
+(function(){
+  var KAB='https://cabinet.tvoimgolosom.ru/', ushli=false;
+  function nazad(){ if(ushli) return; ushli=true; location.replace(KAB); }
+  var soglasie=false; try { soglasie = localStorage.getItem('cookie_consent') === '1'; } catch(e) {}
+  if(!soglasie){ nazad(); return; }
+  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=110748703','ym');
+  ym(110748703,'init',{ssr:true,webvisor:false,clickmap:false,accurateTrackBounce:true});
+  ym(110748703,'reachGoal','registraciya',{},nazad);
+  setTimeout(nazad, 2500);          // Метрика не ответила (блокировщик, сеть) — всё равно возвращаем
+})();
+</script>
+</head>
+<body>
+<aside id="vosstanovlenie" role="status" data-nosnippet style="position:relative;z-index:1000;background:#fff3cd;color:#382b00;padding:14px 20px;text-align:center;font:15px/1.5 system-ui,sans-serif">Сайт и статьи доступны. Кабинет, генерация и проверка текста временно недоступны — восстанавливаем сервис.</aside>
+<div class="box">
+  <div class="brand">🎙 Твоим голосом</div>
+  <p>✅ Кабинет готов — открываю…</p>
+  <p style="font-size:.9rem">Не открылся? <a href="https://cabinet.tvoimgolosom.ru/">Нажми сюда</a></p>
+</div>
+<p style="text-align:center;margin:22px 0 8px;font-size:13px"><a href="/?cookie=nastroit" style="color:#5a6472">Настройки cookie</a></p>
+</body>
+</html>

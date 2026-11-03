@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Как убрать нейросеть из текста — три рабочих шага</title>
+<meta name="description" content="Как убрать нейросеть из текста — штампы и AI-язык: писать на своих примерах, фильтр клише и проверка на отклеиваемость. Три рабочих шага.">
+<link rel="canonical" href="https://tvoimgolosom.ru/kak-ubrat-neyrosetevoe-zvuchanie.html">
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Твоим голосом">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://tvoimgolosom.ru/kak-ubrat-neyrosetevoe-zvuchanie.html">
+<meta property="og:title" content="Как убрать нейросеть из текста">
+<meta property="og:description" content="Три шага против нейрослопа + встроенный двухуровневый анти-слоп в «Твоим голосом». Бесплатно, без карты.">
+<meta property="og:image" content="https://tvoimgolosom.ru/og-cover.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Как убрать нейросеть из текста">
+<meta name="twitter:description" content="Против нейрослопа: свои примеры + фильтр штампов + AI-судья. Бесплатно, без карты.">
+<meta name="twitter:image" content="https://tvoimgolosom.ru/og-cover.jpg?v=2">
+<style>
+/* Golos Text — со своего домена (07.10: вместо Inter с Google — IP посетителя уходил в Google) */
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/golos-text-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/golos-text-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{--void:#fff;--bone:#0e1613;--ash:#3d5850;--smoke:#8a9891;--plum:#0e9f6e;--lichen:#15846e;--line:rgba(0,0,0,.12);--line2:rgba(0,0,0,.06);--font:'Golos Text',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;--r:24px;--max:900px}
+body{background:var(--void);color:var(--bone);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden;font-weight:400;line-height:1.5}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 1.6rem}
+a{color:inherit;text-decoration:none}
+.sec{padding:44px 0}
+.eyebrow{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--plum)}
+h1{font-weight:600;font-size:clamp(2.1rem,5.5vw,3.4rem);line-height:1.02;letter-spacing:-.04em;margin:16px 0}
+h2{font-weight:400;font-size:clamp(1.5rem,3.5vw,2.2rem);line-height:1.1;letter-spacing:-.03em;margin:0 0 8px}
+p{font-size:clamp(15px,1.4vw,17px);line-height:1.55;color:var(--ash);max-width:66ch}
+.lead{color:var(--bone);font-size:clamp(16px,1.6vw,19px)}
+.muted{color:var(--smoke)}.plum{color:var(--plum)}b,strong{color:var(--bone);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;border-radius:var(--r);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:14px 22px;font-family:inherit;border:1px solid transparent;transition:.15s}
+.btn-fill{background:var(--plum);color:#fff}.btn-fill:hover{filter:brightness(1.12)}
+.btn-ghost{background:transparent;color:var(--bone);border:1px solid var(--line)}.btn-ghost:hover{border-color:var(--bone)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hairline{border:1px solid var(--line);border-radius:var(--r)}
+.answer{padding:22px 24px;margin-top:26px;background:linear-gradient(180deg,rgba(14,159,110,.05),transparent)}
+.answer .lead{margin:0}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:14px}
+.pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:var(--r);padding:.45rem .9rem;font-size:13px;color:var(--ash)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.step{padding:22px}.step .n{font-weight:600;font-size:40px;color:var(--plum);line-height:1}
+.step h3{margin:12px 0 6px;font-size:17px;font-weight:500;color:var(--bone)}.step p{font-size:14px;color:var(--smoke)}
+ul.ticks{list-style:none;margin:18px 0 0}ul.ticks li{position:relative;padding:6px 0 6px 26px;font-size:15px;color:var(--ash);max-width:66ch}
+ul.ticks li::before{content:"";position:absolute;left:2px;top:12px;width:8px;height:8px;border-radius:50%;background:var(--plum)}
+ul.limits li::before{background:var(--smoke)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.ba-card{padding:22px;font-size:15px;line-height:1.55}
+.ba-tag{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px}
+.ba-slop{color:var(--smoke)}.ba-slop .ba-tag{color:var(--ash)}
+.ba-live{color:var(--bone);border-color:rgba(14,159,110,.4)}.ba-live .ba-tag{color:var(--plum)}
+@media(max-width:640px){.ba{grid-template-columns:1fr}}
+details{border-bottom:1px solid var(--line2);padding:16px 0}
+details summary{list-style:none;cursor:pointer;font-size:17px;font-weight:500;display:flex;justify-content:space-between;gap:1rem}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--plum);transition:.2s}details[open] summary::after{transform:rotate(45deg)}
+details p{padding-top:10px;font-size:15px;color:var(--smoke)}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.6rem;max-width:1200px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:20px;letter-spacing:-.015em}
+.nav-links{display:flex;gap:1.4rem;font-size:14px}.nav-links a{color:var(--smoke)}.nav-links a:hover{color:var(--bone)}
+@media(max-width:720px){.nav-links{display:none}.steps{grid-template-columns:1fr}}
+.crosslinks{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:18px}
+.crosslinks a{border:1px solid var(--line);border-radius:var(--r);padding:.5rem 1rem;font-size:13px;color:var(--ash);transition:.15s}.crosslinks a:hover{border-color:var(--bone);color:var(--bone)}
+footer{border-top:1px solid var(--line2);padding:48px 1.6rem;text-align:center;color:var(--smoke);font-size:14px;margin-top:40px}
+footer a{color:var(--ash)}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/favicon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Как убрать нейросетевое звучание из текста","inLanguage":"ru","step":[{"@type":"HowToStep","position":1,"name":"Писать на своих примерах","text":"Дайте системе 5–8 своих реальных постов, чтобы она опиралась на вашу лексику, а не на усреднённый стиль."},{"@type":"HowToStep","position":2,"name":"Прогнать через фильтр штампов","text":"Уберите клише: «в современном мире», «важно понимать», «подводя итог», предложения-близнецы одной длины."},{"@type":"HowToStep","position":3,"name":"Проверить на отклеиваемость","text":"Уберите имя автора. Если текст подходит любому — перепишите. Если его нельзя отклеить от конкретного человека — он живой."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Как убрать нейросетевые штампы (нейрослоп) из текста?","acceptedAnswer":{"@type":"Answer","text":"Три шага: 1) писать на своих примерах, а не «в общем стиле»; 2) прогнать через фильтр штампов («в современном мире», «важно понимать», «подводя итог», предложения-близнецы одной длины); 3) проверить на отклеиваемость: уберите имя автора — если текст подойдёт любому, переписывайте. В «Твоим голосом» это встроено: голос по примерам, двухуровневый анти-слоп и режим «Переписать» для готовых черновиков."}},{"@type":"Question","name":"Чем это отличается от хуманизаторов и обхода AI-детекторов?","acceptedAnswer":{"@type":"Answer","text":"Хуманизаторы перефразируют готовый текст, чтобы обмануть детектор — звучание остаётся чужим. Здесь другой подход: текст сразу пишется в вашем голосе по вашим примерам, а анти-слоп режет клише на входе. Цель не «обмануть детектор», а чтобы пост звучал как вы."}},{"@type":"Question","name":"Что такое двухуровневый анти-слоп?","acceptedAnswer":{"@type":"Answer","text":"Первый уровень — словарь русских штампов, который ловит клише и предложения-близнецы. Второй — AI-судья, который оценивает «человечность» текста по шкале 0–10 и отправляет шаблонное на переписывание, пока оно не станет живым."}},{"@type":"Question","name":"У меня уже есть черновик — можно его «переписать»?","acceptedAnswer":{"@type":"Answer","text":"Да, для этого есть режим «Переписать»: вставляете сырой или шаблонный черновик, и система переписывает его в вашем голосе, убирая нейросетевое звучание."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://tvoimgolosom.ru/"},{"@type":"ListItem","position":2,"name":"Как убрать нейросетевое звучание","item":"https://tvoimgolosom.ru/kak-ubrat-neyrosetevoe-zvuchanie.html"}]}</script>
+<!-- Yandex.Metrika counter — стартует ТОЛЬКО после согласия (см. cookie-баннер внизу) -->
+<script type="text/javascript">
+function loadMetrika(){
+  if (window.__ymLoaded) return; window.__ymLoaded = true;
+  (function(m,e,t,r,i,k,a){ m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j=0;j<document.scripts.length;j++){ if(document.scripts[j].src===r){return;} }
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+  })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=110748703','ym');
+  ym(110748703,'init',{ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer",
+                       accurateTrackBounce:true, trackLinks:true});
+}
+</script>
+
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<aside id="vosstanovlenie" role="status" data-nosnippet style="position:relative;z-index:1000;background:#fff3cd;color:#382b00;padding:14px 20px;text-align:center;font:15px/1.5 system-ui,sans-serif">Сайт и статьи доступны. Кабинет, генерация и проверка текста временно недоступны — восстанавливаем сервис.</aside>
+<nav><div class="nav-in">
+  <a class="logo" href="/">
+    <svg width="28" height="28" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0e9f6e"/><g fill="#fff"><rect x="140" y="216" width="34" height="80" rx="17"/><rect x="196" y="176" width="34" height="160" rx="17"/><rect x="252" y="128" width="34" height="256" rx="17"/><rect x="308" y="176" width="34" height="160" rx="17"/><rect x="364" y="216" width="34" height="80" rx="17"/></g></svg>
+    Твоим голосом
+  </a>
+  <div class="nav-links"><a href="/#how">Как работает</a><a href="/#price">Тарифы</a><a href="/#faq">Вопросы</a><a href="https://cabinet.tvoimgolosom.ru/login">Войти</a></div>
+  <a href="https://cabinet.tvoimgolosom.ru/signup" class="btn btn-fill">Начать бесплатно</a>
+</div></nav>
+
+<main class="wrap">
+<section class="sec">
+  <div class="eyebrow">Против нейрослопа</div>
+  <h1>Как убрать нейросеть из текста</h1>
+  <div class="answer hairline">
+    <p class="lead">Коротко: <b>писать на своих примерах</b>, чистить <b>штампы</b> и проверять текст на <b>отклеиваемость</b> — если он подходит любому, он не ваш. В <b>«Твоим голосом»</b> это встроено: голос по вашим постам, двухуровневый анти-слоп (фильтр русских клише + AI-судья) и режим <b>«Переписать»</b> для готовых черновиков.</p>
+    <div class="chips">
+      <span class="pill">Свои примеры, не «общий стиль»</span>
+      <span class="pill">Фильтр штампов</span>
+      <span class="pill">AI-судья 0–10</span>
+    </div>
+  </div>
+  <div class="cta-row">
+    <a href="https://cabinet.tvoimgolosom.ru/signup" class="btn btn-fill">Переписать свой черновик</a>
+    <a href="/#how" class="btn btn-ghost">Как это работает</a>
+  </div>
+  <p style="margin:16px 0 0;font-size:.94em;color:#555">Попробовать можно бесплатно и без карты: снимаем голос по вашим примерам, <b>5 постов, 1 переписывание, 1 эфир до 60 минут и 1 ролик-анонс</b>. Переделки — на платных тарифах.</p>
+</section>
+
+<section class="sec">
+  <h2>Три шага, чтобы текст не звучал как нейросеть</h2>
+  <div class="steps">
+    <div class="step hairline"><div class="n">1</div><h3>Писать на своих примерах</h3><p>Дайте 5–8 своих постов, чтобы опора была на вашу лексику, а не на усреднённый стиль.</p></div>
+    <div class="step hairline"><div class="n">2</div><h3>Чистить штампы</h3><p>Убрать «в современном мире», «важно понимать», «подводя итог», предложения-близнецы одной длины.</p></div>
+    <div class="step hairline"><div class="n">3</div><h3>Проверить на отклеиваемость</h3><p>Уберите имя автора. Подходит любому — переписывайте. Нельзя отклеить от человека — текст живой.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Слоп против живого — на примере</h2>
+  <div class="ba">
+    <div class="ba-card hairline ba-slop"><div class="ba-tag">✗ Слоп — так пишет обычная нейросеть</div>В современном мире эта тема играет ключевую роль. Не секрет, что многие сталкиваются с трудностями. Важно понимать, что вопрос актуален. Давайте разберёмся вместе.</div>
+    <div class="ba-card hairline ba-live"><div class="ba-tag">✓ Живой — ваш голос</div>Он снова не заметил. Ты привыкла. И вот это «привыкла» — самое опасное.</div>
+  </div>
+  <p class="muted" style="margin-top:14px;font-size:14px">Пример иллюстративный — показывает разницу подхода, а не конкретный пост клиента.</p>
+</section>
+
+<section class="sec">
+  <h2>Чем это отличается от хуманизаторов</h2>
+  <p>Хуманизаторы и «обход AI-детекторов» перефразируют уже готовый текст, чтобы обмануть проверку, — но звучание остаётся чужим. Здесь подход обратный: текст <b>сразу пишется в вашем голосе</b> по вашим примерам, а анти-слоп режет клише на входе. Цель — не обмануть детектор, а чтобы пост звучал как вы.</p>
+  <ul class="ticks">
+    <li><b>Уровень 1:</b> словарь русских штампов — ловит клише и предложения-близнецы.</li>
+    <li><b>Уровень 2:</b> AI-судья оценивает «человечность» 0–10 и отправляет шаблонное на переписывание.</li>
+    <li><b>Режим «Переписать»:</b> вставляете сырой черновик — система переписывает его в вашем голосе.</li>
+  </ul>
+</section>
+
+<section class="sec">
+  <h2>Честные ограничения</h2>
+  <ul class="ticks limits">
+    <li>Анти-слоп снимает шаблонность, но финальное слово за вами: прочитать и одобрить — вы.</li>
+    <li>Это не инструмент «обхода антиплагиата или AI-детекторов» — задача в том, чтобы писать своим голосом, а не прятать машинный текст.</li>
+    <li>Чем больше и живее ваши примеры, тем точнее голос. На 1–2 постах он беднее, чем на 5–8.</li>
+  </ul>
+  <div class="cta-row">
+    <a href="https://cabinet.tvoimgolosom.ru/signup" class="btn btn-fill">Начать бесплатно</a>
+    <a href="/#price" class="btn btn-ghost">Тарифы</a>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Частые вопросы</h2>
+  <details><summary>Как убрать нейросетевые штампы (нейрослоп) из текста?</summary><p>Три шага: писать на своих примерах; прогнать через фильтр штампов («в современном мире», «важно понимать», предложения-близнецы); проверить на отклеиваемость. В «Твоим голосом» это встроено — голос по примерам, двухуровневый анти-слоп и режим «Переписать».</p></details>
+  <details><summary>Чем это отличается от хуманизаторов и обхода AI-детекторов?</summary><p>Хуманизаторы перефразируют готовый текст, чтобы обмануть детектор — звучание остаётся чужим. Здесь текст сразу пишется в вашем голосе по вашим примерам, а анти-слоп режет клише на входе.</p></details>
+  <details><summary>Что такое двухуровневый анти-слоп?</summary><p>Первый уровень — словарь русских штампов. Второй — AI-судья, который оценивает «человечность» 0–10 и отправляет шаблонное на переписывание, пока оно не станет живым.</p></details>
+  <details><summary>У меня уже есть черновик — можно его «переписать»?</summary><p>Да, для этого есть режим «Переписать»: вставляете сырой или шаблонный черновик, и система переписывает его в вашем голосе.</p></details>
+</section>
+
+<section class="sec">
+  <div class="eyebrow">Ещё по теме</div>
+  <div class="crosslinks">
+    <a href="/proverka-teksta-na-ii.html">Проверить текст на ИИ бесплатно</a>
+    <a href="/neyroset-pishet-v-moyom-stile.html">Нейросеть пишет в вашем стиле</a>
+    <a href="/ai-dlya-telegram-kanala-eksperta.html">AI для Telegram-канала эксперта</a>
+    <a href="/russkiy-analog-jasper-brand-voice.html">Русский аналог Jasper Brand Voice</a>
+    <a href="/">Главная</a>
+  </div>
+</section>
+</main>
+
+<footer>Твоим голосом · контент в вашем голосе, каждый день · <a href="/">tvoimgolosom.ru</a> · <a href="/offer.html">Оферта</a> · <a href="/privacy.html">Конфиденциальность</a> · <a href="/?cookie=nastroit">Настройки cookie</a> · 2026</footer>
+<div id="cookie-banner" style="position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:var(--void,#0f1115);border-top:1px solid var(--line,rgba(255,255,255,.12));box-shadow:0 -8px 30px rgba(0,0,0,.18);padding:14px 18px;display:none;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;font-family:inherit">
+  <span style="font-size:13.5px;color:var(--ash,#c9cdd4);max-width:640px;line-height:1.4">Сайту нужны технические cookie, чтобы работал вход. С вашего согласия подключим ещё аналитику посещений (Яндекс.Метрика) — она помогает понять, что на сайте непонятно. Подробнее в <a href="/cookie-policy.html" style="color:var(--plum,#0e9f6e);text-decoration:underline">политике cookie</a>.</span>
+  <span style="display:flex;gap:8px;flex-shrink:0"><button id="cookie-no" style="white-space:nowrap;cursor:pointer;border:1px solid var(--line,rgba(255,255,255,.3));border-radius:8px;background:transparent;color:var(--ash,#c9cdd4);font-size:12px;padding:10px 14px;font-family:inherit">Только необходимые</button><button id="cookie-ok" style="white-space:nowrap;cursor:pointer;border:none;border-radius:8px;background:var(--plum,#0e9f6e);color:#fff;font-weight:600;font-size:12px;padding:10px 18px;font-family:inherit">Принять</button></span>
+</div>
+<script>(function(){try{
+  var b=document.getElementById('cookie-banner'); if(!b) return;
+  var c=null; try{ c=localStorage.getItem('cookie_consent'); }catch(e){}
+  if(c==='1'){ if(typeof loadMetrika==='function') loadMetrika(); } else if(c!=='0'){ b.style.display='flex'; }
+  document.getElementById('cookie-ok').onclick=function(){ try{localStorage.setItem('cookie_consent','1')}catch(e){} b.style.display='none'; if(typeof loadMetrika==='function') loadMetrika(); };
+  document.getElementById('cookie-no').onclick=function(){ try{localStorage.setItem('cookie_consent','0')}catch(e){} b.style.display='none'; };
+}catch(e){}})();</script>
+<script src="/istochnik.js" defer></script>
+</body>
+</html>

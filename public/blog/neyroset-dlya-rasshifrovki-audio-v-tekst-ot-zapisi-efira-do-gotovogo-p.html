@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Нейросеть для расшифровки аудио в текст: гайд — Твоим голосом</title>
+<meta name="description" content="Как нейросеть для расшифровки аудио в текст справляется с русской речью, что проверять в готовом тексте и как превратить расшифровку эфира в посты. Гайд.">
+<link rel="canonical" href="https://tvoimgolosom.ru/blog/neyroset-dlya-rasshifrovki-audio-v-tekst-ot-zapisi-efira-do-gotovogo-p.html">
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Твоим голосом">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://tvoimgolosom.ru/blog/neyroset-dlya-rasshifrovki-audio-v-tekst-ot-zapisi-efira-do-gotovogo-p.html">
+<meta property="og:title" content="Нейросеть для расшифровки аудио в текст: что проверить и что дальше">
+<meta property="og:description" content="Расшифровка эфира нейросетью: где она ошибается, куда уходят записи и как сделать из текста посты.">
+<meta property="og:image" content="https://tvoimgolosom.ru/og-cover.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Нейросеть для расшифровки аудио в текст: что проверить и что дальше">
+<meta name="twitter:description" content="Расшифровка эфира нейросетью: где она ошибается, куда уходят записи и как сделать из текста посты.">
+<meta name="twitter:image" content="https://tvoimgolosom.ru/og-cover.jpg?v=2">
+<style>
+/* Golos Text — со своего домена (07.10: вместо Inter с Google — IP посетителя уходил в Google) */
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/golos-text-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/golos-text-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{--void:#fff;--bone:#0e1613;--ash:#3d5850;--smoke:#8a9891;--plum:#0e9f6e;--lichen:#15846e;--line:rgba(0,0,0,.12);--line2:rgba(0,0,0,.06);--font:'Golos Text',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;--r:24px;--max:760px}
+body{background:var(--void);color:var(--bone);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden;font-weight:400;line-height:1.6}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 1.6rem}
+a{color:var(--lichen);text-decoration:none}a:hover{text-decoration:underline}
+.sec{padding:22px 0}
+.eyebrow{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--plum)}
+h1{font-weight:600;font-size:clamp(2rem,5vw,3rem);line-height:1.05;letter-spacing:-.04em;margin:14px 0 6px}
+h2{font-weight:400;font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.15;letter-spacing:-.02em;margin:34px 0 10px;color:var(--bone)}
+h3{font-weight:600;font-size:1.05rem;margin:22px 0 6px;color:var(--bone)}
+p{font-size:clamp(15px,1.4vw,17px);line-height:1.65;color:var(--ash);margin:10px 0}
+.lead{color:var(--bone);font-size:clamp(16px,1.6vw,19px)}
+b,strong{color:var(--bone);font-weight:600}
+.muted{color:var(--smoke);font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;border-radius:var(--r);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:14px 22px;font-family:inherit;border:1px solid transparent;transition:.15s}
+.btn-fill{background:var(--plum);color:#fff}.btn-fill:hover{filter:brightness(1.12)}
+.btn-ghost{background:transparent;color:var(--bone);border:1px solid var(--line)}.btn-ghost:hover{border-color:var(--bone)}
+.hairline{border:1px solid var(--line);border-radius:var(--r)}
+.cta-box{padding:24px;margin:32px 0;background:linear-gradient(180deg,rgba(14,159,110,.06),transparent)}
+ul,ol{margin:10px 0 10px 1.2rem}li{font-size:clamp(15px,1.4vw,17px);color:var(--ash);margin:6px 0;line-height:1.6}
+.slop{padding:16px 20px;margin:12px 0;border-left:3px solid var(--line);background:rgba(0,0,0,.02);border-radius:0 12px 12px 0}
+.slop b{color:var(--bone)}.slop span{color:var(--smoke)}
+.toc{padding:18px 22px;margin:18px 0}.toc a{display:block;padding:3px 0;color:var(--ash);font-size:15px}.toc a:hover{color:var(--bone)}
+details{border-bottom:1px solid var(--line2);padding:16px 0}
+details summary{list-style:none;cursor:pointer;font-size:17px;font-weight:500;display:flex;justify-content:space-between;gap:1rem;color:var(--bone)}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--plum)}details[open] summary::after{content:"–"}
+details p{padding-top:8px;font-size:15px;color:var(--smoke)}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.6rem;max-width:1100px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:20px;letter-spacing:-.015em;color:var(--bone)}
+.nav-links{display:flex;gap:1.4rem;font-size:14px}.nav-links a{color:var(--smoke)}.nav-links a:hover{color:var(--bone)}
+@media(max-width:640px){.nav-links{display:none}}
+footer{border-top:1px solid var(--line2);padding:40px 1.6rem;text-align:center;color:var(--smoke);font-size:14px;margin-top:40px}
+footer a{color:var(--ash)}
+.crumbs{font-size:13px;color:var(--smoke);margin-top:18px}.crumbs a{color:var(--smoke)}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Нейросеть для расшифровки аудио в текст: от записи эфира до готового поста", "description": "Как нейросеть для расшифровки аудио в текст справляется с русской речью, что проверять в готовом тексте и как превратить расшифровку эфира в посты. Гайд.", "inLanguage": "ru", "datePublished": "2026-09-30", "author": {"@type": "Organization", "name": "Твоим голосом"}, "publisher": {"@type": "Organization", "name": "Твоим голосом", "url": "https://tvoimgolosom.ru"}, "mainEntityOfPage": "https://tvoimgolosom.ru/blog/neyroset-dlya-rasshifrovki-audio-v-tekst-ot-zapisi-efira-do-gotovogo-p.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как выбрать нейросеть для расшифровки аудио в текст, если эфир на русском?", "acceptedAnswer": {"@type": "Answer", "text": "Не по рекламным обещаниям, а по тесту на своём материале. Возьмите десять минут записи, где есть имена, термины и цифры, прогоните через сервис и посмотрите на ошибки именно в этих категориях — там расхождение между сервисами максимальное. И сразу проверьте, где физически обрабатывается запись и сколько она хранится: для записей с клиентскими данными это не второстепенный вопрос."}}, {"@type": "Question", "name": "Насколько можно доверять автоматической расшифровке?", "acceptedAnswer": {"@type": "Answer", "text": "Как качественному черновику, не как к финальному тексту. Общую речь и структуру беседы нейросеть передаёт хорошо, но имена, узкие термины, цифры и границу между говорящими надо проверять руками. Чем чище запись и меньше голосов, тем меньше правок — но вычитка нужна в любом случае."}}, {"@type": "Question", "name": "Можно ли выложить расшифровку вебинара как пост целиком?", "acceptedAnswer": {"@type": "Answer", "text": "Можно, но читать её не будут. Стена разговорного текста с повторами и паузами проигрывает любому обычному посту. Рабочая схема: вытащить из расшифровки три-пять законченных мыслей и сделать из каждой отдельный пост — с сильной фразой из эфира в первой строке."}}, {"@type": "Question", "name": "Опасно ли загружать запись сессии с клиентом в онлайн-сервис?", "acceptedAnswer": {"@type": "Answer", "text": "Зависит от сервиса. В такой записи обычно есть персональные данные, и для психологов, коучей и врачей важно, чтобы обработка шла на серверах в России — иначе возникает трансграничная передача данных со всеми последствиями. Перед загрузкой проверьте политику конфиденциальности: где обрабатывается файл, сколько хранится, можно ли удалить его сразу после расшифровки."}}]}</script>
+<!-- Yandex.Metrika counter — стартует ТОЛЬКО после согласия (баннер внизу) -->
+<script type="text/javascript">
+function loadMetrika(){
+  if (window.__ymLoaded) return; window.__ymLoaded = true;
+  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+  m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+  k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+  (window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=110748703','ym');
+  ym(110748703,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",accurateTrackBounce:true,trackLinks:true});
+}
+</script>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<aside id="vosstanovlenie" role="status" data-nosnippet style="position:relative;z-index:1000;background:#fff3cd;color:#382b00;padding:14px 20px;text-align:center;font:15px/1.5 system-ui,sans-serif">Сайт и статьи доступны. Кабинет, генерация и проверка текста временно недоступны — восстанавливаем сервис.</aside>
+<nav><div class="nav-in">
+  <a class="logo" href="/">
+    <svg width="28" height="28" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0e9f6e"/><g fill="#fff"><rect x="140" y="216" width="34" height="80" rx="17"/><rect x="196" y="176" width="34" height="160" rx="17"/><rect x="252" y="128" width="34" height="256" rx="17"/><rect x="308" y="176" width="34" height="160" rx="17"/><rect x="364" y="216" width="34" height="80" rx="17"/></g></svg>
+    Твоим голосом
+  </a>
+  <div class="nav-links"><a href="/blog/">Блог</a><a href="/#how">Как работает</a><a href="/#price">Тарифы</a><a href="https://cabinet.tvoimgolosom.ru/signup">Начать бесплатно</a></div>
+</div></nav>
+
+<main class="wrap">
+<div class="crumbs"><a href="/">Главная</a> · <a href="/blog/">Блог</a> · Гайд</div>
+<article>
+<div class="eyebrow" style="margin-top:14px">Гайд</div>
+<h1>Нейросеть для расшифровки аудио в текст: от записи эфира до готового поста</h1>
+<p class="lead">Часовой эфир записан — и лежит файлом, который никто никогда не откроет. Расшифровать его — полдела. На выходе получается стена текста на пятнадцать страниц, где ваши лучшие мысли тонут в «э-э», перекрёстных репликах и потерянных запятых. Разберём, как нейросети справляются с русской речью, где они ломаются почти всегда и что делать с расшифровкой, чтобы она работала на вашу экспертность, а не пылилась в папке «Записи».</p>
+
+<div class="toc hairline">
+  <b style="color:var(--bone);font-size:14px">В статье:</b>
+  <a href="#s1">Что нейросеть делает с вашей записью</a><a href="#s2">Где нейросеть ошибается почти всегда</a><a href="#s3">Куда уходит ваша запись</a><a href="#s4">Сплошная расшифровка не работает — и работать не будет</a><a href="#s5">Как кусок расшифровки становится постом</a>
+  <a href="#faq">Частые вопросы</a>
+</div>
+
+<h2 id="s1">Что нейросеть делает с вашей записью</h2>
+<p>Нейросеть не слушает запись так, как человек. Звук нарезается на короткие фрагменты, каждый превращается в визуальное представление — грубо говоря, в картинку того, как меняются частоты. Дальше модель по этой картинке предсказывает наиболее вероятные буквы и слова, опираясь на то, что уже распознала до этого. Контекст — её главный инструмент: после слов «в прошлом году мы запустили» модель почти наверняка услышит «курс», а не «куст».</p><p>С русской речью всё сложнее, чем кажется. Падежи и согласование дают огромную свободу форм, безударные гласные в живой речи почти исчезают, а многие слова звучат одинаково: «приступ» и «приступить», «компания» и «кампания», «код» и «кот». Модель угадывает — и чаще всего угадывает верно, но не всегда.</p><p>Качество результата сильно зависит от исходника. Один голос в тихой комнате с хорошим микрофоном распознаётся заметно лучше, чем три говорящих перебивают друг друга на вебинаре с телефонного звука. Чем чище запись и меньше людей в эфире, тем меньше работы вам останется потом.</p>
+<h2 id="s2">Где нейросеть ошибается почти всегда</h2>
+<p>Есть категории, где ошибки случаются системно, и их надо знать заранее. Первая — имена, фамилии и названия. Если человека или методику нет в «словаре» модели, она подберёт что-то похожее по звучанию. Гость «Артур» легко становится «Артёмом», техника «габитус» — «габидус». В тексте для публикации такая ошибка стоит дорого, особенно если это имя клиента или партнёра.</p><p>Вторая категория — термины и цифры. Суммы, даты, проценты, номера — всё, что произносится словами, модель может услышать близко, но неверно: «пятьдесят» вместо «пятнадцать», «две тысячи двадцать третий» вместо «двадцать второй». С профессиональной лексикой та же история: в нишевых темах расшифровка выдаёт гладкие, но выдуманные термины, которые звучат правдоподобно и потому особенно коварны.</p><p>Третья проблема — кто говорит. Если в записи два и больше голосов, а разметка спикеров не сохранилась, реплики сливаются в общий поток. Цитата гостя приписывается вам, ваш ответ — гостю, и в переписанном тексте вы вдруг «сказали» то, с чем на самом деле спорили. Для эксперта это прямой репутационный риск.</p><p>Поэтому правило простое: расшифровку всегда вычитываем. Спорные места — имена, цифры, термины — сверяем с аудио. Если сервис позволяет заранее загрузить словарь терминов и имён, делаем это до расшифровки, а не после.</p><ul><li>Имена, фамилии, названия — проверяем по аудио в первую очередь</li><li>Цифры и даты — сверяем каждое вхождение</li><li>Термины — ищем гладкие, но несуществующие слова</li><li>Реплики — убеждаемся, что мысль приписана тому, кто её сказал</li></ul>
+<h2 id="s3">Куда уходит ваша запись</h2>
+<p>Отдельный вопрос, о котором редко думают в момент загрузки: где именно обрабатывается файл. Для записи эфира с маркетинговым контентом это не критично. Но если вы психолог, коуч или врач, в записи почти наверняка есть персональные данные клиентов — имена, истории, детали, по которым человека можно узнать.</p><p>Загрузка такой записи на сервер за пределами России — это передача данных через границу, и с точки зрения закона о персональных данных к ней предъявляются отдельные требования. Для консультирующих профессий это не формальность: клиент, доверившийся вам в сессии, не подписывал согласие на то, чтобы фрагмент его истории обрабатывался где-то на зарубежном сервере.</p><p>Перед загрузкой стоит потратить пять минут и проверить три вещи: где физически обрабатывается запись, сколько времени она хранится и можно ли удалить её сразу после расшифровки. Честный сервис отвечает на эти вопросы прямо в политике конфиденциальности. Если ответа нет — это тоже ответ.</p>
+<h2 id="s4">Сплошная расшифровка не работает — и работать не будет</h2>
+<p>Допустим, расшифровка готова и вычитана. Самая частая ошибка на этом этапе — выложить её целиком. Страница разговорного текста с «э-э», повторами и длинными вступлениями не читается. Её пролистывают за восемь секунд и уходят. Час вашего эфира в таком виде не приносит ничего.</p><p>Рабочий подход другой: из всей расшифровки вытащить три-пять законченных мыслей. Законченная мысль — это тезис, который можно пересказать одним предложением, плюс пример или аргумент, который его раскрывает. Часто это место, где вы ответили на вопрос из чата, развернули возражение или рассказали случай из практики — там структура уже есть, её осталось почистить.</p><p>Ищите и сильные формулировки. В живом эфире у каждого спикера случаются фразы, которые хочется записать. Именно они становятся первой строкой поста — той, ради которой читают дальше. Всё остальное — повторы, приветствия, технические паузы — в пост не попадает.</p>
+<h2 id="s5">Как кусок расшифровки становится постом</h2>
+<p>Дальше механика. Берёте выделенный кусок — одну мысль с примером — и переписываете его из разговорного в письменный. Убираете повторы и слова-паразиты, сжимаете длинные фразы, но сохраняете свои словечки и ритм: пост должен звучать как вы, а не как пресс-релиз. Если черновик совсем сырой, его можно прогнать через инструмент переписывания, который приведёт текст к вашему голосу по примерам ваших же текстов.</p><p>Ручами это делается за вечер на один пост. Когда эфиров много, процесс хочется ускорить. В «Твоим голосом» для этого есть раздел «Эфир → посты»: загружаете запись файлом или ссылкой на своё видео на YouTube, сервис распознаёт речь, находит в ней законченные мысли и по выбранной пишет пост вашим голосом. Расшифровку можно скачать и вычитать, а сам аудиофайл эфира у нас не копится: вскоре после расшифровки он удаляется автоматически, а стереть его можно и сразу. Это про файл записи, а не про доступ к сервису.</p><p>Итоговая цепочка выглядит так: запись — расшифровка — вычитка имён, цифр и реплик — три-пять мыслей — посты вашим голосом. Каждый шаг занимает минуты, кроме вычитки. Её пропускать не стоит ни на каком этапе — именно она отличает экспертный текст от текста, который «почти правильный».</p>
+
+<div class="cta-box hairline">
+  <p class="lead" style="margin:0 0 10px">Эфир → посты в «Твоим голосом»</p>
+  <p style="margin:0 0 14px">Загрузите запись эфира или вебинара — файлом или ссылкой на своё видео на YouTube. Сервис распознает речь, найдёт в ней законченные мысли и из каждой напишет пост <b>вашим голосом</b> — тем, как вы пишете, а не как пишет нейросеть. Перед постом вы видите кусок речи и убираете из него чужие слова. Расшифровку можно скачать.</p>
+  <p style="margin:0 0 14px;font-size:.94em;color:#555">Бесплатно и без карты: <b>1 эфир до 60 минут</b>, 5 постов, 1 переписывание и 1 ролик-анонс.</p>
+  <a href="https://cabinet.tvoimgolosom.ru/signup" class="btn btn-fill">Загрузить эфир бесплатно</a>
+</div>
+
+<h2 id="faq">Частые вопросы</h2>
+<details><summary>Как выбрать нейросеть для расшифровки аудио в текст, если эфир на русском?</summary><p>Не по рекламным обещаниям, а по тесту на своём материале. Возьмите десять минут записи, где есть имена, термины и цифры, прогоните через сервис и посмотрите на ошибки именно в этих категориях — там расхождение между сервисами максимальное. И сразу проверьте, где физически обрабатывается запись и сколько она хранится: для записей с клиентскими данными это не второстепенный вопрос.</p></details><details><summary>Насколько можно доверять автоматической расшифровке?</summary><p>Как качественному черновику, не как к финальному тексту. Общую речь и структуру беседы нейросеть передаёт хорошо, но имена, узкие термины, цифры и границу между говорящими надо проверять руками. Чем чище запись и меньше голосов, тем меньше правок — но вычитка нужна в любом случае.</p></details><details><summary>Можно ли выложить расшифровку вебинара как пост целиком?</summary><p>Можно, но читать её не будут. Стена разговорного текста с повторами и паузами проигрывает любому обычному посту. Рабочая схема: вытащить из расшифровки три-пять законченных мыслей и сделать из каждой отдельный пост — с сильной фразой из эфира в первой строке.</p></details><details><summary>Опасно ли загружать запись сессии с клиентом в онлайн-сервис?</summary><p>Зависит от сервиса. В такой записи обычно есть персональные данные, и для психологов, коучей и врачей важно, чтобы обработка шла на серверах в России — иначе возникает трансграничная передача данных со всеми последствиями. Перед загрузкой проверьте политику конфиденциальности: где обрабатывается файл, сколько хранится, можно ли удалить его сразу после расшифровки.</p></details>
+</article>
+
+<div class="sec" style="border-top:1px solid var(--line2);margin-top:20px">
+  <div class="eyebrow">Ещё по теме</div>
+  <p style="margin-top:8px"><a href="/blog/">Все статьи блога</a> · <a href="/neyroset-pishet-v-moyom-stile.html">Нейросеть пишет в вашем стиле</a> · <a href="/">Главная</a></p>
+</div>
+</main>
+
+<footer>Твоим голосом · контент в вашем голосе, каждый день · <a href="/">tvoimgolosom.ru</a> · <a href="/blog/">Блог</a> · <a href="/offer.html">Оферта</a> · <a href="/?cookie=nastroit">Настройки cookie</a> · 2026</footer>
+<div id="cookie-banner" style="position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:var(--void,#0f1115);border-top:1px solid var(--line,rgba(255,255,255,.12));box-shadow:0 -8px 30px rgba(0,0,0,.18);padding:14px 18px;display:none;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;font-family:inherit">
+  <span style="font-size:13.5px;color:var(--ash,#c9cdd4);max-width:640px;line-height:1.4">Сайту нужны технические cookie, чтобы работал вход. С вашего согласия подключим ещё аналитику посещений (Яндекс.Метрика) — она помогает понять, что на сайте непонятно. Подробнее в <a href="/cookie-policy.html" style="color:var(--plum,#0e9f6e);text-decoration:underline">политике cookie</a>.</span>
+  <span style="display:flex;gap:8px;flex-shrink:0"><button id="cookie-no" style="white-space:nowrap;cursor:pointer;border:1px solid var(--line,rgba(255,255,255,.3));border-radius:8px;background:transparent;color:var(--ash,#c9cdd4);font-size:12px;padding:10px 14px;font-family:inherit">Только необходимые</button><button id="cookie-ok" style="white-space:nowrap;cursor:pointer;border:none;border-radius:8px;background:var(--plum,#0e9f6e);color:#fff;font-weight:600;font-size:12px;padding:10px 18px;font-family:inherit">Принять</button></span>
+</div>
+<script>(function(){try{
+  var b=document.getElementById('cookie-banner'); if(!b) return;
+  var c=null; try{ c=localStorage.getItem('cookie_consent'); }catch(e){}
+  if(c==='1'){ loadMetrika(); } else if(c!=='0'){ b.style.display='flex'; }
+  document.getElementById('cookie-ok').onclick=function(){ try{localStorage.setItem('cookie_consent','1')}catch(e){} b.style.display='none'; loadMetrika(); };
+  document.getElementById('cookie-no').onclick=function(){ try{localStorage.setItem('cookie_consent','0')}catch(e){} b.style.display='none'; };
+}catch(e){}})();</script>
+<script src="/istochnik.js" defer></script>
+</body>
+</html>

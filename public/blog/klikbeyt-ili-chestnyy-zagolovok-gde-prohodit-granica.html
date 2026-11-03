@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кликбейтный заголовок или честный: где граница</title>
+<meta name="description" content="Кликбейт или честный заголовок — разбираем, где граница между цепляющим и обманным текстом. Признаки кликбейта, чек-лист проверки и примеры для блога.">
+<link rel="canonical" href="https://tvoimgolosom.ru/blog/klikbeyt-ili-chestnyy-zagolovok-gde-prohodit-granica.html">
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Твоим голосом">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://tvoimgolosom.ru/blog/klikbeyt-ili-chestnyy-zagolovok-gde-prohodit-granica.html">
+<meta property="og:title" content="Кликбейтный заголовок или честный: где граница">
+<meta property="og:description" content="Где заканчивается цепляющий заголовок и начинается обман читателя. Разбор с примерами.">
+<meta property="og:image" content="https://tvoimgolosom.ru/og-cover.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Кликбейт или честный заголовок: разбор для авторов">
+<meta name="twitter:description" content="Где заканчивается цепляющий заголовок и начинается обман читателя. Разбор с примерами.">
+<meta name="twitter:image" content="https://tvoimgolosom.ru/og-cover.jpg?v=2">
+<style>
+/* Golos Text — со своего домена (07.10: вместо Inter с Google — IP посетителя уходил в Google) */
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/golos-text-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/golos-text-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{--void:#fff;--bone:#0e1613;--ash:#3d5850;--smoke:#8a9891;--plum:#0e9f6e;--lichen:#15846e;--line:rgba(0,0,0,.12);--line2:rgba(0,0,0,.06);--font:'Golos Text',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;--r:24px;--max:760px}
+body{background:var(--void);color:var(--bone);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden;font-weight:400;line-height:1.6}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 1.6rem}
+a{color:var(--lichen);text-decoration:none}a:hover{text-decoration:underline}
+.sec{padding:22px 0}
+.eyebrow{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--plum)}
+h1{font-weight:600;font-size:clamp(2rem,5vw,3rem);line-height:1.05;letter-spacing:-.04em;margin:14px 0 6px}
+h2{font-weight:400;font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.15;letter-spacing:-.02em;margin:34px 0 10px;color:var(--bone)}
+h3{font-weight:600;font-size:1.05rem;margin:22px 0 6px;color:var(--bone)}
+p{font-size:clamp(15px,1.4vw,17px);line-height:1.65;color:var(--ash);margin:10px 0}
+.lead{color:var(--bone);font-size:clamp(16px,1.6vw,19px)}
+b,strong{color:var(--bone);font-weight:600}
+.muted{color:var(--smoke);font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;border-radius:var(--r);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:14px 22px;font-family:inherit;border:1px solid transparent;transition:.15s}
+.btn-fill{background:var(--plum);color:#fff}.btn-fill:hover{filter:brightness(1.12)}
+.btn-ghost{background:transparent;color:var(--bone);border:1px solid var(--line)}.btn-ghost:hover{border-color:var(--bone)}
+.hairline{border:1px solid var(--line);border-radius:var(--r)}
+.cta-box{padding:24px;margin:32px 0;background:linear-gradient(180deg,rgba(14,159,110,.06),transparent)}
+ul,ol{margin:10px 0 10px 1.2rem}li{font-size:clamp(15px,1.4vw,17px);color:var(--ash);margin:6px 0;line-height:1.6}
+.slop{padding:16px 20px;margin:12px 0;border-left:3px solid var(--line);background:rgba(0,0,0,.02);border-radius:0 12px 12px 0}
+.slop b{color:var(--bone)}.slop span{color:var(--smoke)}
+.toc{padding:18px 22px;margin:18px 0}.toc a{display:block;padding:3px 0;color:var(--ash);font-size:15px}.toc a:hover{color:var(--bone)}
+details{border-bottom:1px solid var(--line2);padding:16px 0}
+details summary{list-style:none;cursor:pointer;font-size:17px;font-weight:500;display:flex;justify-content:space-between;gap:1rem;color:var(--bone)}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--plum)}details[open] summary::after{content:"–"}
+details p{padding-top:8px;font-size:15px;color:var(--smoke)}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.6rem;max-width:1100px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:20px;letter-spacing:-.015em;color:var(--bone)}
+.nav-links{display:flex;gap:1.4rem;font-size:14px}.nav-links a{color:var(--smoke)}.nav-links a:hover{color:var(--bone)}
+@media(max-width:640px){.nav-links{display:none}}
+footer{border-top:1px solid var(--line2);padding:40px 1.6rem;text-align:center;color:var(--smoke);font-size:14px;margin-top:40px}
+footer a{color:var(--ash)}
+.crumbs{font-size:13px;color:var(--smoke);margin-top:18px}.crumbs a{color:var(--smoke)}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Кликбейт или честный заголовок: где проходит граница", "description": "Кликбейт или честный заголовок — разбираем, где граница между цепляющим и обманным текстом. Признаки кликбейта, чек-лист проверки и примеры для блога.", "inLanguage": "ru", "datePublished": "2026-09-28", "author": {"@type": "Organization", "name": "Твоим голосом"}, "publisher": {"@type": "Organization", "name": "Твоим голосом", "url": "https://tvoimgolosom.ru"}, "mainEntityOfPage": "https://tvoimgolosom.ru/blog/klikbeyt-ili-chestnyy-zagolovok-gde-prohodit-granica.html", "dateModified": "2026-10-11"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Кликбейт или честный заголовок — что выбрать для блога?", "acceptedAnswer": {"@type": "Answer", "text": "Честный заголовок, если у вас планы длиннее одной недели. Кликбейт даёт всплеск кликов, но убивает дочитываемость, возвращаемость и доверие — а поисковые системы учитывают поведенческие факторы и со временем понижают страницы, где заголовок обещает больше текста. Честный заголовок растит блог медленнее, но в правильную сторону."}}, {"@type": "Question", "name": "Эмоциональный заголовок — это всегда кликбейт?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Кликбейт определяется не эмоцией, а обманом. Заголовок «Как я потерял клиента из-за одного письма» эмоциональный, но честно называет содержание. Кликбейт начинается там, где суть спрятана за интригой: «Один промах, который всё изменил» — читатель вынужден кликать, чтобы узнать, о чём речь."}}, {"@type": "Question", "name": "Как понять, что заголовок обещает больше, чем текст?", "acceptedAnswer": {"@type": "Answer", "text": "Прочитайте текст, затем заголовок, и спросите себя: читатель скажет «да, об этом и было» или «и это всё»? Ещё две проверки: уберите слова-усилители — если заголовок стал скучным, интерес держался на манипуляции; и посчитайте, сколько обещанных пунктов реально раскрыты в тексте, а не являются вариациями одного."}}, {"@type": "Question", "name": "Можно ли исправить кликбейтные заголовки на старых статьях?", "acceptedAnswer": {"@type": "Answer", "text": "Да, и это одна из самых недооценённых задач. Переформулируйте заголовки так, чтобы они точно отражали содержание, — конкретика, польза, ситуация вместо интриги. Старые статьи с честными заголовками часто начинают лучше ранжироваться: растёт время на странице, падает отказ — поисковик читает это как подтверждение качества."}}, {"@type": "Question", "name": "Что такое хук в посте и как его написать?", "acceptedAnswer": {"@type": "Answer", "text": "Хук — первая строка поста, которая останавливает прокрутку. Рабочие формулы: правдивая цифра, вопрос к боли читателя, микроистория из одной сцены. Правило то же, что у заголовка: хук не обещает больше, чем есть в тексте."}}]}</script>
+<!-- Yandex.Metrika counter — стартует ТОЛЬКО после согласия (баннер внизу) -->
+<script type="text/javascript">
+function loadMetrika(){
+  if (window.__ymLoaded) return; window.__ymLoaded = true;
+  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+  m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+  k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+  (window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=110748703','ym');
+  ym(110748703,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",accurateTrackBounce:true,trackLinks:true});
+}
+</script>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<aside id="vosstanovlenie" role="status" data-nosnippet style="position:relative;z-index:1000;background:#fff3cd;color:#382b00;padding:14px 20px;text-align:center;font:15px/1.5 system-ui,sans-serif">Сайт и статьи доступны. Кабинет, генерация и проверка текста временно недоступны — восстанавливаем сервис.</aside>
+<nav><div class="nav-in">
+  <a class="logo" href="/">
+    <svg width="28" height="28" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0e9f6e"/><g fill="#fff"><rect x="140" y="216" width="34" height="80" rx="17"/><rect x="196" y="176" width="34" height="160" rx="17"/><rect x="252" y="128" width="34" height="256" rx="17"/><rect x="308" y="176" width="34" height="160" rx="17"/><rect x="364" y="216" width="34" height="80" rx="17"/></g></svg>
+    Твоим голосом
+  </a>
+  <div class="nav-links"><a href="/blog/">Блог</a><a href="/#how">Как работает</a><a href="/#price">Тарифы</a><a href="https://cabinet.tvoimgolosom.ru/signup">Начать бесплатно</a></div>
+</div></nav>
+
+<main class="wrap">
+<div class="crumbs"><a href="/">Главная</a> · <a href="/blog/">Блог</a> · Разбор</div>
+<article>
+<div class="eyebrow" style="margin-top:14px">Разбор</div>
+<h1>Кликбейт или честный заголовок: где проходит граница</h1>
+<p class="lead">Вы написали сильный текст. Потом час крутили заголовок, добавили «шок» и «вы не поверите» — и клики выросли. А через неделю заметили: люди читают двадцать секунд и уходят. Поисковик это видит, читатель это запоминает. Разберём, где заканчивается работа на внимание и начинается работа против себя.</p>
+
+<div class="toc hairline">
+  <b style="color:var(--bone);font-size:14px">В статье:</b>
+  <a href="#s1">Почему заголовок вообще решает столько</a><a href="#s2">Что такое кликбейт на самом деле</a><a href="#s3">Честный заголовок — это не скучный</a><a href="#huk">Хук: первая строка поста</a><a href="#s4">Чек-лист: проверяем заголовок перед публикацией</a><a href="#s5">Что теряет блог на кликбейте</a><a href="#s6">Как нейросеть помогает писать честные заголовки</a>
+  <a href="#faq">Частые вопросы</a>
+</div>
+
+<h2 id="s1">Почему заголовок вообще решает столько</h2>
+<p>Заголовок — единственная часть текста, которую прочитают почти все. Сам текст — единицы процентов от тех, кто кликнул. Это не оправдание обмана, а объяснение соблазна: автор чувствует, что на кону всё, и начинает давить на читателя всеми доступными способами.</p><p>Проблема в том, что читатель не беззащитен. Он уже видел тысячи «секретных методов» и «врачей в шоке». Его защитная реакция — не верить даже хорошим заголовкам. То есть кликбейт испортил среду для всех, включая тех, кто пишет честно.</p><p>Отдельный слой — поисковые системы. Они давно учитывают поведение: если человек вернулся из статьи в выдачу через десять секунд, это сигнал, что заголовок обещал больше, чем текст дал. Такие страницы со временем теряют позиции. Обман считывается даже без человека-рецензента.</p>
+<h2 id="s2">Что такое кликбейт на самом деле</h2>
+<p>Кликбейт — это не любой эмоциональный заголовок. Это заголовок, который намеренно скрывает суть, чтобы заставить кликнуть. Разница тонкая, но её можно сформулировать одной проверкой: если читатель после прочтения статьи может точно сказать, что заголовок ему обещал и обещание выполнено — всё в порядке. Если он чувствует, что его развели — это кликбейт.</p><p>Типичные приёмы: интрига без раскрытия («вы не поверите, что случилось дальше»), завышенные обещания («этот метод изменит вашу жизнь»), ложная срочность («срочно, пока не удалили»), манипулятивные скобки «(это важно)» и «[шок]». Общий знаменатель один: информация, которая должна быть в заголовке, спрятана, потому что с ней кликать было бы не так интересно.</p><p>Заметьте: сам по себе эмоциональный тон кликбейтом не является. Заголовок «Как я потерял клиента из-за одного письма» — эмоциональный и личный, но он честно называет содержание. А «Один промах, который стоил мне клиента» — уже ближе к манипуляции, потому что прячет суть за интригой.</p><ul><li>Интрига вместо сути: читатель вынужден кликнуть, чтобы узнать, о чём вообще речь.</li><li>Обещание результата без условий: «вырастет в 3 раза» — без «если у вас есть база в 10 000 человек».</li><li>Слова-усилители, которые ничего не значат: шок, срочно, никто не расскажет.</li><li>Несоответствие масштаба: заголовок про «катастрофу», в тексте — один негативный комментарий.</li></ul>
+<h2 id="s3">Честный заголовок — это не скучный</h2>
+<p>Главная ошибка тех, кто отказался от кликбейта: они пишут заголовки как в отчёте. «Обзор методов повышения конверсии лендинга». Точно, честно, мертво. Честность — про соответствие содержания, а не про сухость языка.</p><p>Хороший заголовок делает три вещи: называет тему, показывает пользу или проблему для читателя и задаёт конкретность. «Как перестать терять заявки на этапе формы» лучше, чем «5 способов повысить конверсию», хотя оба честные. Первый говорит, кому и зачем это читать.</p><p>Конкретика — главный ресурс честного заголовка. Цифра, срок, ситуация, ошибка, инструмент. «Что я понял, проанализировав 50 отказных писем» цепляет не хуже кликбейта, но не обманывает: читатель точно знает, что получит. Работают и личные формулировки — «как я», «что я перестал делать» — потому что обещают опыт, а не абстрактную пользу.</p>
+<h2 id="huk">Хук: первая строка поста</h2>
+<p>В ленте заголовка часто нет — его роль берёт первая строка. Её называют хуком, и задача у неё одна: остановить прокрутку. На решение «читать или листать» у человека секунда-две, и видит он за это время только первую фразу. Правило то же, что для заголовка: цеплять можно, обещать то, чего в тексте нет, — нельзя.</p>
+<ul>
+  <li><b>Цифра.</b> «Я удалил 40 постов из канала — и охваты выросли втрое». Работает, только если цифра правдивая: придуманные «300% за неделю» считываются сразу.</li>
+  <li><b>Вопрос к боли, а не к теме.</b> Не «Как настроить рекламу?», а «Сколько вы слили на рекламу, которая не принесла ни одной заявки?».</li>
+  <li><b>Микроистория.</b> Одна сцена и одна деталь: «На созвоне клиент молчал минуту, а потом спросил: а вы сами этим пользовались?» Без разгона вроде «давайте расскажу историю».</li>
+  <li><b>Провокация с доказательством.</b> Спорный тезис цепляет, но в тексте должны быть цифры, опыт или разбор. Без них это тот же кликбейт.</li>
+</ul>
+<p>Хук чаще всего ломают четыре вещи: два абзаца разгона перед ним, общие слова вроде «важно» и «эффективно», хук про одно, а пост про другое, и одна формула во всех постах подряд. Проверка простая: после первой строки у читателя должен остаться вопрос «как?», «почему?» или «что вышло?» — и ответ на него должен быть в тексте.</p>
+<h2 id="s4">Чек-лист: проверяем заголовок перед публикацией</h2>
+<p>Проверка занимает две минуты и экономит недели на восстановление доверия. Прогоните заголовок по пяти вопросам.</p><p>Первый: заголовок отвечает на вопрос «о чём статья» или только дразнит? Второй: если убрать все усилители — «шок», «срочно», «наконец-то» — заголовок остаётся интересным? Если нет, интерес держался на манипуляции. Третий: читатель после статьи скажет «да, об этом и было» или «и это всё?».</p><p>Четвёртый: обещание в заголовке выполнено в тексте полностью или наполовину? Классика жанра — заголовок «7 способов», из которых три — вариации одного. Пятый: вы бы сами кликнули на этот заголовок в чужой ленте, зная, что там внутри? Это самая жёсткая проверка, потому что себя обмануть сложнее, чем читателя.</p><ul><li>Заголовок называет суть, а не прячет её за интригой.</li><li>Без слов-паразитов всё ещё интересно.</li><li>Обещанное в заголовке реально есть в тексте — и не разбавлено.</li><li>Вы сами кликнули бы, зная содержание.</li><li>Формулировка не обещает больше, чем автор может дать.</li></ul>
+<h2 id="s5">Что теряет блог на кликбейте</h2>
+<p>Короткий эффект кликбейта реален: клики растут. Долгий эффект тоже реален, и он отрицательный. Читатель, обманутый дважды, в третий раз не приходит — и это не гипотеза, а обычная логика поведения: зачем тратить время на источник, который систематически обещает не то, что даёт.</p><p>Второй удар — по подписной базе и лояльности. Люди подписываются на то, что приносит стабильную пользу. Если заголовки стабильно врут, подписка превращается в отписку. Платить за трафик, который не возвращается, — самое дорогое, что может позволить себе блог.</p><p>Третий удар — репутационный и его сложно посчитать, но легко почувствовать. Автор, который пишет «этот метод перевернёт вашу работу», а в тексте даёт банальный совет, теряет право называться экспертом. Читатель прощает слабый заголовок. Обманутое ожидание он не прощает.</p>
+<h2 id="s6">Как нейросеть помогает писать честные заголовки</h2>
+<p>Соблазн сгенерировать нейросетью сто вариантов заголовка и взять самый громкий — это тот же кликбейт, только автоматизированный. Но есть другой сценарий: нейросеть как редактор, который проверяет заголовок на соответствие тексту, а не на громкость.</p><p>Сервис «Твоим голосом» работает именно так: нейросеть пишет в голосе эксперта и держит планку честности — заголовок отражает содержание, без пустых усилителей и ложных обещаний. Двухуровневая анти-слоп фильтрация отсекает и штампы вроде «вы не поверите», и канцелярит в одну проверку.</p><p>Практический смысл для автора: вы получаете не набор кричащих вариантов, а заголовки, которые можно публиковать без оглядки. А дальше работает та самая математика — читатель кликает, находит обещанное, дочитывает. Поисковик это фиксирует. Через несколько месяцев это выгоднее любого кликбейта.</p>
+
+<div class="cta-box hairline">
+  <p class="lead" style="margin:0 0 10px">Как это устроено в «Твоим голосом»</p>
+  <p style="margin:0 0 14px">Сервис пишет посты по вашим 5–8 примерам (собирает «паспорт голоса» — лексику, ритм, обороты), а каждый текст проходит <b>двухуровневый анти-слоп</b>: словарь русских штампов режет клише, а AI-судья оценивает «человечность» 0–10 и заворачивает шаблонное. Публикация в VK и MAX — в один клик, в Telegram — копированием.</p>
+  <p style="margin:0 0 14px;font-size:.94em;color:#555">Попробовать можно бесплатно и без карты: снимаем голос по вашим примерам, <b>5 постов, 1 переписывание, 1 эфир до 60 минут и 1 ролик-анонс</b>. Переделки — на платных тарифах.</p>
+  <a href="https://cabinet.tvoimgolosom.ru/signup" class="btn btn-fill">Попробовать бесплатно</a>
+</div>
+
+<h2 id="faq">Частые вопросы</h2>
+<details><summary>Кликбейт или честный заголовок — что выбрать для блога?</summary><p>Честный заголовок, если у вас планы длиннее одной недели. Кликбейт даёт всплеск кликов, но убивает дочитываемость, возвращаемость и доверие — а поисковые системы учитывают поведенческие факторы и со временем понижают страницы, где заголовок обещает больше текста. Честный заголовок растит блог медленнее, но в правильную сторону.</p></details><details><summary>Эмоциональный заголовок — это всегда кликбейт?</summary><p>Нет. Кликбейт определяется не эмоцией, а обманом. Заголовок «Как я потерял клиента из-за одного письма» эмоциональный, но честно называет содержание. Кликбейт начинается там, где суть спрятана за интригой: «Один промах, который всё изменил» — читатель вынужден кликать, чтобы узнать, о чём речь.</p></details><details><summary>Как понять, что заголовок обещает больше, чем текст?</summary><p>Прочитайте текст, затем заголовок, и спросите себя: читатель скажет «да, об этом и было» или «и это всё»? Ещё две проверки: уберите слова-усилители — если заголовок стал скучным, интерес держался на манипуляции; и посчитайте, сколько обещанных пунктов реально раскрыты в тексте, а не являются вариациями одного.</p></details><details><summary>Можно ли исправить кликбейтные заголовки на старых статьях?</summary><p>Да, и это одна из самых недооценённых задач. Переформулируйте заголовки так, чтобы они точно отражали содержание, — конкретика, польза, ситуация вместо интриги. Старые статьи с честными заголовками часто начинают лучше ранжироваться: растёт время на странице, падает отказ — поисковик читает это как подтверждение качества.</p></details><details><summary>Что такое хук в посте и как его написать?</summary><p>Хук — первая строка поста, которая останавливает прокрутку. Рабочие формулы: правдивая цифра, вопрос к боли читателя, микроистория из одной сцены. Правило то же, что у заголовка: хук не обещает больше, чем есть в тексте.</p></details>
+</article>
+
+<div class="sec" style="border-top:1px solid var(--line2);margin-top:20px">
+  <div class="eyebrow">Ещё по теме</div>
+  <p style="margin-top:8px"><a href="/blog/">Все статьи блога</a> · <a href="/neyroset-pishet-v-moyom-stile.html">Нейросеть пишет в вашем стиле</a> · <a href="/">Главная</a></p>
+</div>
+</main>
+
+<footer>Твоим голосом · контент в вашем голосе, каждый день · <a href="/">tvoimgolosom.ru</a> · <a href="/blog/">Блог</a> · <a href="/offer.html">Оферта</a> · <a href="/?cookie=nastroit">Настройки cookie</a> · 2026</footer>
+<div id="cookie-banner" style="position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:var(--void,#0f1115);border-top:1px solid var(--line,rgba(255,255,255,.12));box-shadow:0 -8px 30px rgba(0,0,0,.18);padding:14px 18px;display:none;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;font-family:inherit">
+  <span style="font-size:13.5px;color:var(--ash,#c9cdd4);max-width:640px;line-height:1.4">Сайту нужны технические cookie, чтобы работал вход. С вашего согласия подключим ещё аналитику посещений (Яндекс.Метрика) — она помогает понять, что на сайте непонятно. Подробнее в <a href="/cookie-policy.html" style="color:var(--plum,#0e9f6e);text-decoration:underline">политике cookie</a>.</span>
+  <span style="display:flex;gap:8px;flex-shrink:0"><button id="cookie-no" style="white-space:nowrap;cursor:pointer;border:1px solid var(--line,rgba(255,255,255,.3));border-radius:8px;background:transparent;color:var(--ash,#c9cdd4);font-size:12px;padding:10px 14px;font-family:inherit">Только необходимые</button><button id="cookie-ok" style="white-space:nowrap;cursor:pointer;border:none;border-radius:8px;background:var(--plum,#0e9f6e);color:#fff;font-weight:600;font-size:12px;padding:10px 18px;font-family:inherit">Принять</button></span>
+</div>
+<script>(function(){try{
+  var b=document.getElementById('cookie-banner'); if(!b) return;
+  var c=null; try{ c=localStorage.getItem('cookie_consent'); }catch(e){}
+  if(c==='1'){ loadMetrika(); } else if(c!=='0'){ b.style.display='flex'; }
+  document.getElementById('cookie-ok').onclick=function(){ try{localStorage.setItem('cookie_consent','1')}catch(e){} b.style.display='none'; loadMetrika(); };
+  document.getElementById('cookie-no').onclick=function(){ try{localStorage.setItem('cookie_consent','0')}catch(e){} b.style.display='none'; };
+}catch(e){}})();</script>
+<script src="/istochnik.js" defer></script>
+</body>
+</html>

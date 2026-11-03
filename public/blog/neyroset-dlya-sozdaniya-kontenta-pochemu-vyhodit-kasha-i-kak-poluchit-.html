@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Нейросеть для создания контента без слопа — Твоим голосом</title>
+<meta name="description" content="Как выбрать нейросеть для создания контента и не получить текст, который читатель узнаёт с первого абзаца. Слоп, голос автора, редактура и рабочий процесс на практике.">
+<link rel="canonical" href="https://tvoimgolosom.ru/blog/neyroset-dlya-sozdaniya-kontenta-pochemu-vyhodit-kasha-i-kak-poluchit-.html">
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Твоим голосом">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://tvoimgolosom.ru/blog/neyroset-dlya-sozdaniya-kontenta-pochemu-vyhodit-kasha-i-kak-poluchit-.html">
+<meta property="og:title" content="Нейросеть для создания контента: почему выходит слоп и что с этим делать">
+<meta property="og:description" content="Разбор: как работать с нейросетью, чтобы посты звучали как вы, а не как тысяча других авторов.">
+<meta property="og:image" content="https://tvoimgolosom.ru/og-cover.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Нейросеть для создания контента: почему выходит слоп и что с этим делать">
+<meta name="twitter:description" content="Разбор: как работать с нейросетью, чтобы посты звучали как вы, а не как тысяча других авторов.">
+<meta name="twitter:image" content="https://tvoimgolosom.ru/og-cover.jpg?v=2">
+
+<style>
+/* Golos Text — со своего домена (07.10: вместо Inter с Google — IP посетителя уходил в Google) */
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/golos-text-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/golos-text-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{--void:#fff;--bone:#0e1613;--ash:#3d5850;--smoke:#8a9891;--plum:#0e9f6e;--lichen:#15846e;--line:rgba(0,0,0,.12);--line2:rgba(0,0,0,.06);--font:'Golos Text',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;--r:24px;--max:760px}
+body{background:var(--void);color:var(--bone);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden;font-weight:400;line-height:1.6}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 1.6rem}
+a{color:var(--lichen);text-decoration:none}a:hover{text-decoration:underline}
+.sec{padding:22px 0}
+.eyebrow{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--plum)}
+h1{font-weight:600;font-size:clamp(2rem,5vw,3rem);line-height:1.05;letter-spacing:-.04em;margin:14px 0 6px}
+h2{font-weight:400;font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.15;letter-spacing:-.02em;margin:34px 0 10px;color:var(--bone)}
+h3{font-weight:600;font-size:1.05rem;margin:22px 0 6px;color:var(--bone)}
+p{font-size:clamp(15px,1.4vw,17px);line-height:1.65;color:var(--ash);margin:10px 0}
+.lead{color:var(--bone);font-size:clamp(16px,1.6vw,19px)}
+b,strong{color:var(--bone);font-weight:600}
+.muted{color:var(--smoke);font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;border-radius:var(--r);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:14px 22px;font-family:inherit;border:1px solid transparent;transition:.15s}
+.btn-fill{background:var(--plum);color:#fff}.btn-fill:hover{filter:brightness(1.12)}
+.btn-ghost{background:transparent;color:var(--bone);border:1px solid var(--line)}.btn-ghost:hover{border-color:var(--bone)}
+.hairline{border:1px solid var(--line);border-radius:var(--r)}
+.cta-box{padding:24px;margin:32px 0;background:linear-gradient(180deg,rgba(14,159,110,.06),transparent)}
+ul,ol{margin:10px 0 10px 1.2rem}li{font-size:clamp(15px,1.4vw,17px);color:var(--ash);margin:6px 0;line-height:1.6}
+.slop{padding:16px 20px;margin:12px 0;border-left:3px solid var(--line);background:rgba(0,0,0,.02);border-radius:0 12px 12px 0}
+.slop b{color:var(--bone)}.slop span{color:var(--smoke)}
+.toc{padding:18px 22px;margin:18px 0}.toc a{display:block;padding:3px 0;color:var(--ash);font-size:15px}.toc a:hover{color:var(--bone)}
+details{border-bottom:1px solid var(--line2);padding:16px 0}
+details summary{list-style:none;cursor:pointer;font-size:17px;font-weight:500;display:flex;justify-content:space-between;gap:1rem;color:var(--bone)}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--plum)}details[open] summary::after{content:"–"}
+details p{padding-top:8px;font-size:15px;color:var(--smoke)}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.6rem;max-width:1100px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:20px;letter-spacing:-.015em;color:var(--bone)}
+.nav-links{display:flex;gap:1.4rem;font-size:14px}.nav-links a{color:var(--smoke)}.nav-links a:hover{color:var(--bone)}
+@media(max-width:640px){.nav-links{display:none}}
+footer{border-top:1px solid var(--line2);padding:40px 1.6rem;text-align:center;color:var(--smoke);font-size:14px;margin-top:40px}
+footer a{color:var(--ash)}
+.crumbs{font-size:13px;color:var(--smoke);margin-top:18px}.crumbs a{color:var(--smoke)}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Нейросеть для создания контента: почему выходит каша и как получить свои посты", "description": "Как выбрать нейросеть для создания контента и не получить текст, который читатель узнаёт с первого абзаца. Слоп, голос автора, редактура и рабочий процесс на практике.", "inLanguage": "ru", "datePublished": "2026-10-10", "author": {"@type": "Organization", "name": "Твоим голосом"}, "publisher": {"@type": "Organization", "name": "Твоим голосом", "url": "https://tvoimgolosom.ru"}, "mainEntityOfPage": "https://tvoimgolosom.ru/blog/neyroset-dlya-sozdaniya-kontenta-pochemu-vyhodit-kasha-i-kak-poluchit-.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какую нейросеть для создания контента выбрать, если я веду блог сам?", "acceptedAnswer": {"@type": "Answer", "text": "Смотрите не на название, а на возможности: работа с примерами ваших текстов, переписывание черновиков под ваш голос, проверка на штампы и публикация в ваши каналы после одобрения. Если вы выступаете или ведёте эфиры, берите инструмент, который умеет превращать вашу речь в посты — так контент получается из ваших мыслей, а не из генерации с нуля."}}, {"@type": "Question", "name": "Можно ли публиковать тексты от нейросети без правки?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Даже качественный черновик нужно проверять на факты — имена, цифры, даты — и на штампы в начале и конце. Правка занимает пять-десять минут, а один перепутанный клиент или сумма в посте обходятся дороже."}}, {"@type": "Question", "name": "Как научить нейросеть писать моим голосом?", "acceptedAnswer": {"@type": "Answer", "text": "Дайте ей ваши тексты — пять-десять постов, которые вы писали сами и которые вам нравятся. Затем проверяйте результат тестом на чтение вслух: где запнулись или захотели сказать иначе — там чужая интонация, эти места и правьте."}}, {"@type": "Question", "name": "Соцсети режут охват постам, написанными с помощью ИИ?", "acceptedAnswer": {"@type": "Answer", "text": "Платформы борются не с фактом генерации, а с бесполезным и шаблонным контентом. Пост, который даёт читателю конкретику и написан живым языком, работает нормально независимо от того, кто держал клавиатуру. Проблема не в инструменте, а в тексте без смысла и деталей."}}]}</script>
+<!-- Yandex.Metrika counter — стартует ТОЛЬКО после согласия (баннер внизу) -->
+<script type="text/javascript">
+function loadMetrika(){
+  if (window.__ymLoaded) return; window.__ymLoaded = true;
+  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+  m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+  k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+  (window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=110748703','ym');
+  ym(110748703,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",accurateTrackBounce:true,trackLinks:true});
+}
+</script>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<aside id="vosstanovlenie" role="status" data-nosnippet style="position:relative;z-index:1000;background:#fff3cd;color:#382b00;padding:14px 20px;text-align:center;font:15px/1.5 system-ui,sans-serif">Сайт и статьи доступны. Кабинет, генерация и проверка текста временно недоступны — восстанавливаем сервис.</aside>
+<nav><div class="nav-in">
+  <a class="logo" href="/">
+    <svg width="28" height="28" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0e9f6e"/><g fill="#fff"><rect x="140" y="216" width="34" height="80" rx="17"/><rect x="196" y="176" width="34" height="160" rx="17"/><rect x="252" y="128" width="34" height="256" rx="17"/><rect x="308" y="176" width="34" height="160" rx="17"/><rect x="364" y="216" width="34" height="80" rx="17"/></g></svg>
+    Твоим голосом
+  </a>
+  <div class="nav-links"><a href="/blog/">Блог</a><a href="/#how">Как работает</a><a href="/#price">Тарифы</a><a href="https://cabinet.tvoimgolosom.ru/signup">Начать бесплатно</a></div>
+</div></nav>
+
+<main class="wrap">
+<div class="crumbs"><a href="/">Главная</a> · <a href="/blog/">Блог</a> · Разбор</div>
+<article>
+<div class="eyebrow" style="margin-top:14px">Разбор</div>
+<h1>Нейросеть для создания контента: почему выходит каша и как получить свои посты</h1>
+<p class="lead">Вы дали нейросети задание, получили текст за двадцать секунд — и с первой строчки понятно, что писал не человек. «В современном ритме жизни», «ключевую роль играет», ровные абзацы одинаковой длины. Подписчики такое пролистывают, а вы потратили вечер на переписывание. Разберём, откуда берётся этот слоп и как выстроить работу с нейросетью, чтобы контент был вашим по голосу, а не только по факту публикации.</p>
+
+<div class="toc hairline">
+  <b style="color:var(--bone);font-size:14px">В статье:</b>
+  <a href="#s1">Почему текст от нейросети узнаётся с первого абзаца</a><a href="#s2">Что должна уметь нейросеть для создания контента, кроме «написать пост»</a><a href="#s3">Как ставить задачу: конкретика вместо темы</a><a href="#s4">Голос автора: как нейросеть учится звучать как вы</a><a href="#s5">От эфира к постам: контент из того, что вы уже сказали</a><a href="#s6">Редактура: что проверить перед публикацией</a>
+  <a href="#faq">Частые вопросы</a>
+</div>
+
+<h2 id="s1">Почему текст от нейросети узнаётся с первого абзаца</h2>
+<p>Модель обучена на миллиардах текстов, и в этом её слабость. Она стремится к среднему: берёт самые частые формулировки по теме и склеивает из них ответ. Чем популярнее тема — тем предсказуемее результат. Пост про личную эффективность от нейросети почти всегда содержит «прокрастинация — это не лень», «начните с малого» и метафору про марафон вместо спринта.</p><p>Второй источник слопа — расплывчатая задача. Фраза «напиши пост про продажи» не даёт модели опоры, и она заполняет пустоту универсальными истинами. Третий — отсутствие примера голоса. Без ваших текстов нейросеть пишет не как вы, а как «эксперт по теме вообще». Получается человек без биографии: гладко, правильно, мёртво.</p><p>Отдельная беда — структура. Модель любит симметрию: три тезиса, три пояснения, вывод с обобщением. Живой автор так не пишет почти никогда. Он сбивается, приводит случайный пример, спорит сам с собой. Именно эти шероховатости и выдают человека — и именно их нейросеть по умолчанию стирает.</p>
+<h2 id="s2">Что должна уметь нейросеть для создания контента, кроме «написать пост»</h2>
+<p>Базовая генерация — это одна пятая работы. Полезный инструмент закрывает цепочку: идея → черновик → правка под голос → проверка на штампы → публикация. Если каждый этап приходится делать в отдельном сервисе и переносить руками, экономия времени съедается.</p><p>Смотрите на три вещи. Первая — умеет ли инструмент работать с вашими примерами текстов: чем их больше и чем они «живее», тем точнее результат. Вторая — есть ли проверка на клише и канцелярит, а не только генерация. Третья — как устроена публикация: копировать текст руками в три соцсети — это лишние десять минут и риск опечатки в каждом переносе.</p><p>И ещё один критерий, о котором часто забывают: откуда берётся сырьё для контента. Если вы ведёте эфиры, выступаете, записываете видео — ваши мысли уже существуют, их не надо выдумывать. Инструмент, который умеет превращать вашу речь в посты, ценнее генератора с нуля: он не сочиняет за вас, а оформляет то, что вы уже сказали.</p><ul><li>работа с примерами вашего текста, а не только с описанием темы</li><li>переписывание готовых черновиков под ваш голос</li><li>поиск идей и контент-план, а не одиночные посты</li><li>проверка на штампы до публикации</li><li>публикация в ваши каналы после вашего одобрения</li></ul>
+<h2 id="s3">Как ставить задачу: конкретика вместо темы</h2>
+<p>Правило простое: чем больше деталей в задаче, тем меньше слопа в ответе. Сравните два запроса. Первый: «напиши пост про то, что нужно высыпаться». Второй: «напиши пост для моего телеграм-канала для владельцев небольших кофейен. Тезис: я месяц открывал смену в 6 утра и к третьей неделе начал срываться на бариста. Вывод: график — часть бизнеса, а не личное дело. Тон разговорный, без поучений». Второй вариант даст текст, который можно публиковать после лёгкой правки.</p><p>Полезный приём — просить модель сначала задать вам вопросы. «Прежде чем писать, спроси меня пять вопросов, которые помогут попасть в мой голос». Ответите на них — и половина работы по брифу сделана.</p><p>И всегда давайте отрицательные примеры. Напишите прямо: не использовать слова «уникальный», «инновационный», «в современном мире», не начинать с риторического вопроса, не заканчивать обобщением про «главное — начать». Модели хорошо выполняют запреты, если они сформулированы явно.</p>
+<h2 id="s4">Голос автора: как нейросеть учится звучать как вы</h2>
+<p>Голос — это не «дружелюбный тон», как пишут в инструкциях. Это ваши словечки, длина фраз, любимые примеры, то, над чем вы шутите, и то, о чём молчите. У одного автора — короткие рубленые предложения и цифры в каждом абзаце. У другого — длинные рассуждения с отступлениями. Оба живые, но одинаковая нейросеть без настройки сделает их неотличимыми.</p><p>Рабочий способ — дать инструменту ваши тексты. Пять-десять постов, которые вы писали сами и которые вам нравятся. Не «лучших по охватам», а именно ваших по звучанию. Дальше просите писать в этом стиле и проверяйте результат простым тестом: показали бы вы этот пост другу со словами «вот что я написал»? Если внутренне ёкнуло — правьте.</p><p>Быстрая проверка голоса: прочитайте черновик вслух. Там, где вы запнулись или захотели переформулировать на ходу, — чужая интонация. Эти места и переписывайте, остальное обычно живое.</p>
+<h2 id="s5">От эфира к постам: контент из того, что вы уже сказали</h2>
+<p>Самая недооценённая схема работы. Вы час говорили в прямом эфире или на вебинаре — там уже есть готовые мысли, примеры, ответы на возражения. Нейросеть может распознать речь и найти в записи законченные мысли, а вам останется только проверить каждую перед публикацией.</p><p>Здесь важно, как устроена проверка. Хороший процесс показывает вам кусок расшифровки перед каждым постом: вы видите, что именно вы сказали, правите имена, цифры, чужие реплики — и подтверждаете. Без вашего подтверждения пост не выходит. Это защищает от главной ошибки автоматизации — публикации черновика, где перепутан клиент или названа не та сумма.</p><p>Такой подход снимает и проблему голоса: посты собираются из ваших слов, а не генерируются с нуля. Слог остаётся вашим, потому что он ваш по происхождению. Сервис «Твоим голосом» работает именно так: распознаёт эфир, находит в нём мысли, даёт вам проверить каждую — и пишет посты голосом, снятым по вашим примерам текста. Расшифровку можно скачать целиком и использовать как сырьё для статей и рассылок.</p>
+<h2 id="s6">Редактура: что проверить перед публикацией</h2>
+<p>Даже идеальный черновик от нейросети читайте как редактор. Первый проход — факты: имена, цифры, даты, названия. Модель не врёт намеренно, но уверенно путает детали, и подписчик, поймавший ошибку, запомнит её дольше, чем сам пост.</p><p>Второй проход — штампы. Ищите слова, которые вы сами не говорите в жизни: «динамично развивается», «неотъемлемая часть», «в условиях конкуренции». Проверьте начало и конец — именно там модель любит вставлять самое гладкое и пустое. Третий проход — ритм: если все абзацы по три предложения, разбейте один, склейте другой.</p><p>И последнее: спросите себя, добавляет ли пост что-то к тому, что вы уже публиковали. Нейросеть не знает вашей истории с аудиторией и может выдать мысль, которую вы озвучивали месяц назад. Повтор в ленте убивает доверие быстрее, чем клише.</p>
+
+<div class="cta-box hairline">
+  <p class="lead" style="margin:0 0 10px">Как это устроено в «Твоим голосом»</p>
+  <p style="margin:0 0 14px">Сервис пишет посты по вашим 5–8 примерам (собирает «паспорт голоса» — лексику, ритм, обороты), а каждый текст проходит <b>двухуровневый анти-слоп</b>: словарь русских штампов режет клише, а AI-судья оценивает «человечность» 0–10 и заворачивает шаблонное. Публикация в VK и MAX — в один клик, в Telegram — копированием.</p>
+  <p style="margin:0 0 14px">Есть запись эфира или вебинара — загрузите её в раздел «Эфир → посты»: сервис распознает речь, найдёт законченные мысли и из каждой напишет пост вашим голосом.</p>
+  <p style="margin:0 0 14px;font-size:.94em;color:#555">Попробовать можно бесплатно и без карты: снимаем голос по вашим примерам, <b>5 постов, 1 переписывание, 1 эфир до 60 минут и 1 ролик-анонс</b>. Переделки — на платных тарифах.</p>
+  <a href="https://cabinet.tvoimgolosom.ru/signup" class="btn btn-fill">Попробовать бесплатно</a>
+</div>
+
+<h2 id="faq">Частые вопросы</h2>
+<details><summary>Какую нейросеть для создания контента выбрать, если я веду блог сам?</summary><p>Смотрите не на название, а на возможности: работа с примерами ваших текстов, переписывание черновиков под ваш голос, проверка на штампы и публикация в ваши каналы после одобрения. Если вы выступаете или ведёте эфиры, берите инструмент, который умеет превращать вашу речь в посты — так контент получается из ваших мыслей, а не из генерации с нуля.</p></details><details><summary>Можно ли публиковать тексты от нейросети без правки?</summary><p>Нет. Даже качественный черновик нужно проверять на факты — имена, цифры, даты — и на штампы в начале и конце. Правка занимает пять-десять минут, а один перепутанный клиент или сумма в посте обходятся дороже.</p></details><details><summary>Как научить нейросеть писать моим голосом?</summary><p>Дайте ей ваши тексты — пять-десять постов, которые вы писали сами и которые вам нравятся. Затем проверяйте результат тестом на чтение вслух: где запнулись или захотели сказать иначе — там чужая интонация, эти места и правьте.</p></details><details><summary>Соцсети режут охват постам, написанными с помощью ИИ?</summary><p>Платформы борются не с фактом генерации, а с бесполезным и шаблонным контентом. Пост, который даёт читателю конкретику и написан живым языком, работает нормально независимо от того, кто держал клавиатуру. Проблема не в инструменте, а в тексте без смысла и деталей.</p></details>
+</article>
+
+<div class="sec" style="border-top:1px solid var(--line2);margin-top:20px">
+  <div class="eyebrow">Ещё по теме</div>
+  <p style="margin-top:8px"><a href="/blog/">Все статьи блога</a> · <a href="/neyroset-pishet-v-moyom-stile.html">Нейросеть пишет в вашем стиле</a> · <a href="/">Главная</a></p>
+</div>
+</main>
+
+<footer>Твоим голосом · контент в вашем голосе, каждый день · <a href="/">tvoimgolosom.ru</a> · <a href="/blog/">Блог</a> · <a href="/offer.html">Оферта</a> · <a href="/?cookie=nastroit">Настройки cookie</a> · 2026</footer>
+<div id="cookie-banner" style="position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:var(--void,#0f1115);border-top:1px solid var(--line,rgba(255,255,255,.12));box-shadow:0 -8px 30px rgba(0,0,0,.18);padding:14px 18px;display:none;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;font-family:inherit">
+  <span style="font-size:13.5px;color:var(--ash,#c9cdd4);max-width:640px;line-height:1.4">Сайту нужны технические cookie, чтобы работал вход. С вашего согласия подключим ещё аналитику посещений (Яндекс.Метрика) — она помогает понять, что на сайте непонятно. Подробнее в <a href="/cookie-policy.html" style="color:var(--plum,#0e9f6e);text-decoration:underline">политике cookie</a>.</span>
+  <span style="display:flex;gap:8px;flex-shrink:0"><button id="cookie-no" style="white-space:nowrap;cursor:pointer;border:1px solid var(--line,rgba(255,255,255,.3));border-radius:8px;background:transparent;color:var(--ash,#c9cdd4);font-size:12px;padding:10px 14px;font-family:inherit">Только необходимые</button><button id="cookie-ok" style="white-space:nowrap;cursor:pointer;border:none;border-radius:8px;background:var(--plum,#0e9f6e);color:#fff;font-weight:600;font-size:12px;padding:10px 18px;font-family:inherit">Принять</button></span>
+</div>
+<script>(function(){try{
+  var b=document.getElementById('cookie-banner'); if(!b) return;
+  var c=null; try{ c=localStorage.getItem('cookie_consent'); }catch(e){}
+  if(c==='1'){ if(typeof loadMetrika==='function') loadMetrika(); } else if(c!=='0'){ b.style.display='flex'; }
+  document.getElementById('cookie-ok').onclick=function(){ try{localStorage.setItem('cookie_consent','1')}catch(e){} b.style.display='none'; if(typeof loadMetrika==='function') loadMetrika(); };
+  document.getElementById('cookie-no').onclick=function(){ try{localStorage.setItem('cookie_consent','0')}catch(e){} b.style.display='none'; };
+}catch(e){}})();</script>
+<script src="/istochnik.js" defer></script>
+</body>
+</html>

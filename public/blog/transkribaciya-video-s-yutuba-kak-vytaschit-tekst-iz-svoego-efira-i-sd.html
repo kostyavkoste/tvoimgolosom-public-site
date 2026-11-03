@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Транскрибация видео с ютуба: гайд для автора — Твоим голосом</title>
+<meta name="description" content="Транскрибация видео с ютуба: субтитры YouTube, сервисы расшифровки, чистка текста от слов-паразитов и превращение эфира в посты для Telegram и ВКонтакте. Пошагово.">
+<link rel="canonical" href="https://tvoimgolosom.ru/blog/transkribaciya-video-s-yutuba-kak-vytaschit-tekst-iz-svoego-efira-i-sd.html">
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Твоим голосом">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://tvoimgolosom.ru/blog/transkribaciya-video-s-yutuba-kak-vytaschit-tekst-iz-svoego-efira-i-sd.html">
+<meta property="og:title" content="Транскрибация видео с ютуба: от записи до постов">
+<meta property="og:description" content="Свои субтитры, сервисы расшифровки, чистка от паразитов и посты для Telegram и ВКонтакте из одного эфира.">
+<meta property="og:image" content="https://tvoimgolosom.ru/og-cover.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Транскрибация видео с ютуба: от записи до постов">
+<meta name="twitter:description" content="Свои субтитры, сервисы расшифровки, чистка от паразитов и посты для Telegram и ВКонтакте из одного эфира.">
+<meta name="twitter:image" content="https://tvoimgolosom.ru/og-cover.jpg?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{--void:#fff;--bone:#0e1613;--ash:#3d5850;--smoke:#8a9891;--plum:#0e9f6e;--lichen:#15846e;--line:rgba(0,0,0,.12);--line2:rgba(0,0,0,.06);--font:'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;--r:24px;--max:760px}
+body{background:var(--void);color:var(--bone);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden;font-weight:400;line-height:1.6}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 1.6rem}
+a{color:var(--lichen);text-decoration:none}a:hover{text-decoration:underline}
+.sec{padding:22px 0}
+.eyebrow{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--plum)}
+h1{font-weight:200;font-size:clamp(2rem,5vw,3rem);line-height:1.05;letter-spacing:-.04em;margin:14px 0 6px}
+h2{font-weight:400;font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.15;letter-spacing:-.02em;margin:34px 0 10px;color:var(--bone)}
+h3{font-weight:600;font-size:1.05rem;margin:22px 0 6px;color:var(--bone)}
+p{font-size:clamp(15px,1.4vw,17px);line-height:1.65;color:var(--ash);margin:10px 0}
+.lead{color:var(--bone);font-size:clamp(16px,1.6vw,19px)}
+b,strong{color:var(--bone);font-weight:600}
+.muted{color:var(--smoke);font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;border-radius:var(--r);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:14px 22px;font-family:inherit;border:1px solid transparent;transition:.15s}
+.btn-fill{background:var(--plum);color:#fff}.btn-fill:hover{filter:brightness(1.12)}
+.btn-ghost{background:transparent;color:var(--bone);border:1px solid var(--line)}.btn-ghost:hover{border-color:var(--bone)}
+.hairline{border:1px solid var(--line);border-radius:var(--r)}
+.cta-box{padding:24px;margin:32px 0;background:linear-gradient(180deg,rgba(14,159,110,.06),transparent)}
+ul,ol{margin:10px 0 10px 1.2rem}li{font-size:clamp(15px,1.4vw,17px);color:var(--ash);margin:6px 0;line-height:1.6}
+.slop{padding:16px 20px;margin:12px 0;border-left:3px solid var(--line);background:rgba(0,0,0,.02);border-radius:0 12px 12px 0}
+.slop b{color:var(--bone)}.slop span{color:var(--smoke)}
+.toc{padding:18px 22px;margin:18px 0}.toc a{display:block;padding:3px 0;color:var(--ash);font-size:15px}.toc a:hover{color:var(--bone)}
+details{border-bottom:1px solid var(--line2);padding:16px 0}
+details summary{list-style:none;cursor:pointer;font-size:17px;font-weight:500;display:flex;justify-content:space-between;gap:1rem;color:var(--bone)}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--plum)}details[open] summary::after{content:"–"}
+details p{padding-top:8px;font-size:15px;color:var(--smoke)}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.6rem;max-width:1100px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:20px;letter-spacing:-.015em;color:var(--bone)}
+.nav-links{display:flex;gap:1.4rem;font-size:14px}.nav-links a{color:var(--smoke)}.nav-links a:hover{color:var(--bone)}
+@media(max-width:640px){.nav-links{display:none}}
+footer{border-top:1px solid var(--line2);padding:40px 1.6rem;text-align:center;color:var(--smoke);font-size:14px;margin-top:40px}
+footer a{color:var(--ash)}
+.crumbs{font-size:13px;color:var(--smoke);margin-top:18px}.crumbs a{color:var(--smoke)}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Транскрибация видео с ютуба: как вытащить текст из своего эфира и сделать из него посты", "description": "Транскрибация видео с ютуба: субтитры YouTube, сервисы расшифровки, чистка текста от слов-паразитов и превращение эфира в посты для Telegram и ВКонтакте. Пошагово.", "inLanguage": "ru", "datePublished": "2026-10-07", "author": {"@type": "Organization", "name": "Твоим голосом"}, "publisher": {"@type": "Organization", "name": "Твоим голосом", "url": "https://tvoimgolosom.ru"}, "mainEntityOfPage": "https://tvoimgolosom.ru/blog/transkribaciya-video-s-yutuba-kak-vytaschit-tekst-iz-svoego-efira-i-sd.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Что такое транскрибация видео с ютуба и зачем она нужна блогеру?", "acceptedAnswer": {"@type": "Answer", "text": "Это перевод речи из ролика в текст — через встроенные субтитры YouTube или сервис расшифровки. Нужна, чтобы не писать контент с нуля: один плотный эфир содержит материал на серию постов, статью и рассылку. Вытащили текст, почистили, разбили на мысли — и работаете с готовыми формулировками, а не пытаетесь вспомнить, что говорили."}}, {"@type": "Question", "name": "Насколько точны автоматические субтитры YouTube?", "acceptedAnswer": {"@type": "Answer", "text": "Для черновика — терпимо, для публикации — нет. Автоматика ошибается в терминах, именах и цифрах, глотает отрицания, путает вопросы с утверждениями и не различает спикеров. Годится, чтобы найти момент в записи или снять точную цитату. Для постов и статей текст придётся вычитывать целиком — или расшифровывать ролик в сервисе, который справляется с речью лучше."}}, {"@type": "Question", "name": "Можно ли расшифровывать чужие ролики и делать из них посты?", "acceptedAnswer": {"@type": "Answer", "text": "Расшифровывать чужое можно только с разрешения автора — например, для перевода или командной работы. Переписывать чужую расшифровку в свои посты нельзя: это чужие мысли и чужой труд, и подмена быстро становится заметна. Допустимый вариант — короткая цитата с кавычками и ссылкой на первоисточник. Со своими видео ограничений нет."}}, {"@type": "Question", "name": "Как из расшифровки эфира получить готовые посты?", "acceptedAnswer": {"@type": "Answer", "text": "Уберите слова-паразиты, повторы и оговорки, проверьте имена и цифры, разбейте текст на законченные мысли — одна мысль, один блок. Дальше каждый блок переписывается под формат канала: зацепка в начале, тезис, пример. Кусок расшифровки можно прогнать через «Переписать» в «Твоим голосом», и он станет постом вашим голосом. Перед публикацией прочитайте пост вслух и сверьте цифры ещё раз."}}]}</script>
+<!-- Yandex.Metrika counter — стартует ТОЛЬКО после согласия (баннер внизу) -->
+<script type="text/javascript">
+function loadMetrika(){
+  if (window.__ymLoaded) return; window.__ymLoaded = true;
+  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+  m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+  k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+  (window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=110748703','ym');
+  ym(110748703,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",accurateTrackBounce:true,trackLinks:true});
+}
+</script>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<aside id="vosstanovlenie" role="status" data-nosnippet style="position:relative;z-index:1000;background:#fff3cd;color:#382b00;padding:14px 20px;text-align:center;font:15px/1.5 system-ui,sans-serif">Сайт и статьи доступны. Кабинет, генерация и проверка текста временно недоступны — восстанавливаем сервис.</aside>
+<nav><div class="nav-in">
+  <a class="logo" href="/">
+    <svg width="28" height="28" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0e9f6e"/><g fill="#fff"><rect x="140" y="216" width="34" height="80" rx="17"/><rect x="196" y="176" width="34" height="160" rx="17"/><rect x="252" y="128" width="34" height="256" rx="17"/><rect x="308" y="176" width="34" height="160" rx="17"/><rect x="364" y="216" width="34" height="80" rx="17"/></g></svg>
+    Твоим голосом
+  </a>
+  <div class="nav-links"><a href="/blog/">Блог</a><a href="/#how">Как работает</a><a href="/#price">Тарифы</a><a href="https://cabinet.tvoimgolosom.ru/signup">Начать бесплатно</a></div>
+</div></nav>
+
+<main class="wrap">
+<div class="crumbs"><a href="/">Главная</a> · <a href="/blog/">Блог</a> · Гайд</div>
+<article>
+<div class="eyebrow" style="margin-top:14px">Гайд</div>
+<h1>Транскрибация видео с ютуба: как вытащить текст из своего эфира и сделать из него посты</h1>
+<p class="lead">Часовой эфир записан, ролик выложен — и на этом всё. А внутри записи лежат готовые мысли, примеры и формулировки, которые вы никогда больше не скажете так же удачно. Транскрибация видео с ютуба — способ забрать этот текст себе и заставить его работать: в постах, статьях, рассылках. Разбираем, как это сделать без боли.</p>
+
+<div class="toc hairline">
+  <b style="color:var(--bone);font-size:14px">В статье:</b>
+  <a href="#s1">Субтитры YouTube: быстро, но грязно</a><a href="#s2">Сервисы расшифровки: как выбрать и не переплатить за кашу</a><a href="#s3">Чужие ролики: где проходит граница</a><a href="#s4">Чистим расшифровку: паразиты, повторы, оговорки</a><a href="#s5">Из мыслей — посты для Telegram и ВКонтакте</a>
+  <a href="#faq">Частые вопросы</a>
+</div>
+
+<h2 id="s1">Субтитры YouTube: быстро, но грязно</h2>
+<p>Под почти каждым роликом на YouTube текст уже лежит. Откройте меню под видео (три точки), выберите «Показать расшифровку видео» — и получите всю речь строками с таймкодами. Пара кликов, ничего платить не надо, работает даже с длинными эфирами.</p><p>Проблема в том, что это черновик, а не текст. Автоматика не знает ваших терминов: название компании превращается в случайное слово, фамилия гостя — в другую фамилию, цифры теряют разряды. Пунктуация расставляется по наитию, вопрос от утверждения не отличить. Если в кадре два спикера, кто что сказал — не разберёте: подписей с именами нет.</p><p>Годятся такие субтитры для одного: быстро найти нужный момент в длинной записи и скопировать точную цитату себе. Для постов и статей этот текст придётся отмывать долго — иногда дольше, чем расшифровывать заново.</p>
+<h2 id="s2">Сервисы расшифровки: как выбрать и не переплатить за кашу</h2>
+<p>Если ролик длинный, а речь плотная — с терминами, именами, перебивками — субтитрами не обойдёшься. Есть сервисы расшифровки: загружаете видео или ссылку, получаете текст. Отличаются они не интерфейсом, а качеством распознавания, и разброс тут большой.</p><p>Обещания на главной странице ничего не стоят. Проверяйте сервис на своём материале: возьмите кусок записи минут на десять, где вы говорите как обычно — со всеми «э-э», быстрыми переходами и сложными словами. То, что сервис выдаст на этом куске, и есть его реальный уровень.</p><p>Отдельно посмотрите, как оформлен результат. Хороший сервис расставляет знаки препинания, разбивает речь по спикерам и даёт возможность править текст прямо в окне расшифровки. Экспорт в обычный текстовый файл или документ — must have, иначе будете переклеивать куски руками.</p><ul><li>прогоните тестовый кусок с самой сложной вашей речью: термины, имена, цифры, перебивки двух людей</li><li>проверьте, различает ли сервис спикеров и кто отвечает за знаки препинания — вы или он</li><li>посмотрите, как распознаны числа, даты и названия — ошибки там заметнее всего и стоят дороже всего</li><li>уточните, можно ли править расшифровку в самом сервисе и выгружать её в удобном формате</li></ul>
+<h2 id="s3">Чужие ролики: где проходит граница</h2>
+<p>Технически расшифровка работает с любым видео. По-человечески и по правилам — нет. Чужой ролик можно расшифровывать, только если автор на это разрешил: договорились о переводе, работаете в одной команде, берёте короткую цитату с указанием источника.</p><p>Переписывать чужую расшифровку в свои посты — худшая из идей, и дело даже не в правах. Это чужие мысли, чужие примеры, чужая работа. Подписчики чувствуют подмену быстро: голос автора из постов вдруг перестаёт совпадать с автором на видео. Цитировать можно — короткий фрагмент, кавычки, ссылка на первоисточник.</p><p>Со своими видео и эфирами всё просто: это ваша речь, ваш материал. Хотите — расшифровывайте целиком, хотите — режьте на части. Никого спрашивать не надо.</p>
+<h2 id="s4">Чистим расшифровку: паразиты, повторы, оговорки</h2>
+<p>Свежая расшифровка — это вы, но без тормозов. В живой речи «ну», «как бы», «то есть» и «вот» занимают места больше, чем кажется, пока не увидишь их на бумаге. Плюс мы часто начинаем предложение трижды, пока найдём нужное слово, — и все три варианта честно лежат в тексте.</p><p>Что убрать: слова-паразиты, повторённые начала фраз, оговорки, обрывки. Что восстановить: мысли, оборванные на полуслове, и потерянные отрицания — автоматика их любит глотать, и «не стоит делать» превращается в «стоит делать» с обратным смыслом. Отдельно пройдитесь по именам, цифрам и названиям: сверьте с тем, что видно на слайдах или слышно в записи.</p><p>Дальше — разбивка на мысли. Одна законченная мысль — один блок: тезис, пример, вывод. Если мысль не заканчивается, а перетекает в другую, это два блока. Не пытайтесь спасти всё: слабые куски выбрасывайте без жалости, из плотного эфира и так набирается материал на добрую серию постов.</p>
+<h2 id="s5">Из мыслей — посты для Telegram и ВКонтакте</h2>
+<p>Теперь арифметика. Каждый блок-мысль — кандидат в пост. Ему нужна зацепка в первых двух строках, минус длинноты, плюс ваш тон. Руками это делается небыстро: час эфира — вечер за клавиатурой.</p><p>Быстрее прогнать кусок расшифровки через «Переписать» в «Твоим голосом»: сервис перепишет текст вашим голосом, сохраняя манеру речи, и черновик поста готов. А если хочется убрать из цепочки ручную возню с текстом — там же есть раздел «Эфир → посты»: загружаете запись файлом или ссылкой на своё видео YouTube, сервис распознаёт речь и сам находит законченные мысли. Перед каждым постом вы читаете кусок речи этой мысли, правите имена, цифры, чужие реплики и отмечаете, что проверили, — пост пишется вашим голосом, а расшифровку целиком можно скачать себе.</p><p>Проверка перед публикацией — шаг, который пропускать не стоит, даже если текст писал не сервис, а вы сами. Прочитайте пост вслух: если запинаетесь на фразе, подписчик споткнётся на ней тоже. И сверьте цифры ещё раз — в посте ошибка живёт дольше, чем в эфире.</p>
+
+<div class="cta-box hairline">
+  <p class="lead" style="margin:0 0 10px">Эфир → посты в «Твоим голосом»</p>
+  <p style="margin:0 0 14px">Загрузите запись эфира или вебинара — файлом или ссылкой на своё видео на YouTube. Сервис распознает речь, найдёт в ней законченные мысли и из каждой напишет пост <b>вашим голосом</b> — тем, как вы пишете, а не как пишет нейросеть. Перед постом вы видите кусок речи и убираете из него чужие слова. Расшифровку можно скачать.</p>
+  <p style="margin:0 0 14px;font-size:.94em;color:#555">Бесплатно и без карты: <b>1 эфир до 60 минут</b>, 5 постов, 1 переписывание и 1 ролик-анонс.</p>
+  <a href="https://cabinet.tvoimgolosom.ru/signup" class="btn btn-fill">Загрузить эфир бесплатно</a>
+</div>
+
+<h2 id="faq">Частые вопросы</h2>
+<details><summary>Что такое транскрибация видео с ютуба и зачем она нужна блогеру?</summary><p>Это перевод речи из ролика в текст — через встроенные субтитры YouTube или сервис расшифровки. Нужна, чтобы не писать контент с нуля: один плотный эфир содержит материал на серию постов, статью и рассылку. Вытащили текст, почистили, разбили на мысли — и работаете с готовыми формулировками, а не пытаетесь вспомнить, что говорили.</p></details><details><summary>Насколько точны автоматические субтитры YouTube?</summary><p>Для черновика — терпимо, для публикации — нет. Автоматика ошибается в терминах, именах и цифрах, глотает отрицания, путает вопросы с утверждениями и не различает спикеров. Годится, чтобы найти момент в записи или снять точную цитату. Для постов и статей текст придётся вычитывать целиком — или расшифровывать ролик в сервисе, который справляется с речью лучше.</p></details><details><summary>Можно ли расшифровывать чужие ролики и делать из них посты?</summary><p>Расшифровывать чужое можно только с разрешения автора — например, для перевода или командной работы. Переписывать чужую расшифровку в свои посты нельзя: это чужие мысли и чужой труд, и подмена быстро становится заметна. Допустимый вариант — короткая цитата с кавычками и ссылкой на первоисточник. Со своими видео ограничений нет.</p></details><details><summary>Как из расшифровки эфира получить готовые посты?</summary><p>Уберите слова-паразиты, повторы и оговорки, проверьте имена и цифры, разбейте текст на законченные мысли — одна мысль, один блок. Дальше каждый блок переписывается под формат канала: зацепка в начале, тезис, пример. Кусок расшифровки можно прогнать через «Переписать» в «Твоим голосом», и он станет постом вашим голосом. Перед публикацией прочитайте пост вслух и сверьте цифры ещё раз.</p></details>
+</article>
+
+<div class="sec" style="border-top:1px solid var(--line2);margin-top:20px">
+  <div class="eyebrow">Ещё по теме</div>
+  <p style="margin-top:8px"><a href="/blog/">Все статьи блога</a> · <a href="/neyroset-pishet-v-moyom-stile.html">Нейросеть пишет в вашем стиле</a> · <a href="/">Главная</a></p>
+</div>
+</main>
+
+<footer>Твоим голосом · контент в вашем голосе, каждый день · <a href="/">tvoimgolosom.ru</a> · <a href="/blog/">Блог</a> · <a href="/offer.html">Оферта</a> · <a href="/?cookie=nastroit">Настройки cookie</a> · 2026</footer>
+<div id="cookie-banner" style="position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:var(--void,#0f1115);border-top:1px solid var(--line,rgba(255,255,255,.12));box-shadow:0 -8px 30px rgba(0,0,0,.18);padding:14px 18px;display:none;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;font-family:inherit">
+  <span style="font-size:13.5px;color:var(--ash,#c9cdd4);max-width:640px;line-height:1.4">Сайту нужны технические cookie, чтобы работал вход. С вашего согласия подключим ещё аналитику посещений (Яндекс.Метрика) — она помогает понять, что на сайте непонятно. Подробнее в <a href="/cookie-policy.html" style="color:var(--plum,#0e9f6e);text-decoration:underline">политике cookie</a>.</span>
+  <span style="display:flex;gap:8px;flex-shrink:0"><button id="cookie-no" style="white-space:nowrap;cursor:pointer;border:1px solid var(--line,rgba(255,255,255,.3));border-radius:8px;background:transparent;color:var(--ash,#c9cdd4);font-size:12px;padding:10px 14px;font-family:inherit">Только необходимые</button><button id="cookie-ok" style="white-space:nowrap;cursor:pointer;border:none;border-radius:8px;background:var(--plum,#0e9f6e);color:#fff;font-weight:600;font-size:12px;padding:10px 18px;font-family:inherit">Принять</button></span>
+</div>
+<script>(function(){try{
+  var b=document.getElementById('cookie-banner'); if(!b) return;
+  var c=null; try{ c=localStorage.getItem('cookie_consent'); }catch(e){}
+  if(c==='1'){ if(typeof loadMetrika==='function') loadMetrika(); } else if(c!=='0'){ b.style.display='flex'; }
+  document.getElementById('cookie-ok').onclick=function(){ try{localStorage.setItem('cookie_consent','1')}catch(e){} b.style.display='none'; if(typeof loadMetrika==='function') loadMetrika(); };
+  document.getElementById('cookie-no').onclick=function(){ try{localStorage.setItem('cookie_consent','0')}catch(e){} b.style.display='none'; };
+}catch(e){}})();</script>
+<script src="/istochnik.js" defer></script>
+</body>
+</html>

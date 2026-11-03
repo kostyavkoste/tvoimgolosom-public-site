@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Нейрослоп: что это простыми словами и как его не писать</title>
+<meta name="description" content="Нейрослоп, или ИИ-слоп, — мусорный контент нейросетей: картинки, ролики, тексты. Откуда слово, как узнать слоп и как не писать его самому.">
+<link rel="canonical" href="https://tvoimgolosom.ru/blog/neyroslop-chto-eto-kak-ubrat.html">
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Твоим голосом">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://tvoimgolosom.ru/blog/neyroslop-chto-eto-kak-ubrat.html">
+<meta property="og:title" content="Нейрослоп: что это простыми словами и как его не писать">
+<meta property="og:description" content="Что такое нейрослоп и ИИ-слоп, откуда слово, как выглядит слоп в картинках, видео и текстах и как не писать его самому.">
+<meta property="og:image" content="https://tvoimgolosom.ru/og-cover.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Нейрослоп: что это простыми словами и как его не писать">
+<meta name="twitter:description" content="Нейрослоп простыми словами: откуда слово, как узнать слоп и как не писать его самому.">
+<meta name="twitter:image" content="https://tvoimgolosom.ru/og-cover.jpg?v=2">
+<style>
+/* Golos Text — со своего домена (07.10: вместо Inter с Google — IP посетителя уходил в Google) */
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/golos-text-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/golos-text-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{--void:#fff;--bone:#0e1613;--ash:#3d5850;--smoke:#8a9891;--plum:#0e9f6e;--lichen:#15846e;--line:rgba(0,0,0,.12);--line2:rgba(0,0,0,.06);--font:'Golos Text',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;--r:24px;--max:760px}
+body{background:var(--void);color:var(--bone);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden;font-weight:400;line-height:1.6}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 1.6rem}
+a{color:var(--lichen);text-decoration:none}a:hover{text-decoration:underline}
+.sec{padding:22px 0}
+.eyebrow{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--plum)}
+h1{font-weight:600;font-size:clamp(2rem,5vw,3rem);line-height:1.05;letter-spacing:-.04em;margin:14px 0 6px}
+h2{font-weight:400;font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.15;letter-spacing:-.02em;margin:34px 0 10px;color:var(--bone)}
+h3{font-weight:600;font-size:1.05rem;margin:22px 0 6px;color:var(--bone)}
+p{font-size:clamp(15px,1.4vw,17px);line-height:1.65;color:var(--ash);margin:10px 0}
+.lead{color:var(--bone);font-size:clamp(16px,1.6vw,19px)}
+b,strong{color:var(--bone);font-weight:600}
+.muted{color:var(--smoke);font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;border-radius:var(--r);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:14px 22px;font-family:inherit;border:1px solid transparent;transition:.15s}
+.btn-fill{background:var(--plum);color:#fff}.btn-fill:hover{filter:brightness(1.12)}
+.btn-ghost{background:transparent;color:var(--bone);border:1px solid var(--line)}.btn-ghost:hover{border-color:var(--bone)}
+.hairline{border:1px solid var(--line);border-radius:var(--r)}
+.cta-box{padding:24px;margin:32px 0;background:linear-gradient(180deg,rgba(14,159,110,.06),transparent)}
+ul,ol{margin:10px 0 10px 1.2rem}li{font-size:clamp(15px,1.4vw,17px);color:var(--ash);margin:6px 0;line-height:1.6}
+.slop{padding:16px 20px;margin:12px 0;border-left:3px solid var(--line);background:rgba(0,0,0,.02);border-radius:0 12px 12px 0}
+.slop b{color:var(--bone)}.slop span{color:var(--smoke)}
+.toc{padding:18px 22px;margin:18px 0}.toc a{display:block;padding:3px 0;color:var(--ash);font-size:15px}.toc a:hover{color:var(--bone)}
+details{border-bottom:1px solid var(--line2);padding:16px 0}
+details summary{list-style:none;cursor:pointer;font-size:17px;font-weight:500;display:flex;justify-content:space-between;gap:1rem;color:var(--bone)}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--plum)}details[open] summary::after{content:"–"}
+details p{padding-top:8px;font-size:15px;color:var(--smoke)}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.6rem;max-width:1100px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:20px;letter-spacing:-.015em;color:var(--bone)}
+.nav-links{display:flex;gap:1.4rem;font-size:14px}.nav-links a{color:var(--smoke)}.nav-links a:hover{color:var(--bone)}
+@media(max-width:640px){.nav-links{display:none}}
+footer{border-top:1px solid var(--line2);padding:40px 1.6rem;text-align:center;color:var(--smoke);font-size:14px;margin-top:40px}
+footer a{color:var(--ash)}
+.crumbs{font-size:13px;color:var(--smoke);margin-top:18px}.crumbs a{color:var(--smoke)}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Нейрослоп: что это такое простыми словами и как не писать его самому","description":"Нейрослоп, или ИИ-слоп, — мусорный контент нейросетей: картинки, ролики, тексты. Откуда слово, как узнать слоп и как не писать его самому.","inLanguage":"ru","datePublished":"2026-07-12","dateModified":"2026-10-07","author":{"@type":"Organization","name":"Твоим голосом"},"publisher":{"@type":"Organization","name":"Твоим голосом","url":"https://tvoimgolosom.ru"},"mainEntityOfPage":"https://tvoimgolosom.ru/blog/neyroslop-chto-eto-kak-ubrat.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Что такое нейрослоп простыми словами?","acceptedAnswer":{"@type":"Answer","text":"Мусорный контент, который нейросети выпускают пачками без участия человека и без смысла — ради охвата."}},{"@type":"Question","name":"Что такое слоп и ИИ-слоп — это одно и то же?","acceptedAnswer":{"@type":"Answer","text":"Да. Слоп (от англ. slop — «помои»), ИИ-слоп, AI slop и нейрослоп — разные названия одного явления."}},{"@type":"Question","name":"Любой текст от нейросети — нейрослоп?","acceptedAnswer":{"@type":"Answer","text":"Нет. Слоп — это текст, в который никто не вложил мысли: шаблонный, пустой, безличный. Текст, который нейросеть писала по вашим примерам, а вы проверили и дополнили своим опытом, — уже не слоп."}},{"@type":"Question","name":"Как распознать нейрослоп на картинке?","acceptedAnswer":{"@type":"Answer","text":"По пальцам и рукам, по надписям из несуществующих букв, по предметам, которые перетекают друг в друга, и по сюжету, который давит на эмоцию."}},{"@type":"Question","name":"Как убрать нейрослоп из текста?","acceptedAnswer":{"@type":"Answer","text":"Вырезать штампы по списку, добавить конкретику — имена, цифры, детали, — чередовать длину предложений и проверить на отклеивание: убрать имя автора. Если текст подходит кому угодно, переписать."}},{"@type":"Question","name":"Чем нейрослоп отличается от воды в тексте?","acceptedAnswer":{"@type":"Answer","text":"Вода — лишние слова. Нейрослоп — лишние слова в узнаваемой машинной упаковке и без автора: не просто много слов, а много ничьих слов."}}]}</script>
+<!-- Yandex.Metrika counter — стартует ТОЛЬКО после согласия (см. cookie-баннер внизу) -->
+<script type="text/javascript">
+function loadMetrika(){
+  if (window.__ymLoaded) return; window.__ymLoaded = true;
+  (function(m,e,t,r,i,k,a){ m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j=0;j<document.scripts.length;j++){ if(document.scripts[j].src===r){return;} }
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+  })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=110748703','ym');
+  ym(110748703,'init',{ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer",
+                       accurateTrackBounce:true, trackLinks:true});
+}
+</script>
+
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<aside id="vosstanovlenie" role="status" data-nosnippet style="position:relative;z-index:1000;background:#fff3cd;color:#382b00;padding:14px 20px;text-align:center;font:15px/1.5 system-ui,sans-serif">Сайт и статьи доступны. Кабинет, генерация и проверка текста временно недоступны — восстанавливаем сервис.</aside>
+<nav><div class="nav-in">
+  <a class="logo" href="/">
+    <svg width="28" height="28" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0e9f6e"/><g fill="#fff"><rect x="140" y="216" width="34" height="80" rx="17"/><rect x="196" y="176" width="34" height="160" rx="17"/><rect x="252" y="128" width="34" height="256" rx="17"/><rect x="308" y="176" width="34" height="160" rx="17"/><rect x="364" y="216" width="34" height="80" rx="17"/></g></svg>
+    Твоим голосом
+  </a>
+  <div class="nav-links"><a href="/blog/">Блог</a><a href="/#how">Как работает</a><a href="/#price">Тарифы</a><a href="https://cabinet.tvoimgolosom.ru/signup">Начать бесплатно</a></div>
+</div></nav>
+
+<main class="wrap">
+<div class="crumbs"><a href="/">Главная</a> · <a href="/blog/">Блог</a> · Нейрослоп</div>
+<article>
+<div class="eyebrow" style="margin-top:14px">Разбор</div>
+<h1>Нейрослоп: что это такое простыми словами и как не писать его самому</h1>
+<p class="lead"><b>Короткий ответ.</b> Нейрослоп (слоп, ИИ-слоп, по-английски AI slop) — это контент низкого качества, который нейросети выпускают в больших объёмах: картинки, ролики, тексты, даже книги. Его делают не для читателя, а ради охвата, и узнают по одинаковости и пустоте. В декабре 2025 года американский словарь Merriam-Webster назвал «slop» словом года. Если вы пишете с помощью нейросети, главный риск — незаметно стать источником такого контента самому.</p>
+
+<div class="toc hairline">
+  <b style="color:var(--bone);font-size:14px">В статье:</b>
+  <a href="#chto">Что такое нейрослоп простыми словами</a>
+  <a href="#otkuda">Откуда взялось слово</a>
+  <a href="#kak-vyglyadit">Как выглядит нейрослоп</a>
+  <a href="#pochemu">Почему нейрослопа стало так много</a>
+  <a href="#slovar">Нейрослоп в тексте: фразы-маркеры</a>
+  <a href="#priznaki">Пять признаков нейрослопа, кроме фраз</a>
+  <a href="#detektor">Можно ли узнать нейрослоп детектором</a>
+  <a href="#kak-ne-pisat">Как не писать нейрослоп, если пользуетесь нейросетью</a>
+  <a href="#humanizatory">Почему «хуманизаторы» не решают проблему</a>
+  <a href="#faq">Частые вопросы</a>
+</div>
+
+<h2 id="chto">Что такое нейрослоп простыми словами</h2>
+<p>Slop по-английски — помои, жидкая бурда. Так стали называть всё, что нейросеть сделала быстро, много и без участия человека: открытку с лишними пальцами или статью, где гладко написано ни о чём.</p>
+<p>Слоп — это не «любой контент от нейросети». Картинка, которую человек придумал, сгенерировал и довёл, — не слоп. Слоп — это когда никто не думал: нажали кнопку, выложили, нажали снова.</p>
+
+<h2 id="otkuda">Откуда взялось слово</h2>
+<p>В 2024 году слово популяризировал британский программист Саймон Уиллисон: он предложил называть так нежелательный ИИ-контент по аналогии со спамом. Во второй половине 2024 года термин разошёлся, а в 2025-м Merriam-Webster выбрал «slop» словом года. Словарь даёт определение: цифровой контент низкого качества, который производят обычно в больших количествах с помощью искусственного интеллекта.</p>
+<p>В русском прижилось «нейрослоп» и «ИИ-слоп». Самый известный пример — «Креветочный Иисус»: странные сгенерированные картинки, которые в соцсетях собирали лайки.</p>
+
+<h2 id="kak-vyglyadit">Как выглядит нейрослоп</h2>
+<p><b>Картинки.</b> Лишние или сросшиеся пальцы, надписи из несуществующих букв, предметы, которые перетекают друг в друга, идеальная «пластиковая» кожа. Сюжет рассчитан на эмоцию: умилиться, возмутиться, поставить лайк.</p>
+<p><b>Видео.</b> Странная физика: предметы появляются из ниоткуда и исчезают, руки проходят сквозь вещи. Одинаковый синтетический голос за кадром, субтитры с ошибками, сюжет, который не ведёт никуда.</p>
+<p><b>Тексты.</b> Гладко, грамотно и ни о чём. Одни и те же заходы и концовки, ни одной даты, имени или цифры, которые можно проверить. Подробно — ниже, этим мы занимаемся каждый день.</p>
+
+<h2 id="pochemu">Почему нейрослопа стало так много</h2>
+<p>Потому что он почти ничего не стоит. Одна нейросеть пишет текст, другая рисует картинку, третья озвучивает — и публикация готова за минуты. Если хоть одна из сотни соберёт охват, конвейер окупается.</p>
+<p>Платит за это читатель. Чем больше слопа, тем меньше доверия ко всему подряд, в том числе к честным авторам, которые пользуются нейросетью аккуратно.</p>
+
+<h2 id="slovar">Нейрослоп в тексте: фразы-маркеры</h2>
+<p>Если видите эти обороты в своём тексте — почти наверняка писала нейросеть, или вы писали на автопилоте.</p>
+<div class="slop"><b>Пустые зачины:</b> <span>в современном мире · в наши дни · в эпоху цифровизации · не секрет, что · ни для кого не секрет · как известно · важно понимать, что · стоит отметить, что · давайте разберёмся · давайте будем честны</span></div>
+<div class="slop"><b>Псевдовыводы:</b> <span>подводя итог · таким образом · в заключение хочется сказать · резюмируя вышесказанное · как мы видим · из всего этого следует</span></div>
+<div class="slop"><b>Дежурная важность:</b> <span>играет ключевую роль · имеет большое значение · является неотъемлемой частью · невозможно переоценить · открывает новые возможности · выходит на первый план · требует особого внимания</span></div>
+<div class="slop"><b>Ложная глубина:</b> <span>это не просто X, а целая философия · дело не в X, дело в Y · X — это искусство · речь идёт не о…, а о…</span></div>
+<div class="slop"><b>Обращения-затычки:</b> <span>задумайтесь на минуту · представьте себе · согласитесь · а теперь — самое интересное</span></div>
+<div class="slop"><b>Канцелярит:</b> <span>осуществлять деятельность · в рамках данного · с целью · является важным аспектом · в связи с вышеизложенным</span></div>
+<p>Принцип один: если фразу можно вставить в текст на любую тему и она ничего не добавляет — это штамп.</p>
+
+<h2 id="priznaki">Пять признаков нейрослопа, кроме фраз</h2>
+<ol>
+  <li><b>Предложения одной длины.</b> Живой человек чередует длинное и короткое. Нейросеть пишет ровным потоком.</li>
+  <li><b>Ноль конкретики.</b> Нет имён, городов, цифр, дат — только рассуждения «в целом».</li>
+  <li><b>Всё по три.</b> Три пункта, у каждого три подпункта, «быстро, удобно и надёжно» в каждом абзаце.</li>
+  <li><b>Безличный тон.</b> Непонятно, кто это написал и почему именно он.</li>
+  <li><b>Текст отклеивается от автора.</b> Уберите имя — и он подойдёт кому угодно в нише. Это главный тест.</li>
+</ol>
+
+<h2 id="detektor">Можно ли узнать нейрослоп детектором</h2>
+<p>Только отчасти. Мы проверили один детектор на шести текстах. Текст, который нарочно попросили написать штампами, он отметил как 100&nbsp;% ИИ. Пять фрагментов статей, которые нейросеть писала по образцам живого автора и с вычисткой штампов (их могли поправить руками), — как 0&nbsp;%, «написан человеком». Все шесть писала нейросеть. Детектор смотрит на стиль, а не на то, кто писал. Значит, слоп ловится по тем же признакам, что и глазами.</p>
+
+<h2 id="kak-ne-pisat">Как не писать нейрослоп, если пользуетесь нейросетью</h2>
+<h3>1. Давать нейросети свои тексты, а не «тон»</h3>
+<p>Не «напиши пост про выгорание дружелюбно», а 5–8 ваших настоящих постов как образец. Тогда модель отталкивается от вашей манеры, а не от среднего по интернету.</p>
+<h3>2. Вычищать штампы по списку</h3>
+<p>Пройдитесь по тексту со словарём выше. Руками это работает, но медленно: к третьему абзацу глаз замыливается. В нашем сервисе это делает фильтр: 45 фраз и 4 канцелярских слова, за которые текст отправляется на переписывание, и ещё 20 подозрительных оборотов, которые смотрит отдельная проверка.</p>
+<h3>3. Добавлять то, что знаете только вы</h3>
+<p>Случай, цифру, место, свою ошибку. Слоп нельзя исправить синонимами, его исправляет конкретика.</p>
+<h3>4. Проверять на отклеивание</h3>
+<p>Уберите из поста своё имя. Если текст подойдёт любому эксперту — переписывайте.</p>
+
+<h2 id="humanizatory">Почему «хуманизаторы» не решают проблему</h2>
+<p>Хуманизаторы перефразируют готовый машинный текст, чтобы его не поймал детектор. Но у детектора и у читателя разные задачи. Детектор обманывается перестановкой слов, читатель — нет: пустота остаётся пустотой и в «очеловеченном» тексте. Надёжнее не переодевать слоп задним числом, а сразу писать по своим примерам.</p>
+
+<div class="cta-box hairline">
+  <p class="lead" style="margin:0 0 10px">Как это устроено в «Твоим голосом»</p>
+  <p style="margin:0 0 14px">Сервис пишет посты по 5–8 вашим примерам: собирает «паспорт голоса» — лексику, ритм, заходы. Каждый текст проходит фильтр русских штампов и проверку «звучит ли это как человек»; шаблонное уходит на переписывание до того, как вы его увидите. Есть режим «Переписать» для своих черновиков, хоть из ChatGPT.</p>
+  <p style="margin:0 0 14px;font-size:.94em;color:#555">Начать можно бесплатно и без карты: <b>голос, 5 постов, 1 переписывание, 1 эфир до 60 минут и 1 ролик-анонс</b>.</p>
+  <a href="https://cabinet.tvoimgolosom.ru/signup" class="btn btn-fill">Попробовать бесплатно</a>
+</div>
+
+<h2 id="faq">Частые вопросы</h2>
+<details><summary>Что такое нейрослоп простыми словами?</summary><p>Мусорный контент, который нейросети выпускают пачками без участия человека и без смысла — ради охвата.</p></details>
+<details><summary>Что такое слоп и ИИ-слоп — это одно и то же?</summary><p>Да. Слоп (от англ. slop — «помои»), ИИ-слоп, AI slop и нейрослоп — разные названия одного явления.</p></details>
+<details><summary>Любой текст от нейросети — нейрослоп?</summary><p>Нет. Слоп — это текст, в который никто не вложил мысли: шаблонный, пустой, безличный. Текст, который нейросеть писала по вашим примерам, а вы проверили и дополнили своим опытом, — уже не слоп.</p></details>
+<details><summary>Как распознать нейрослоп на картинке?</summary><p>По пальцам и рукам, по надписям из несуществующих букв, по предметам, которые перетекают друг в друга, и по сюжету, который давит на эмоцию.</p></details>
+<details><summary>Как убрать нейрослоп из текста?</summary><p>Вырезать штампы по списку, добавить конкретику — имена, цифры, детали, — чередовать длину предложений и проверить на отклеивание: убрать имя автора. Если текст подходит кому угодно, переписать.</p></details>
+<details><summary>Чем нейрослоп отличается от воды в тексте?</summary><p>Вода — лишние слова. Нейрослоп — лишние слова в узнаваемой машинной упаковке и без автора: не просто много слов, а много ничьих слов.</p></details>
+
+<h2 id="korotko">Коротко</h2>
+<ul>
+  <li>Нейрослоп — всё, что нейросеть делает пачкой ради охвата, от картинок до книг.</li>
+  <li>Merriam-Webster назвал «slop» словом 2025 года.</li>
+  <li>В тексте слоп узнают по штампам, ровному ритму, тройкам и отсутствию конкретики.</li>
+  <li>Детектор смотрит на стиль, а не на то, кто писал.</li>
+  <li>Не писать слоп помогают свои тексты как образец, вычистка штампов и то, что знаете только вы.</li>
+</ul>
+</article>
+
+<div class="sec" style="border-top:1px solid var(--line2);margin-top:20px">
+  <div class="eyebrow">Ещё по теме</div>
+  <p style="margin-top:8px"><a href="/kak-ubrat-neyrosetevoe-zvuchanie.html">Как убрать нейросеть из текста</a> · <a href="/neyroset-pishet-v-moyom-stile.html">Нейросеть пишет в вашем стиле</a> · <a href="/blog/">Все статьи</a></p>
+</div>
+</main>
+
+<footer>Твоим голосом · контент в вашем голосе, каждый день · <a href="/">tvoimgolosom.ru</a> · <a href="/blog/">Блог</a> · <a href="/offer.html">Оферта</a> · <a href="/?cookie=nastroit">Настройки cookie</a> · 2026</footer>
+<div id="cookie-banner" style="position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:var(--void,#0f1115);border-top:1px solid var(--line,rgba(255,255,255,.12));box-shadow:0 -8px 30px rgba(0,0,0,.18);padding:14px 18px;display:none;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;font-family:inherit">
+  <span style="font-size:13.5px;color:var(--ash,#c9cdd4);max-width:640px;line-height:1.4">Сайту нужны технические cookie, чтобы работал вход. С вашего согласия подключим ещё аналитику посещений (Яндекс.Метрика) — она помогает понять, что на сайте непонятно. Подробнее в <a href="/cookie-policy.html" style="color:var(--plum,#0e9f6e);text-decoration:underline">политике cookie</a>.</span>
+  <span style="display:flex;gap:8px;flex-shrink:0"><button id="cookie-no" style="white-space:nowrap;cursor:pointer;border:1px solid var(--line,rgba(255,255,255,.3));border-radius:8px;background:transparent;color:var(--ash,#c9cdd4);font-size:12px;padding:10px 14px;font-family:inherit">Только необходимые</button><button id="cookie-ok" style="white-space:nowrap;cursor:pointer;border:none;border-radius:8px;background:var(--plum,#0e9f6e);color:#fff;font-weight:600;font-size:12px;padding:10px 18px;font-family:inherit">Принять</button></span>
+</div>
+<script>(function(){try{
+  var b=document.getElementById('cookie-banner'); if(!b) return;
+  var c=null; try{ c=localStorage.getItem('cookie_consent'); }catch(e){}
+  if(c==='1'){ if(typeof loadMetrika==='function') loadMetrika(); } else if(c!=='0'){ b.style.display='flex'; }
+  document.getElementById('cookie-ok').onclick=function(){ try{localStorage.setItem('cookie_consent','1')}catch(e){} b.style.display='none'; if(typeof loadMetrika==='function') loadMetrika(); };
+  document.getElementById('cookie-no').onclick=function(){ try{localStorage.setItem('cookie_consent','0')}catch(e){} b.style.display='none'; };
+}catch(e){}})();</script>
+<script src="/istochnik.js" defer></script>
+</body>
+</html>
