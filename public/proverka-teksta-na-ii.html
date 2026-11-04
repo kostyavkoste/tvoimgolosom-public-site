@@ -107,7 +107,6 @@ function loadMetrika(){
 <!-- /Yandex.Metrika counter -->
 </head>
 <body>
-<aside id="vosstanovlenie" role="status" data-nosnippet style="position:relative;z-index:1000;background:#fff3cd;color:#382b00;padding:14px 20px;text-align:center;font:15px/1.5 system-ui,sans-serif">Сайт и статьи доступны. Кабинет, генерация и проверка текста временно недоступны — восстанавливаем сервис.</aside>
 <!-- 18.10.2026: пауза до января (Костя: «плашку мини»); убрать при открытии вместе с SERVIS_PAUZA -->
 <div id="pauza-bar" style="background:#FFF6E0;color:#5B4A1A;text-align:center;font-size:13px;line-height:1.35;padding:5px 12px;border-bottom:1px solid #F1E2B8">Открытие сервиса — в январе · <a href="https://max.ru/id100402632500_biz" target="_blank" rel="noopener" style="color:#5B4A1A;text-decoration:underline">сообщим в канале MAX</a></div>
 
@@ -116,8 +115,8 @@ function loadMetrika(){
     <svg width="28" height="28" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0e9f6e"/><g fill="#fff"><rect x="140" y="216" width="34" height="80" rx="17"/><rect x="196" y="176" width="34" height="160" rx="17"/><rect x="252" y="128" width="34" height="256" rx="17"/><rect x="308" y="176" width="34" height="160" rx="17"/><rect x="364" y="216" width="34" height="80" rx="17"/></g></svg>
     Твоим голосом
   </a>
-  <div class="nav-links"><a href="/#how">Как работает</a><a href="/#price">Тарифы</a><a href="/#faq">Вопросы</a><a href="https://cabinet.tvoimgolosom.ru/login">Войти</a></div>
-  <a href="https://cabinet.tvoimgolosom.ru/signup" class="btn btn-fill">Начать бесплатно</a>
+  <div class="nav-links"><a href="/#how">Как работает</a><a href="/#price">Тарифы</a><a href="/#faq">Вопросы</a></div>
+  <a href="#pauza-bar" class="btn btn-fill">Открытие в январе</a>
 </div></nav>
 
 <main class="wrap">
@@ -129,8 +128,8 @@ function loadMetrika(){
     <label for="tekst" class="muted" style="font-size:13px">Ваш текст — от пары предложений до 8&nbsp;000 знаков</label>
     <textarea id="tekst" class="ym-disable-keys" maxlength="8000" placeholder="Вставьте сюда текст поста или статьи"></textarea>
     <div class="tool-row">
-      <button class="btn btn-fill" id="proverit" disabled aria-disabled="true" title="Проверка временно недоступна" type="button">Проверить текст</button>
-      <button class="btn btn-ghost" id="primer" type="button">Вставить пример</button>
+      <button class="btn btn-fill" id="proverit" disabled aria-disabled="true" title="Открытие сервиса — в январе" type="button">Открытие в январе</button>
+      <button class="btn btn-ghost" id="primer" disabled type="button">Вставить пример</button>
       <span class="muted" id="schet">0 / 8&nbsp;000</span>
     </div>
     <div id="rez" class="ym-hide-content" aria-live="polite"></div>
@@ -155,7 +154,7 @@ function loadMetrika(){
   <div class="answer hairline">
     <p class="lead">Чтобы приметы не появлялись вовсе, пишите своим голосом. <b>«Твоим голосом»</b> снимает вашу манеру по 5–8 постам и прогоняет каждый пост через эту же проверку, а потом через второй уровень — оценку модели.</p>
     <div class="cta-row">
-      <a href="https://cabinet.tvoimgolosom.ru/signup" class="btn btn-fill">5 постов бесплатно</a>
+      <a href="#pauza-bar" class="btn btn-fill">Открытие в январе</a>
       <a href="/kak-ubrat-neyrosetevoe-zvuchanie.html" class="btn btn-ghost">Как убрать нейросеть из текста</a>
     </div>
   </div>
@@ -193,43 +192,7 @@ function loadMetrika(){
   document.getElementById('cookie-ok').onclick=function(){ try{localStorage.setItem('cookie_consent','1')}catch(e){} b.style.display='none'; if(typeof loadMetrika==='function') loadMetrika(); };
   document.getElementById('cookie-no').onclick=function(){ try{localStorage.setItem('cookie_consent','0')}catch(e){} b.style.display='none'; };
 }catch(e){}})();</script>
-<script>(function(){
-  var API="https://cabinet.tvoimgolosom.ru/api/proverka-teksta";
-  var PRIMER="В современном мире ведение блога является важной частью продвижения эксперта. Давайте разберёмся, почему это так. Важно понимать, что регулярность публикаций играет ключевую роль в формировании доверия аудитории. **Главное** — не останавливаться на достигнутом и постоянно развиваться!";
-  var ta=document.getElementById("tekst"), rez=document.getElementById("rez"), btn=document.getElementById("proverit"),
-      schet=document.getElementById("schet");
-  function el(tag,cls,txt){var e=document.createElement(tag); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e;}
-  function obnovit(){schet.textContent=ta.value.length.toLocaleString("ru-RU")+" / 8\u00a0000";}
-  ta.addEventListener("input",obnovit);
-  document.getElementById("primer").onclick=function(){ta.value=PRIMER; obnovit(); ta.focus();};
-  function itog(r){
-    var n=r.vsego;
-    if(!n) return "Примет не нашли — текст не выдаёт себя шаблонными оборотами.";
-    var slova=(n%10==1&&n%100!=11)?"примету":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?"приметы":"примет";
-    return "Нашли "+n+" "+slova+" на "+r.slov+" слов"+(r.uroven=="mnogo"?" — читатель, скорее всего, заметит шаблон.":".");
-  }
-  btn.onclick=function(){
-    var t=ta.value.trim(); rez.textContent="";
-    if(t.length<80){rez.appendChild(el("div","oshibka","Вставьте текст подлиннее — хотя бы пару предложений.")); return;}
-    btn.disabled=true; btn.textContent="Проверяю…";
-    fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:t})
-      .then(function(x){return x.json().then(function(d){return {ok:x.ok,d:d};});})
-      .then(function(o){
-        if(!o.ok){rez.appendChild(el("div","oshibka",o.d.error||"Не получилось проверить — попробуйте ещё раз.")); return;}
-        rez.appendChild(el("div","itog",itog(o.d)));
-        (o.d.nahodki||[]).forEach(function(h){
-          var b=el("div","nahodka"); b.appendChild(el("span","chto",h.chto));
-          if(h.gde) b.appendChild(el("div","gde",h.gde));
-          b.appendChild(el("div","pochemu",h.pochemu)); rez.appendChild(b);
-        });
-        if(o.d.vsego){var c=el("div","cta-row"); var a=el("a","btn btn-fill","Писать без этих примет — 5 постов бесплатно");
-          a.href="https://cabinet.tvoimgolosom.ru/signup"; c.appendChild(a); rez.appendChild(c);}
-        try{ if(window.ym) ym(110748703,"reachGoal","proverka_teksta"); }catch(e){}
-      })
-      .catch(function(){rez.appendChild(el("div","oshibka","Не получилось проверить — проверьте связь и попробуйте ещё раз."));})
-      .then(function(){btn.disabled=false; btn.textContent="Проверить текст";});
-  };
-})();</script>
+
 <script src="/istochnik.js" defer></script>
 </body>
 </html>

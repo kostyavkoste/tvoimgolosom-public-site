@@ -228,7 +228,6 @@ function loadMetrika(){
 <!-- /Yandex.Metrika counter -->
 </head>
 <body>
-<aside id="vosstanovlenie" role="status" data-nosnippet style="position:relative;z-index:1000;background:#fff3cd;color:#382b00;padding:14px 20px;text-align:center;font:15px/1.5 system-ui,sans-serif">Сайт и статьи доступны. Кабинет, генерация и проверка текста временно недоступны — восстанавливаем сервис.</aside>
 <!-- 18.10.2026: пауза до января (Костя: «плашку мини»); убрать при открытии вместе с SERVIS_PAUZA -->
 <div id="pauza-bar" style="background:#FFF6E0;color:#5B4A1A;text-align:center;font-size:13px;line-height:1.35;padding:5px 12px;border-bottom:1px solid #F1E2B8">Открытие сервиса — в январе · <a href="https://max.ru/id100402632500_biz" target="_blank" rel="noopener" style="color:#5B4A1A;text-decoration:underline">сообщим в канале MAX</a></div>
 
@@ -239,9 +238,9 @@ function loadMetrika(){
     Твоим голосом
   </div>
   <div class="nav-links">
-    <a href="#how">Как работает</a><a href="#why">Преимущества</a><a href="#price">Тарифы</a><a href="#faq">Вопросы</a><a href="/blog/">Блог</a><a class="nav-ii" href="/proverka-teksta-na-ii.html">Проверка на ИИ</a><a href="https://cabinet.tvoimgolosom.ru/login">Войти</a>
+    <a href="#how">Как работает</a><a href="#why">Преимущества</a><a href="#price">Тарифы</a><a href="#faq">Вопросы</a><a href="/blog/">Блог</a><a class="nav-ii" href="/proverka-teksta-na-ii.html">Проверка на ИИ</a>
   </div>
-  <a href="https://cabinet.tvoimgolosom.ru/signup" class="btn btn-fill">Начать бесплатно</a>
+  <a href="#pauza-bar" class="btn btn-fill">Открытие в январе</a>
 </div></nav>
 
 <!-- HERO -->
@@ -251,11 +250,11 @@ function loadMetrika(){
     <h1 class="h-display reveal">Загрузи 5 постов — получай посты в своём голосе на каждый день</h1>
     <p class="body reveal">Система собирает твой голос по 5–8 постам и пишет новые на каждый день — по твоей теме или по контент-плану. Двухуровневая проверка вычищает штампы и «AI-язык», прежде чем текст дойдёт до тебя — ты только одобряешь и публикуешь. Первый пост — за 5 минут после старта.</p>
     <div class="hero-cta reveal">
-      <a href="https://cabinet.tvoimgolosom.ru/signup" class="btn btn-fill">Получить первый пост в своём голосе</a>
+      <a href="#pauza-bar" class="btn btn-fill">Открытие в январе</a>
       <button class="btn btn-ghost" onclick="go('#cfg')">Собрать свой голос</button>
     </div>
     <div class="reveal hero-nocard">Бесплатно и без карты · снимем твой голос по твоим постам · 5&nbsp;постов и 1&nbsp;переписывание</div>
-    <div class="reveal" style="margin-top:12px"><a class="ya-link" href="https://cabinet.tvoimgolosom.ru/auth/yandex">или войти через <b>Яндекс&nbsp;ID</b></a><span class="ya-link"> · </span><a class="ya-link vk-link" href="https://cabinet.tvoimgolosom.ru/auth/vk"><b>ВКонтакте</b> →</a></div>
+
     <div class="hero-stats reveal">
       <span><b>5</b> постов бесплатно</span><span><b>2</b> уровня анти-слоп</span>
       <span><b>7</b> площадок</span><span><b>5 мин</b> до 1-го поста</span>
@@ -331,7 +330,7 @@ function loadMetrika(){
   <p class="reveal" style="margin-top:10px;font-size:12.5px;color:var(--smoke);line-height:1.5;max-width:70ch">Примеры на этом экране — демонстрационные: показывают, как меняется стиль при разных настройках, и не являются гарантией конкретного результата. Текст под ваш голос, нишу и тему система собирает индивидуально, качество зависит от загруженных вами примеров; итоговый пост вы всегда проверяете и одобряете сами. Стили «по мотивам классики» — авторская стилизация, а не воспроизведение произведений авторов.</p>
   <div class="hookbox hairline reveal">
     <textarea id="hook-input" class="ym-disable-keys" aria-label="Ваш пост для разбора голоса" placeholder="Вставь свой пост — узнай свой голос…"></textarea>
-    <button class="btn btn-fill" id="hook-btn">Узнать голос</button>
+    <button class="btn btn-fill" id="hook-btn">Открытие в январе</button>
     <div id="hook-action" style="flex-basis:100%"></div>
   </div>
 </div></section>
@@ -379,7 +378,7 @@ function loadMetrika(){
     <div class="bcard hairline reveal"><div class="ic">●</div><h4>Под каждую площадку</h4><p>Своя длина и стиль для Telegram, Instagram, Threads, VK, X, vc.ru и Дзена.</p></div>
     <div class="bcard hairline reveal"><div class="ic">●</div><h4>Пишет по твоим примерам</h4><p>Опирается на твои 5–8 постов — лексику, ритм, обороты; 👍/👎 уточняют следующий.</p></div>
     <div class="bcard hairline reveal"><div class="ic">●</div><h4>Контент-план на неделю</h4><p>Не знаешь, о чём писать — система подберёт темы под твою нишу и распишет неделю. Ты только правишь и одобряешь.</p></div>
-    
+
 </div></section>
 
 <!-- НОВОЕ: ПРОВЕРКИ И КАНАЛЫ -->
@@ -529,7 +528,7 @@ function loadMetrika(){
        которому нужен дешёвый вариант, просто не знал, что он есть. -->
   <!-- Переход на глобальный контур. Тумблер показывает цены, но человек должен видеть, что это
        ОТДЕЛЬНЫЙ сайт со своими условиями и своей офертой, а не просто другая колонка цифр. -->
-  
+
     <div id="zt-note" style="font-size:13.5px;color:var(--ash);max-width:64ch;text-align:center;line-height:1.5">
       Тексты обрабатываются в России, за границу не передаются. Нужен, когда «данные в РФ» — требование закона.
     </div>
@@ -548,7 +547,7 @@ function loadMetrika(){
       <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>1 эфир до 60 минут → мысли и посты</div>
       <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>1 ролик-анонс поста для сторис и Reels</div>
       <div class="pli" style="opacity:.7"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M4 8h8" stroke="#888" stroke-width="2" fill="none"/></svg>переделки — на платных тарифах</div>
-      <button class="btn btn-fill" onclick="reg()">Начать бесплатно</button></div>
+      <a class="btn btn-fill" href="#pauza-bar">Открытие в январе</a></div>
     <div class="pcard hairline reveal"><div class="ptag">Старт</div><div class="price"><span id="pz-y-auto">825 ₽</span><small>/мес</small></div><div id="pz-s-auto" style="font-size:12px;color:var(--smoke);margin:-2px 0 6px">9 900 ₽ за год · помесячно 990 ₽</div><div class="pdesc">1 голос бренда, контент каждый день.</div>
       <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>1 голос бренда</div>
       <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>30 постов и 10 переписываний в месяц</div>
@@ -556,7 +555,7 @@ function loadMetrika(){
       <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>ролик-анонсы постов: 12 в месяц</div>
       <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>публикация в VK в 1 клик</div>
       <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>анти-слоп + AI-судья</div>
-      <button class="btn btn-ghost" onclick="tgPlan('Старт 990')">Выбрать</button></div>
+      <a class="btn btn-fill" href="#pauza-bar">Открытие в январе</a></div>
     <div class="pcard hairline feat reveal"><div class="ptag">Стандарт · популярный</div><div class="price plum"><span id="pz-y-sampled">1 658 ₽</span><small>/мес</small></div><div id="pz-s-sampled" style="font-size:12px;color:var(--smoke);margin:-2px 0 6px">19 900 ₽ за год · помесячно 1 990 ₽</div><div class="pdesc">3 голоса бренда — 3 направления.</div>
       <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>3 голоса бренда</div>
       <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>75 постов и 30 переписываний в месяц на все голоса</div>
@@ -564,7 +563,7 @@ function loadMetrika(){
       <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>ролик-анонсы постов: 30 в месяц</div>
       <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>всё из «Старта»</div>
       <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>3 ленты и контент-плана</div>
-      <button class="btn btn-fill" onclick="tgPlan('Стандарт 1990')">Выбрать</button></div>
+      <a class="btn btn-fill" href="#pauza-bar">Открытие в январе</a></div>
     <div class="pcard hairline reveal"><div class="ptag">Премиум</div><div class="price"><span id="pz-y-manual">3 325 ₽</span><small>/мес</small></div><div id="pz-s-manual" style="font-size:12px;color:var(--smoke);margin:-2px 0 6px">39 900 ₽ за год · помесячно 3 990 ₽</div><div class="pdesc">7 голосов — для агентств.</div>
       <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>7 голосов бренда</div>
       <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>всё из «Стандарта»</div>
@@ -572,7 +571,7 @@ function loadMetrika(){
       <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>эфир → посты: 10 часов записи в месяц</div>
       <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>ролик-анонсы постов: 60 в месяц</div>
       <div class="pli"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="#0a7d56" stroke-width="2" fill="none"/></svg>первый в очереди, когда сервис загружен</div>
-      <button class="btn btn-ghost" onclick="tgPlan('Премиум 3990')">Выбрать</button></div>
+      <a class="btn btn-fill" href="#pauza-bar">Открытие в январе</a></div>
   </div>
   <p id="per-bonus" class="body reveal" style="margin-top:16px;font-size:14.5px">🎁 При оплате за год подключим твой голос к твоей нейросети или ИИ-агенту — бесплатно, ключ по запросу в поддержку (отдельно — 4 890 ₽ за год).</p>
   <p class="body reveal" style="margin-top:10px;font-size:14px"><span id="per-note">Цены указаны при оплате за год (2 месяца в подарок, −17%); помесячно — на 20% дороже.</span> Доп. голос сверх тарифа — 900 ₽/мес (при покупке в середине периода — пропорционально остатку; действует до конца подписки, но не дольше месяца).</p>
@@ -625,7 +624,7 @@ function loadMetrika(){
 <!-- FINAL -->
 <section class="sec center"><div class="wrap">
   <h2 class="h-sec reveal" style="max-width:18ch;margin:0 auto">Перестань быть SMM-щиком для самого себя.</h2>
-  <div class="reveal" style="margin-top:30px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><button class="btn btn-fill" onclick="reg()">Начать бесплатно</button> <a class="btn btn-ya" href="https://cabinet.tvoimgolosom.ru/auth/yandex"><span class="ya-m">Я</span> Войти через Яндекс</a> <a class="btn btn-vk" href="https://cabinet.tvoimgolosom.ru/auth/vk"><span class="vk-m">VK</span> Войти через ВКонтакте</a> <button class="btn btn-ghost" onclick="login()">Войти</button></div>
+  <div class="reveal" style="margin-top:30px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a class="btn btn-fill" href="#pauza-bar">Открытие в январе</a>   </div>
 </div></section>
 
 <footer>Твоим голосом · контент в твоём голосе, каждый день · © 2026
@@ -705,7 +704,7 @@ function declineCookies(){
 })();
 function go(s){const e=$(s);if(e)e.scrollIntoView({behavior:'smooth'})}
 // Витрина российского сервиса. Период меняет показ цен, оплата проходит в кабинете.
-const CABINET_HOST = 'https://cabinet.tvoimgolosom.ru';
+
 const LANDING_PRICES = {y:{auto:'825 ₽', sampled:'1 658 ₽', manual:'3 325 ₽'},
                        m:{auto:'990 ₽', sampled:'1 990 ₽', manual:'3 990 ₽'},
                        yt:{auto:'9 900 ₽', sampled:'19 900 ₽', manual:'39 900 ₽'}};
@@ -727,8 +726,8 @@ function renderPrices(){
 }
 addEventListener('DOMContentLoaded', renderPrices);
 function tgPlan(plan){ reg(); }  // Выбор и оплата тарифа — в кабинете.
-function reg(){ const u=CABINET_HOST+'/signup'; location.href=(window.tvgKabinet?tvgKabinet(u):u); }
-function login(){location.href='https://cabinet.tvoimgolosom.ru/login';}
+function reg(){go("#pauza-bar");}
+function login(){go("#pauza-bar");}
 
 /* ===== hero: rotating sphere of micro-shapes (шарик с частицами) ===== */
 (function(){
@@ -946,18 +945,7 @@ render();
    а к сентябрю тот бот ещё и выключили — кнопка вела в никуда.
    Теперь кнопка ОДНА и ведёт в кабинет. Не добавляй сюда вторую: развилка на этом
    шаге делила самый горячий трафик пополам. */
-$('#hook-btn').addEventListener('click',()=>{
-  const ta=$('#hook-input'),post=ta.value.trim();
-  if(post.length<20){ta.focus();ta.placeholder='Вставь свой пост — хотя бы пару строк…';return;}
-  try{localStorage.setItem('draftPost',post);}catch(e){}
-  let copied=false;
-  try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(post); copied=true; } }catch(e){}
-  $('#hook-action').innerHTML='<div class="hairline" style="margin-top:14px;padding:1rem">'+
-    '<div style="margin-bottom:.7rem;color:var(--ash)">Зарегистрируйся, вставь этот пост и ещё пару своих — сниму по ним твой голос и напишу первые посты. <b>Бесплатно и без карты.</b></div>'+
-    '<a class="btn btn-fill" href="https://cabinet.tvoimgolosom.ru/signup">Получить первые посты бесплатно</a>'+
-    (copied?'<div style="margin-top:.6rem;font-size:13px;color:var(--smoke)">Твой пост скопирован — вставь его в кабинете, он станет первым примером твоего голоса.</div>':'')+
-    '</div>';
-});
+$('#hook-btn').addEventListener('click',()=>{go('#pauza-bar');});
 </script>
 <script src="/istochnik.js" defer></script>
 </body>
