@@ -80,8 +80,32 @@ nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-f
 .logo svg{display:block}
 .nav-links{display:flex;gap:1.6rem;font-size:14px;letter-spacing:.021em}
 .nav-links a{color:var(--smoke)}.nav-links a:hover{color:var(--bone)}
-@media(max-width:760px){.nav-links{display:none}}
+.nav-toggle{display:none}
 @media(max-width:600px){.nav-in{padding:.7rem 1rem;gap:.6rem}.logo{font-size:17px;gap:.4rem;white-space:nowrap;flex:0 0 auto}.logo svg{width:26px;height:26px}.nav-in .btn-fill{padding:11px 15px;font-size:11px;letter-spacing:.03em;white-space:nowrap}}
+
+@media(max-width:760px){
+  .nav-in{position:relative;flex-wrap:wrap}
+  .nav-toggle,.nav-in .btn-fill{min-height:44px}
+  .nav-in.has-mobile-menu .nav-toggle{display:inline-flex}
+  .nav-toggle{gap:.4rem;align-items:center;padding:.5rem .65rem;border:1px solid var(--line);border-radius:12px;background:var(--void);color:var(--bone);font:600 13px var(--font);cursor:pointer}
+  .nav-toggle[aria-expanded="true"]{background:#edf8f2;border-color:var(--plum)}
+  .nav-toggle svg{flex:none}
+  .nav-links{flex:0 0 100%;order:1;flex-wrap:wrap;gap:0 .75rem}
+  .nav-links .nav-ii{display:flex}
+  .nav-links a{display:flex;align-items:center;min-height:44px;color:var(--ash)}
+  .has-mobile-menu .nav-links{position:absolute;inset:100% .75rem auto;display:grid;gap:0;max-height:min(26rem,calc(100vh - 8rem));max-height:min(26rem,calc(100dvh - 8rem));overflow-y:auto;padding:.375rem;background:var(--void);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px rgba(14,22,19,.15)}
+  .nav-toggle[aria-expanded="false"]+.nav-links{display:none}
+  .has-mobile-menu .nav-links a{padding:.25rem .75rem;border-radius:8px}
+  .has-mobile-menu .nav-links a:hover{background:#edf8f2}
+  .nav-in :focus-visible{outline:2px solid var(--plum);outline-offset:1px}
+  section:is(#how,#why,#price,#faq){scroll-margin-top:4.75rem}
+}
+@media(max-width:360px){
+  .nav-in{padding-inline:.75rem;gap:.35rem}
+  .nav-in .logo{gap:.3rem;font-size:15px}
+  .nav-in .logo svg{width:22px;height:22px}
+  .nav-in .btn-fill{padding-inline:12px}
+}
 
 /* HERO */
 .hero{padding:40px 0 30px;position:relative}
@@ -232,16 +256,62 @@ function loadMetrika(){
 <div id="pauza-bar" style="background:#FFF6E0;color:#5B4A1A;text-align:center;font-size:13px;line-height:1.35;padding:5px 12px;border-bottom:1px solid #F1E2B8">Открытие сервиса — в январе · <a href="https://max.ru/id100402632500_biz" target="_blank" rel="noopener" style="color:#5B4A1A;text-decoration:underline">сообщим в канале MAX</a></div>
 
 
-<nav><div class="nav-in">
+<nav aria-label="Основная навигация"><div class="nav-in">
   <div class="logo">
     <svg width="30" height="30" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0a7d56"/><g fill="#fff"><rect x="140" y="216" width="34" height="80" rx="17"/><rect x="196" y="176" width="34" height="160" rx="17"/><rect x="252" y="128" width="34" height="256" rx="17"/><rect x="308" y="176" width="34" height="160" rx="17"/><rect x="364" y="216" width="34" height="80" rx="17"/></g></svg>
     Твоим голосом
   </div>
-  <div class="nav-links">
+  <button type="button" class="nav-toggle" aria-controls="site-nav-links" aria-expanded="false">
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    Меню
+  </button>
+  <div class="nav-links" id="site-nav-links">
     <a href="#how">Как работает</a><a href="#why">Преимущества</a><a href="#price">Тарифы</a><a href="#faq">Вопросы</a><a href="/blog/">Блог</a><a class="nav-ii" href="/proverka-teksta-na-ii.html">Проверка на ИИ</a>
   </div>
   <a href="https://cabinet.tvoimgolosom.ru/login" class="btn btn-fill">Войти</a>
 </div></nav>
+<script id="mobile-navigation-script">
+(() => {
+  const nav = document.querySelector('.nav-in');
+  const toggle = nav.querySelector('.nav-toggle');
+  const links = nav.querySelector('#site-nav-links');
+  const mobile = matchMedia('(max-width: 760px)');
+  const isExpanded = () => toggle.getAttribute('aria-expanded') === 'true';
+  const setExpanded = (expanded) => toggle.setAttribute('aria-expanded', String(expanded));
+
+  toggle.addEventListener('click', () => setExpanded(!isExpanded()));
+  nav.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !isExpanded()) return;
+    event.preventDefault();
+    toggle.focus();
+    setExpanded(false);
+  });
+  nav.addEventListener('focusout', ({ relatedTarget }) => {
+    if (isExpanded() && relatedTarget !== toggle && !links.contains(relatedTarget)) {
+      setExpanded(false);
+    }
+  });
+  links.addEventListener('click', (event) => {
+    if (!isExpanded() || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href]');
+    if (!link) return;
+    const href = link.getAttribute('href');
+    const section = href.startsWith('#') ? document.getElementById(href.slice(1)) : null;
+    if (section) {
+      section.setAttribute('tabindex', '-1');
+      section.focus({ preventScroll: true });
+    }
+    setExpanded(false);
+  });
+  mobile.addEventListener('change', () => {
+    const active = document.activeElement;
+    if (mobile.matches && links.contains(active)) toggle.focus();
+    if (!mobile.matches && active === toggle) links.querySelector('a[href]').focus();
+    setExpanded(false);
+  });
+  nav.classList.add('has-mobile-menu');
+})();
+</script>
 
 <!-- HERO -->
 <header class="hero"><div class="wrap"><div class="hero-in">
